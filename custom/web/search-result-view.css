@@ -1,0 +1,13 @@
+.search-result-json.json-view {
+  color: inherit;
+  --json-property: currentColor;
+  --json-index: currentColor;
+  --json-number: currentColor;
+  --json-string: currentColor;
+  --json-boolean: currentColor;
+  --json-null: currentColor;
+}
+
+.search-result-json .jv-indent {
+  padding-left: 2ch;
+}

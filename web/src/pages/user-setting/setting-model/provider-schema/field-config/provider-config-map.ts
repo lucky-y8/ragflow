@@ -16,6 +16,7 @@
 
 import { FormFieldType } from '@/components/dynamic-form';
 import { LLMFactory } from '@/constants/llm';
+import { buildMineruApiKey } from '@custom/model-provider/mineru-config';
 import type { ProviderConfig } from '../types';
 import { parseApiKeyAsObject } from './utils';
 
@@ -23,19 +24,6 @@ const buildAzureApiKey = (values: Record<string, any>) =>
   values.api_version
     ? { api_key: values.api_key ?? '', api_version: values.api_version }
     : (values.api_key ?? '');
-
-const buildMineruApiKey = (values: Record<string, any>) => {
-  const cfg: Record<string, any> = { ...values };
-  delete cfg.instance_name;
-  cfg.mineru_delete_output = values.mineru_delete_output ? '1' : '0';
-  if (
-    values.mineru_backend !== 'vlm-http-client' &&
-    values.mineru_backend !== 'hybrid-http-client'
-  ) {
-    delete cfg.mineru_server_url;
-  }
-  return cfg;
-};
 
 /**
  * Factory configuration mapping table
@@ -665,6 +653,7 @@ export const ProviderConfigMap: Record<string, ProviderConfig> = {
         name: 'mineru_apiserver',
         label: 'mineruApiserver',
         type: FormFieldType.Text,
+        autoComplete: 'off',
         required: true,
         placeholder: 'mineruApiserverPlaceholder',
         validation: { message: 'mineruApiserverMessage' },
@@ -673,6 +662,7 @@ export const ProviderConfigMap: Record<string, ProviderConfig> = {
         name: 'mineru_api_token',
         label: 'mineruApiToken',
         type: FormFieldType.Password,
+        autoComplete: 'new-password',
         required: false,
         placeholder: 'mineruApiTokenPlaceholder',
         tooltip: 'mineruApiTokenTip',

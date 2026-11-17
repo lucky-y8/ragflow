@@ -5,6 +5,9 @@ const { fontFamily } = require('tailwindcss/defaultTheme');
 module.exports = {
   darkMode: ['selector'],
   content: [
+    '../custom/web/*.{ts,tsx}',
+    '../custom/web/keyword-search/*.{ts,tsx}',
+    '../custom/web/structured-search/*.{ts,tsx}',
     './src/pages/**/*.tsx',
     './src/components/**/*.tsx',
     './src/layouts/**/*.tsx',

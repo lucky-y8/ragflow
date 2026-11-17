@@ -18,6 +18,7 @@ const config: Config = {
     // The app shell itself: createBrowserRouter runs at module scope and
     // needs the fetch Request global, which jsdom does not provide.
     '^@/routes$': '<rootDir>/__mocks__/routes.js',
+    '^@custom/(.*)$': '<rootDir>/../custom/web/$1',
     '^@/(.*)$': '<rootDir>/src/$1',
     '^human-id$': '<rootDir>/__mocks__/human-id.js',
   },

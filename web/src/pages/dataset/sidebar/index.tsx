@@ -1,3 +1,4 @@
+import { customDatasetItems } from '@custom/integration';
 import { useMemo } from 'react';
 import { useTranslation } from 'react-i18next';
 
@@ -41,6 +42,7 @@ export function SideBar({ dataset: data }: PropType) {
         label: t(`knowledgeDetails.testing`),
         key: Routes.DatasetTesting,
       },
+      ...customDatasetItems(t),
       {
         icon: <LucideLogs className="size-[1em]" />,
         label: t(`knowledgeDetails.overview`),

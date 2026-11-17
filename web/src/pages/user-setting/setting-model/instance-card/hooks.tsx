@@ -44,10 +44,8 @@ import {
   ApiKeyNestedField,
   InstanceSavePayload,
 } from './interface';
-import {
-  SAVED_CREDENTIAL_MASK,
-  SavedCredentialInput,
-} from './saved-credential-input';
+import { SAVED_CREDENTIAL_MASK } from './saved-credential-input';
+import { SavedCredentialEditor } from '@custom/model-provider/saved-credential-editor';
 import {
   SavedProviderConfigFieldSet,
   hasUnsavedProviderCredential,
@@ -1027,9 +1025,7 @@ export function useFormFields(
     // Always seed initial values (drafts need the default base_url;
     // saved cards need safe persisted settings and the base_url).
     editMode: true,
-    // Never disable fields - the old name-first lock is gone. Drafts
-    // are fully editable from the start; saved cards are edited via the
-    // top Save button.
+    // Keep configuration editable; saved credentials require an explicit edit.
     viewMode: false,
     initialValues,
     baseUrlOptions,
@@ -1051,7 +1047,7 @@ export function useFormFields(
           placeholder: tSetting('credentialClearToRemove'),
           autoComplete: 'new-password',
           render: (fieldProps: ControllerRenderProps) => (
-            <SavedCredentialInput
+            <SavedCredentialEditor
               {...fieldProps}
               maskedValue={credentialMasks[field.name]}
               placeholder={tSetting('credentialClearToRemove')}

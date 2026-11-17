@@ -95,7 +95,16 @@ export default defineConfig(({ mode }) => {
       inspectorServer(),
     ],
     resolve: {
+      dedupe: [
+        'react',
+        'react-dom',
+        'react-router',
+        'react-i18next',
+        'i18next',
+        '@tanstack/react-query',
+      ],
       alias: {
+        '@custom': path.resolve(__dirname, '../custom/web'),
         '@': path.resolve(__dirname, './src'),
         '@parent': path.resolve(__dirname, '../'),
       },
@@ -119,6 +128,7 @@ export default defineConfig(({ mode }) => {
       },
     },
     server: {
+      fs: { allow: [__dirname, path.resolve(__dirname, '../custom/web')] },
       port: Number(env.PORT) || 9222,
       strictPort: false,
       hmr: {

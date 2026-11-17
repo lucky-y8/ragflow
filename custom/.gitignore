@@ -1,0 +1,6 @@
+runtime/
+backend_python/
+web/node_modules/
+**/__pycache__/
+**/.pytest_cache/
+.run/*.local.run.xml

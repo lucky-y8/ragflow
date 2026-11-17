@@ -17,8 +17,11 @@
 package router
 
 import (
+	"ragflow/custom/apidoc"
+	"ragflow/custom/httpapi"
 	"ragflow/internal/common"
 	"ragflow/internal/handler"
+	"ragflow/internal/service/document"
 
 	"github.com/gin-gonic/gin"
 )
@@ -147,6 +150,7 @@ func (r *Router) Setup(engine *gin.Engine) {
 
 	// Log all HTTP requests.
 	engine.Use(common.GinLogger())
+	apidoc.Register(engine)
 
 	// Health check
 	engine.GET("/health", r.systemHandler.Health)
@@ -230,6 +234,7 @@ func (r *Router) Setup(engine *gin.Engine) {
 	{
 		// API v1 route group
 		v1 := authorized.Group("/api/v1")
+		httpapi.Register(v1, (&document.DocumentService{}).GetDocumentStorageAddress)
 		{
 			// Auth routes
 			auth := v1.Group("/auth")

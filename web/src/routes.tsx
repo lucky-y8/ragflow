@@ -14,6 +14,7 @@
  *  limitations under the License.
  */
 
+import { customDatasetRoutes } from '@custom/integration';
 import { lazy, memo, Suspense } from 'react';
 import { createBrowserRouter, Navigate, type RouteObject } from 'react-router';
 import FallbackComponent from './components/fallback-component';
@@ -186,6 +187,7 @@ const routeConfigOptions = [
         path: Routes.DatasetBase,
         Component: () => import('@/pages/dataset'),
         children: [
+          ...customDatasetRoutes(Routes.DatasetBase),
           {
             path: `${Routes.Dataset}/:id`,
             Component: () => import('@/pages/dataset/dataset'),
