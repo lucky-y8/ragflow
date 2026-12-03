@@ -20,6 +20,12 @@ import { parseKeywordLines, validKeywords } from "../search-keywords";
 
 const PageSize = 10;
 
+function formatKeywordCounts(counts: Record<string, number>): string {
+  return Object.entries(counts)
+    .map(([keyword, count]) => `${keyword} × ${count}`)
+    .join(" · ");
+}
+
 function KeywordSearchForm({ datasetId }: { datasetId: string }): ReactElement {
   const { t } = useTranslation("keywordSearch");
   const [keyword, setKeyword] = useState("");
@@ -180,6 +186,11 @@ function KeywordSearchForm({ datasetId }: { datasetId: string }): ReactElement {
                 </div>
               ))}
             </div>
+            {stats?.keyword_counts && (
+              <p className="break-all text-sm">
+                {t("perKeyword")} · {formatKeywordCounts(stats.keyword_counts)}
+              </p>
+            )}
             <p className="text-xs text-text-secondary">
               {t("scanned", { count: stats?.scanned_chunks })}
             </p>
@@ -242,11 +253,18 @@ function KeywordSearchForm({ datasetId }: { datasetId: string }): ReactElement {
                       characters: chunk.counted_keyword_stats.matched_chars,
                     })}
                   </p>
-                  {!!chunk.matched_keywords?.length && (
-                    <p className="break-words text-xs text-text-secondary">
-                      {t("matchedKeywords", { keywords: chunk.matched_keywords.join(" / ") })}
+                  {chunk.keyword_stats.keyword_counts && (
+                    <p className="break-all text-sm">
+                      {t("perKeyword")} · {formatKeywordCounts(chunk.keyword_stats.keyword_counts)}
                     </p>
                   )}
+                  {chunk.counted_keyword_stats.occurrences !== chunk.keyword_stats.occurrences &&
+                    chunk.counted_keyword_stats.keyword_counts && (
+                      <p className="break-all text-xs text-text-secondary">
+                        {t("countedPerKeyword")} ·{" "}
+                        {formatKeywordCounts(chunk.counted_keyword_stats.keyword_counts)}
+                      </p>
+                    )}
                   {chunk.match_type === "parent_text" && (
                     <p className="text-xs text-text-secondary">
                       {t("parent", { count: chunk.source_chunk_ids.length })}
@@ -275,6 +293,7 @@ function KeywordSearchForm({ datasetId }: { datasetId: string }): ReactElement {
                       <th className="p-3">{t("filename")}</th>
                       <th className="p-3">{t("chunks")}</th>
                       <th className="p-3">{t("occurrences")}</th>
+                      <th className="p-3">{t("perKeyword")}</th>
                       <th className="p-3">{t("characters")}</th>
                     </tr>
                   </thead>
@@ -294,6 +313,9 @@ function KeywordSearchForm({ datasetId }: { datasetId: string }): ReactElement {
                           </td>
                           <td className="p-3 tabular-nums">{doc.count}</td>
                           <td className="p-3 tabular-nums">{doc.occurrences}</td>
+                          <td className="p-3 break-all">
+                            {doc.keyword_counts && formatKeywordCounts(doc.keyword_counts)}
+                          </td>
                           <td className="p-3 tabular-nums">{doc.matched_chars}</td>
                         </tr>
                       ))}

@@ -1,0 +1,354 @@
+# Single-node ARM64 middleware. PVCs use the namespace/cluster default StorageClass.
+apiVersion: v1
+kind: Service
+metadata:
+  name: ragflow-v100-mysql
+  namespace: maas-rag
+spec:
+  clusterIP: None
+  selector:
+    app.kubernetes.io/name: ragflow-v100-mysql
+  ports:
+    - name: sql
+      port: 3306
+      targetPort: sql
+---
+apiVersion: apps/v1
+kind: StatefulSet
+metadata:
+  name: ragflow-v100-mysql
+  namespace: maas-rag
+spec:
+  serviceName: ragflow-v100-mysql
+  replicas: 1
+  selector:
+    matchLabels:
+      app.kubernetes.io/name: ragflow-v100-mysql
+  template:
+    metadata:
+      labels:
+        app.kubernetes.io/name: ragflow-v100-mysql
+        app.kubernetes.io/part-of: ragflow-v100
+        app.kubernetes.io/component: middleware
+    spec:
+      nodeSelector:
+        kubernetes.io/arch: arm64
+      automountServiceAccountToken: false
+      terminationGracePeriodSeconds: 120
+      containers:
+        - name: mysql
+          image: 10.224.32.103:32443/maas/mysql:8.0.40-arm64
+          imagePullPolicy: IfNotPresent
+          args:
+            - --character-set-server=utf8mb4
+            - --collation-server=utf8mb4_unicode_ci
+            - --max-connections=500
+            - --max-allowed-packet=1G
+          env:
+            - name: MYSQL_ROOT_PASSWORD
+              valueFrom:
+                configMapKeyRef:
+                  name: ragflow-v100-config
+                  key: mysql-root-password
+            - name: MYSQL_ROOT_HOST
+              value: localhost
+            - name: MYSQL_USER
+              valueFrom:
+                configMapKeyRef:
+                  name: ragflow-v100-config
+                  key: mysql-user
+            - name: MYSQL_DATABASE
+              valueFrom:
+                configMapKeyRef:
+                  name: ragflow-v100-config
+                  key: mysql-database
+            - name: MYSQL_PASSWORD
+              valueFrom:
+                configMapKeyRef:
+                  name: ragflow-v100-config
+                  key: mysql-password
+          ports:
+            - name: sql
+              containerPort: 3306
+          resources:
+            requests:
+              cpu: 500m
+              memory: 768Mi
+            limits:
+              cpu: '2'
+              memory: 3Gi
+          startupProbe:
+            exec:
+              command:
+                - sh
+                - -ec
+                - MYSQL_PWD="$MYSQL_PASSWORD" mysql --protocol=tcp -h127.0.0.1 -u"$MYSQL_USER" "$MYSQL_DATABASE" -Nse "SELECT
+                  1"
+            periodSeconds: 10
+            timeoutSeconds: 6
+            failureThreshold: 60
+          readinessProbe:
+            exec:
+              command:
+                - sh
+                - -ec
+                - MYSQL_PWD="$MYSQL_PASSWORD" mysql --protocol=tcp -h127.0.0.1 -u"$MYSQL_USER" "$MYSQL_DATABASE" -Nse "SELECT
+                  1"
+            periodSeconds: 10
+            timeoutSeconds: 6
+          livenessProbe:
+            tcpSocket:
+              port: sql
+            periodSeconds: 30
+            timeoutSeconds: 5
+            failureThreshold: 5
+          volumeMounts:
+            - name: data
+              mountPath: /var/lib/mysql
+              subPath: mysql
+  volumeClaimTemplates:
+    - metadata:
+        name: data
+      spec:
+        accessModes:
+          - ReadWriteOnce
+        resources:
+          requests:
+            storage: 20Gi
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: ragflow-v100-redis
+  namespace: maas-rag
+spec:
+  clusterIP: None
+  selector:
+    app.kubernetes.io/name: ragflow-v100-redis
+  ports:
+    - name: redis
+      port: 6379
+      targetPort: redis
+---
+apiVersion: apps/v1
+kind: StatefulSet
+metadata:
+  name: ragflow-v100-redis
+  namespace: maas-rag
+spec:
+  serviceName: ragflow-v100-redis
+  replicas: 1
+  selector:
+    matchLabels:
+      app.kubernetes.io/name: ragflow-v100-redis
+  template:
+    metadata:
+      labels:
+        app.kubernetes.io/name: ragflow-v100-redis
+        app.kubernetes.io/part-of: ragflow-v100
+        app.kubernetes.io/component: middleware
+    spec:
+      nodeSelector:
+        kubernetes.io/arch: arm64
+      automountServiceAccountToken: false
+      terminationGracePeriodSeconds: 120
+      containers:
+        - name: redis
+          image: 10.224.32.103:32443/maas/redis:7.4.12-bookworm-arm64
+          imagePullPolicy: IfNotPresent
+          args:
+            - redis-server
+            - --appendonly
+            - 'yes'
+            - --requirepass
+            - $(REDISCLI_AUTH)
+          env:
+            - name: REDISCLI_AUTH
+              valueFrom:
+                configMapKeyRef:
+                  name: ragflow-v100-config
+                  key: redis-password
+          ports:
+            - name: redis
+              containerPort: 6379
+          resources:
+            requests:
+              cpu: 100m
+              memory: 128Mi
+            limits:
+              cpu: '1'
+              memory: 1Gi
+          startupProbe:
+            exec:
+              command:
+                - sh
+                - -ec
+                - test "$(redis-cli --raw ping)" = PONG
+            periodSeconds: 10
+            timeoutSeconds: 6
+            failureThreshold: 60
+          readinessProbe:
+            exec:
+              command:
+                - sh
+                - -ec
+                - test "$(redis-cli --raw ping)" = PONG
+            periodSeconds: 10
+            timeoutSeconds: 6
+          livenessProbe:
+            tcpSocket:
+              port: redis
+            periodSeconds: 30
+            timeoutSeconds: 5
+            failureThreshold: 5
+          volumeMounts:
+            - name: data
+              mountPath: /data
+              subPath: redis
+  volumeClaimTemplates:
+    - metadata:
+        name: data
+      spec:
+        accessModes:
+          - ReadWriteOnce
+        resources:
+          requests:
+            storage: 5Gi
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: ragflow-v100-es
+  namespace: maas-rag
+spec:
+  clusterIP: None
+  selector:
+    app.kubernetes.io/name: ragflow-v100-es
+  ports:
+    - name: es-http
+      port: 9200
+      targetPort: es-http
+---
+apiVersion: apps/v1
+kind: StatefulSet
+metadata:
+  name: ragflow-v100-es
+  namespace: maas-rag
+spec:
+  serviceName: ragflow-v100-es
+  replicas: 1
+  selector:
+    matchLabels:
+      app.kubernetes.io/name: ragflow-v100-es
+  template:
+    metadata:
+      labels:
+        app.kubernetes.io/name: ragflow-v100-es
+        app.kubernetes.io/part-of: ragflow-v100
+        app.kubernetes.io/component: middleware
+    spec:
+      nodeSelector:
+        kubernetes.io/arch: arm64
+      automountServiceAccountToken: false
+      terminationGracePeriodSeconds: 120
+      containers:
+        - name: es
+          image: 10.224.32.103:32443/maas/elasticsearch:8.11.3-arm64
+          imagePullPolicy: IfNotPresent
+          env:
+            - name: ELASTIC_PASSWORD
+              valueFrom:
+                configMapKeyRef:
+                  name: ragflow-v100-config
+                  key: elastic-password
+            - name: discovery.type
+              value: single-node
+            - name: xpack.security.enabled
+              value: 'true'
+            - name: xpack.security.http.ssl.enabled
+              value: 'false'
+            - name: xpack.security.transport.ssl.enabled
+              value: 'false'
+            - name: ES_JAVA_OPTS
+              value: -Xms1g -Xmx1g
+          ports:
+            - name: es-http
+              containerPort: 9200
+          resources:
+            requests:
+              cpu: 500m
+              memory: 2Gi
+            limits:
+              cpu: '2'
+              memory: 3Gi
+          startupProbe:
+            exec:
+              command:
+                - sh
+                - -ec
+                - curl -fsS --max-time 4 -u "elastic:$ELASTIC_PASSWORD" "http://127.0.0.1:9200/_cluster/health?wait_for_status=yellow&timeout=2s"
+                  | grep -Eq '"timed_out"[[:space:]]*:[[:space:]]*false'
+            periodSeconds: 10
+            timeoutSeconds: 6
+            failureThreshold: 60
+          readinessProbe:
+            exec:
+              command:
+                - sh
+                - -ec
+                - curl -fsS --max-time 4 -u "elastic:$ELASTIC_PASSWORD" "http://127.0.0.1:9200/_cluster/health?wait_for_status=yellow&timeout=2s"
+                  | grep -Eq '"timed_out"[[:space:]]*:[[:space:]]*false'
+            periodSeconds: 10
+            timeoutSeconds: 6
+          livenessProbe:
+            tcpSocket:
+              port: es-http
+            periodSeconds: 30
+            timeoutSeconds: 5
+            failureThreshold: 5
+          volumeMounts:
+            - name: data
+              mountPath: /usr/share/elasticsearch/data
+              subPath: es
+            - name: tmp
+              mountPath: /tmp
+      securityContext:
+        fsGroup: 1000
+      volumes:
+        - name: tmp
+          emptyDir:
+            sizeLimit: 512Mi
+  volumeClaimTemplates:
+    - metadata:
+        name: data
+      spec:
+        accessModes:
+          - ReadWriteOnce
+        resources:
+          requests:
+            storage: 40Gi
+---
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: ragflow-v100-middleware
+  namespace: maas-rag
+spec:
+  podSelector:
+    matchLabels:
+      app.kubernetes.io/part-of: ragflow-v100
+      app.kubernetes.io/component: middleware
+  policyTypes:
+    - Ingress
+  ingress:
+    - from:
+        - podSelector:
+            matchLabels:
+              app.kubernetes.io/part-of: ragflow-v100
+      ports:
+        - protocol: TCP
+          port: 3306
+        - protocol: TCP
+          port: 6379
+        - protocol: TCP
+          port: 9200

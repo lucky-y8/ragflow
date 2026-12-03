@@ -1,0 +1,73 @@
+# Run prepare-k8s.mjs to render the shared credentials before applying.
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: ragflow-v100-config
+  namespace: maas-rag
+data:
+  mysql-root-password: "GENERATE_MYSQL_ROOT_PASSWORD"
+  mysql-password: "GENERATE_MYSQL_PASSWORD"
+  redis-password: "GENERATE_REDIS_PASSWORD"
+  elastic-password: "GENERATE_ELASTIC_PASSWORD"
+  mysql-user: ragflow
+  mysql-database: rag_flow
+  service_conf-v1.0.0.yaml: |
+    # This is read directly by Go, so shell expressions such as ${MYSQL_HOST} do not expand.
+    general:
+      heartbeat_interval: 3s
+      mode: release
+      database: mysql
+      doc_engine: elasticsearch
+      storage_engine: oss
+      cache_engine: redis
+      queue_engine: nats
+      language: zh
+    api:
+      host: 0.0.0.0
+      http_port: 9380
+      trusted_proxies: ['127.0.0.0/8', '::1/128']
+    admin:
+      host: 0.0.0.0
+      http_port: 9381
+    mysql:
+      host: ragflow-v100-mysql
+      port: 3306
+      name: rag_flow
+      user: ragflow
+      password: "GENERATE_MYSQL_PASSWORD"
+      max_connections: 50
+      stale_timeout: 300
+      max_allowed_packet: 1073741824
+    redis: &redis_connection
+      # Redis StatefulSet endpoint and logical database.
+      host: ragflow-v100-redis:6379
+      db: 1
+      username: ''
+      password: "GENERATE_REDIS_PASSWORD"
+    # RAGFlow v1.0.0 reads this key for both supported cache engine names.
+    kvrocks: *redis_connection
+    es:
+      hosts: http://ragflow-v100-es:9200
+      username: elastic
+      password: "GENERATE_ELASTIC_PASSWORD"
+    oss:
+      endpoint_url: https://REPLACE_OSS_ENDPOINT
+      region: REPLACE_OSS_REGION
+      bucket: REPLACE_OSS_BUCKET
+      access_key: REPLACE_OSS_ACCESS_KEY
+      secret_key: REPLACE_OSS_SECRET_KEY
+      prefix_path: ''
+      signature_version: v4
+      addressing_style: path
+    nats:
+      host: ragflow-v100-nats
+      port: 4222
+    ingestor:
+      mq_type: nats
+      concurrent_workers: 2
+      page_concurrency: 2
+      compiler_pool_size: 0
+    file_syncer:
+      max_concurrent_syncs: 5
+    otel:
+      enable: false

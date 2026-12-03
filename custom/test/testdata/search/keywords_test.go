@@ -58,7 +58,7 @@ func TestKeywordsAllMatchWithinDocumentBeforePagination(t *testing.T) {
 		{ID: "a1", Source: Source{DatasetID: "kb", DocumentID: "a", Content: "设备"}},
 		{ID: "a2", Source: Source{DatasetID: "kb", DocumentID: "a", Content: "抵押"}},
 		{ID: "a3", Source: Source{DatasetID: "kb", DocumentID: "a", Content: "无关内容"}},
-		{ID: "b1", Source: Source{DatasetID: "kb", DocumentID: "b", Content: "设备"}},
+		{ID: "b1", Source: Source{DatasetID: "kb", DocumentID: "b", Content: "设备设备"}},
 		{ID: "c1", Source: Source{DatasetID: "kb", DocumentID: "c", Content: "抵押"}},
 	}
 	r := Request{Keywords: []string{"设备", "抵押"}, MatchMode: "all", Page: 2, PageSize: 1, CaseSensitive: true}
@@ -69,10 +69,27 @@ func TestKeywordsAllMatchWithinDocumentBeforePagination(t *testing.T) {
 	if !reflect.DeepEqual(result.Chunks[0].MatchedKeywords, []string{"抵押"}) {
 		t.Fatal("lost passage terms")
 	}
+	if !reflect.DeepEqual(result.Chunks[0].Stats.KeywordCounts, map[string]int{"设备": 0, "抵押": 1}) ||
+		!reflect.DeepEqual(result.Stats.KeywordCounts, map[string]int{"设备": 1, "抵押": 1}) {
+		t.Fatalf("unexpected counts on page two: %+v", result)
+	}
 	r.MatchMode = "any"
 	result, err = Keyword(t.Context(), hitsOf(hits), docs, r)
 	if err != nil || result.Total != 4 || result.Stats.MatchedDocuments != 3 {
 		t.Fatalf("file OR: %+v %v", result, err)
+	}
+	if !reflect.DeepEqual(result.Stats.KeywordCounts, map[string]int{"设备": 3, "抵押": 2}) {
+		t.Fatalf("global counts: %v", result.Stats.KeywordCounts)
+	}
+	want := map[string]map[string]int{
+		"a": {"设备": 1, "抵押": 1},
+		"b": {"设备": 2, "抵押": 0},
+		"c": {"设备": 0, "抵押": 1},
+	}
+	for _, doc := range result.Documents {
+		if !reflect.DeepEqual(doc.KeywordCounts, want[doc.DocumentID]) {
+			t.Fatalf("%s counts: %v", doc.DocumentID, doc.KeywordCounts)
+		}
 	}
 }
 
@@ -87,6 +104,9 @@ func TestMultipleKeywordOverlapAndLiteralText(t *testing.T) {
 	if got := result.Chunks[0].Highlight; got != "&lt;<em>合同编号</em>&gt; <em>.*</em> <em>ABC</em>" {
 		t.Fatalf("unsafe/overlapping highlight %s", got)
 	}
+	if !reflect.DeepEqual(result.Stats.KeywordCounts, map[string]int{"合同": 1, "合同编号": 1, ".*": 1, "abc": 1}) {
+		t.Fatalf("overlap or normalized keyword counts: %v", result.Stats.KeywordCounts)
+	}
 }
 
 func TestMultipleKeywordsKeepCellBoundariesAndDeduplication(t *testing.T) {
@@ -99,10 +119,20 @@ func TestMultipleKeywordsKeepCellBoundariesAndDeduplication(t *testing.T) {
 	if err != nil || result.Stats.Occurrences != 2 || result.Stats.DeduplicatedOccurrences != 2 {
 		t.Fatalf("cell dedup %+v %v", result, err)
 	}
+	once := map[string]int{"设备": 1, "抵押": 1}
+	zero := map[string]int{"设备": 0, "抵押": 0}
+	if len(result.Chunks) != 2 || !reflect.DeepEqual(result.Chunks[1].Stats.KeywordCounts, once) ||
+		!reflect.DeepEqual(result.Chunks[1].CountedStats.KeywordCounts, zero) ||
+		!reflect.DeepEqual(result.Documents[0].KeywordCounts, once) || !reflect.DeepEqual(result.Stats.KeywordCounts, once) {
+		t.Fatalf("duplicate source per-keyword counts: %+v", result)
+	}
 	r.Keywords = []string{"设备\t抵押"}
 	result, err = Keyword(t.Context(), hitsOf([]Hit{hit}), docs, r)
 	if err != nil || result.Total != 0 {
 		t.Fatal("joined separate cells")
+	}
+	if !reflect.DeepEqual(result.Stats.KeywordCounts, map[string]int{"设备\t抵押": 0}) {
+		t.Fatalf("missing zero count: %v", result.Stats.KeywordCounts)
 	}
 }
 

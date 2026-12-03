@@ -35,6 +35,8 @@ const request = axios.create({
   timeout: 300000,
 });
 
+export { request as adminRequest };
+
 request.interceptors.request.use((config) => {
   const data = convertTheKeysOfTheObjectToSnake(config.data);
   const params = convertTheKeysOfTheObjectToSnake(config.params) as any;
@@ -79,6 +81,9 @@ request.interceptors.response.use(
   },
   (error) => {
     const { response } = error;
+    // Search cancellation and offline failures have no HTTP response to inspect.
+    // 搜索取消和离线失败没有 HTTP 响应，保留原始错误供调用方处理。
+    if (axios.isCancel(error) || !response) throw error;
     const { data } = response ?? {};
 
     if (error.message === 'Failed to fetch') {

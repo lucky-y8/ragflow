@@ -49,8 +49,9 @@ type Filter struct {
 	ValueType string `json:"value_type"`
 }
 type Counts struct {
-	Occurrences  int `json:"occurrences"`
-	MatchedChars int `json:"matched_chars"`
+	Occurrences   int            `json:"occurrences"`
+	MatchedChars  int            `json:"matched_chars"`
+	KeywordCounts map[string]int `json:"keyword_counts"`
 }
 type KeywordChunk struct {
 	ID                    string   `json:"id"`

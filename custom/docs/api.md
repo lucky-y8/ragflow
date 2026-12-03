@@ -35,6 +35,17 @@
 
 仅在已保存位置足够可靠时，按 Excel 单元格去重或重建完整父段；不跨不同单元格拼接，不补入停用/缺失子切片。字符计数按 Unicode 码点。来源不明确会标明 limitations，扫描完整不等于原文件解析完整。
 
+### 每个关键词出现多少次
+
+`keyword_counts` 的键是本次查询去重后的关键词，值是出现次数。比如同时查“转让”和“质押”，某文件的 `keyword_counts` 为 `{"转让": 3, "质押": 2}`，则该文件的 `occurrences` 为 5。单词查询和多词查询格式相同，未命中的词也返回 0。
+
+| 响应中的位置（相对于 `data`） | 统计范围 |
+|---|---|
+| `keyword_stats.keyword_counts` | 全部符合匹配模式的文件，覆盖所有页 |
+| `doc_aggs[].keyword_counts` | 该文件的所有命中片段，覆盖所有页 |
+| `chunks[].keyword_stats.keyword_counts` | 当前返回片段中能看到的逐词次数 |
+| `chunks[].counted_keyword_stats.keyword_counts` | 该片段按来源去重后实际计入文件和全局汇总的逐词次数 |
+
 ## 结构化查询
 
 `POST /api/v1/datasets/structured_search`

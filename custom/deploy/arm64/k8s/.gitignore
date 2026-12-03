@@ -1,0 +1,8 @@
+/*.tar
+/*.tar.sha256
+/build-info.json
+/.build/
+/.prepare-*/
+/config.yaml
+/apps.yaml
+/migrate.yaml

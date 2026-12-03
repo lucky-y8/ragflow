@@ -72,7 +72,8 @@ pre-commit:
           gofmt -w {staged_files}
         fi
     - name: check-yaml
-      run: python3 tools/hooks/check_files.py yaml
+      glob: "*.{yaml,yml}"
+      run: go run ./custom/checkyaml
     - name: check-json
       run: python3 tools/hooks/check_files.py json
     - name: check-case-conflict

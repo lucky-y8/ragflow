@@ -20,7 +20,9 @@ import (
 	"context"
 	"fmt"
 	"net/http"
+	"ragflow/custom/platform/access"
 	"ragflow/internal/common"
+	"ragflow/internal/dao"
 	"ragflow/internal/entity"
 	"ragflow/internal/permission"
 	"ragflow/internal/server/local"
@@ -155,8 +157,8 @@ func (h *AuthHandler) BetaAuthMiddleware() gin.HandlerFunc {
 	}
 }
 
-// AuthMiddleware authenticates API requests and rejects system admins from
-// using the tenant API surface.
+// AuthMiddleware retains tenant authentication and admits platform/admin identities only on the knowledge catalog.
+// AuthMiddleware 保留租户鉴权，仅在知识库接口目录内允许平台或超管身份。
 func (h *AuthHandler) AuthMiddleware() gin.HandlerFunc {
 	return func(c *gin.Context) {
 		ctx := c.Request.Context()
@@ -168,16 +170,30 @@ func (h *AuthHandler) AuthMiddleware() gin.HandlerFunc {
 		}
 
 		authViaAPIToken := false
-
-		identity, code, err := h.userService.ResolveAccessToken(ctx, token)
-		if err != nil {
-			identity, code, err = h.userService.ResolveAPIToken(ctx, token)
-			if err != nil {
-				common.Respond(c, http.StatusUnauthorized, code, nil, "Invalid access token")
-				c.Abort()
+		platformCredential := access.IsCredential(token)
+		knowledgeRoute := access.IsKnowledgeRoute(c.Request.Method, c.FullPath())
+		var identity *service.AuthIdentity
+		if platformCredential {
+			if !knowledgeRoute {
+				access.Reject(c, 403, "Platform key is not allowed on this API")
 				return
 			}
-			authViaAPIToken = true
+			if !access.Require(c, dao.DB) {
+				return
+			}
+		} else {
+			var code common.ErrorCode
+			var err error
+			identity, code, err = h.userService.ResolveAccessToken(ctx, token)
+			if err != nil {
+				identity, code, err = h.userService.ResolveAPIToken(ctx, token)
+				if err != nil {
+					common.Respond(c, http.StatusUnauthorized, code, nil, "Invalid access token")
+					c.Abort()
+					return
+				}
+				authViaAPIToken = true
+			}
 		}
 
 		// API keys are a paid capability: Trial tenants must upgrade first.
@@ -197,7 +213,8 @@ func (h *AuthHandler) AuthMiddleware() gin.HandlerFunc {
 			}
 		}
 
-		if identity.User.IsSuperuser != nil && *identity.User.IsSuperuser {
+		adminSession := identity != nil && identity.User.IsSuperuser != nil && *identity.User.IsSuperuser && !authViaAPIToken
+		if identity != nil && identity.User.IsSuperuser != nil && *identity.User.IsSuperuser && !(adminSession && knowledgeRoute) {
 			common.Respond(c, http.StatusForbidden, common.CodeForbidden, nil, "Super user shouldn't access the URL")
 			c.Abort()
 			return
@@ -212,9 +229,19 @@ func (h *AuthHandler) AuthMiddleware() gin.HandlerFunc {
 			return
 		}
 
-		setAuthIdentity(c, identity)
-		c.Set("email", identity.User.Email)
-		c.Set("auth_via_api_token", authViaAPIToken)
+		if platformCredential || adminSession {
+			if adminSession {
+				c.Set("platform_actor_id", identity.User.ID)
+			}
+			defer access.Record(c, dao.DB)
+			if !access.UseDatasetWorkspace(c, dao.DB) {
+				return
+			}
+		} else {
+			setAuthIdentity(c, identity)
+			c.Set("email", identity.User.Email)
+			c.Set("auth_via_api_token", authViaAPIToken)
+		}
 		c.Next()
 	}
 }

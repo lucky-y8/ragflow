@@ -15,6 +15,8 @@
  */
 
 import { customDatasetRoutes } from '@custom/integration';
+import { PlatformKeyRoute } from '@custom/platform-key/integration';
+import { AdminDatasetsRoute } from '@custom/admin-datasets/integration';
 import { lazy, memo, Suspense } from 'react';
 import { createBrowserRouter, Navigate, type RouteObject } from 'react-router';
 import FallbackComponent from './components/fallback-component';
@@ -411,6 +413,8 @@ const routeConfigOptions = [
                 path: Routes.AdminSandboxSettings,
                 Component: () => import('@/pages/admin/sandbox-settings'),
               },
+              PlatformKeyRoute,
+              AdminDatasetsRoute,
               ...(IS_ENTERPRISE
                 ? [
                     {

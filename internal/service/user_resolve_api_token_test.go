@@ -41,7 +41,7 @@ func newAPITokenTestDB(t *testing.T) *gorm.DB {
 	if err != nil {
 		t.Fatalf("open sqlite: %v", err)
 	}
-	if err := db.AutoMigrate(&entity.User{}); err != nil {
+	if err := db.AutoMigrate(&entity.User{}, &entity.Tenant{}, &entity.UserTenant{}); err != nil {
 		t.Fatalf("migrate user: %v", err)
 	}
 	return db
@@ -68,6 +68,12 @@ func TestResolveAPITokenIdentityResolvesUserByStringID(t *testing.T) {
 	t.Cleanup(func() { dao.DB = orig })
 
 	uid := apiTokenUserIDHex
+	status := "1"
+	for _, row := range []any{&entity.Tenant{ID: "tenant-1", Status: &status}, &entity.UserTenant{ID: "membership-1", UserID: uid, TenantID: "tenant-1", Role: "owner", Status: &status}} {
+		if err := db.Create(row).Error; err != nil {
+			t.Fatal(err)
+		}
+	}
 	apiToken := &entity.APIToken{UserID: &uid, TenantID: "tenant-1"}
 	identity, code, err := (&UserService{}).resolveAPITokenIdentity(context.Background(), apiToken)
 	if err != nil {

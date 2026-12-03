@@ -20,11 +20,28 @@ type segmentMatches struct {
 	cross          int
 }
 
+func newKeywordCounts(keywords []string) map[string]int {
+	counts := make(map[string]int, len(keywords))
+	for _, keyword := range keywords {
+		counts[keyword] = 0
+	}
+	return counts
+}
+
+func (c *Counts) add(other Counts) {
+	c.Occurrences += other.Occurrences
+	c.MatchedChars += other.MatchedChars
+	for keyword, count := range other.KeywordCounts {
+		c.KeywordCounts[keyword] += count
+	}
+}
+
 func matchSegment(s segment, patterns []*regexp.Regexp, keywords []string, seen map[string]bool, check checkProgress) (*segmentMatches, error) {
 	out := &segmentMatches{}
 	touched := map[string]bool{}
-	matchedTerms := make([]bool, len(patterns))
 	for termIndex, pattern := range patterns {
+		before := out.stats.Occurrences
+		countedBefore := out.counted.Occurrences
 		for _, u := range s.units {
 			if err := check(); err != nil {
 				return nil, err
@@ -42,7 +59,6 @@ func matchSegment(s segment, patterns []*regexp.Regexp, keywords []string, seen 
 					return nil, errors.New("A document exceeds the match count limit. No partial results were returned.")
 				}
 				out.spans = append(out.spans, [2]int{left, right})
-				matchedTerms[termIndex] = true
 				if len(out.spans)%1024 == 0 {
 					if err := check(); err != nil {
 						return nil, err
@@ -69,14 +85,19 @@ func matchSegment(s segment, patterns []*regexp.Regexp, keywords []string, seen 
 				}
 			}
 		}
+		if out.stats.Occurrences > before {
+			if out.stats.KeywordCounts == nil {
+				out.stats.KeywordCounts = newKeywordCounts(keywords)
+				out.counted.KeywordCounts = newKeywordCounts(keywords)
+			}
+			keyword := keywords[termIndex]
+			out.keywords = append(out.keywords, keyword)
+			out.stats.KeywordCounts[keyword] = out.stats.Occurrences - before
+			out.counted.KeywordCounts[keyword] = out.counted.Occurrences - countedBefore
+		}
 	}
 	if len(out.spans) == 0 {
 		return nil, nil
-	}
-	for i, matched := range matchedTerms {
-		if matched {
-			out.keywords = append(out.keywords, keywords[i])
-		}
 	}
 	// Counts remain per keyword; highlighting covers the union of overlapping spans.
 	sort.Slice(out.spans, func(i, j int) bool {
@@ -158,6 +179,7 @@ func Keyword(ctx context.Context, hits Walk, documents Documents, r Request) (Ke
 	end := begin + r.PageSize
 	allLimits := map[string]bool{}
 	stats := &result.Stats
+	stats.KeywordCounts = newKeywordCounts(keywords)
 	stats.Keyword = r.Question
 	if len(r.Keywords) > 0 {
 		stats.Keywords = keywords
@@ -188,6 +210,7 @@ func Keyword(ctx context.Context, hits Walk, documents Documents, r Request) (Ke
 			}
 		}
 		aggregate := DocumentCounts{DocumentID: id, DocumentName: doc.Name, DatasetID: doc.DatasetID, Limitations: sortedKeys(limits)}
+		aggregate.KeywordCounts = newKeywordCounts(keywords)
 		aggregate.InitialRegCertNo = InitialRegCertNo(doc.Name)
 		seen := map[string]bool{}
 		matchedIDs := map[string]bool{}
@@ -200,15 +223,12 @@ func Keyword(ctx context.Context, hits Walk, documents Documents, r Request) (Ke
 				continue
 			}
 			result.Total++
-			stats.Occurrences += matched.counted.Occurrences
-			stats.MatchedChars += matched.counted.MatchedChars
 			stats.DeduplicatedOccurrences += matched.stats.Occurrences - matched.counted.Occurrences
 			stats.CrossChunkOccurrences += matched.cross
 			for _, id := range matched.ids {
 				matchedIDs[id] = true
 			}
-			aggregate.Occurrences += matched.counted.Occurrences
-			aggregate.MatchedChars += matched.counted.MatchedChars
+			aggregate.add(matched.counted)
 			if begin < result.Total && result.Total <= end {
 				keywords := s.hit.Source.ImportantKeywords
 				if keywords == nil {
@@ -224,6 +244,7 @@ func Keyword(ctx context.Context, hits Walk, documents Documents, r Request) (Ke
 		}
 		aggregate.Count = len(matchedIDs)
 		stats.MatchedChunks += aggregate.Count
+		stats.add(aggregate.Counts)
 		if aggregate.Count > 0 {
 			result.Documents = append(result.Documents, aggregate)
 		}

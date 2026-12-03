@@ -10,8 +10,6 @@ import sys
 import tokenize
 from pathlib import Path
 
-import yaml
-
 MERGE_PATTERNS = ("<<<<<<< ", "=======\n", ">>>>>>> ")
 
 # Printable ASCII (0x20-0x7E) plus newline — matches the regex used by the
@@ -62,18 +60,6 @@ def check_json(paths: list[Path], fix: bool = False) -> int:
             json.loads(path.read_text(encoding="utf-8"))
         except (json.JSONDecodeError, OSError, UnicodeDecodeError) as exc:
             errors.append(f"invalid json: {path}: {exc}")
-    return _report(errors)
-
-
-def check_yaml(paths: list[Path], fix: bool = False) -> int:
-    errors: list[str] = []
-    for path in paths:
-        if path.suffix not in {".yaml", ".yml"} or not path.is_file():
-            continue
-        try:
-            yaml.safe_load(path.read_text(encoding="utf-8"))
-        except (yaml.YAMLError, OSError, UnicodeDecodeError) as exc:
-            errors.append(f"invalid yaml: {path}: {exc}")
     return _report(errors)
 
 
@@ -243,7 +229,6 @@ def check_comment_ascii(paths: list[Path], fix: bool = False) -> int:
 
 CHECKS = {
     "json": check_json,
-    "yaml": check_yaml,
     "eof": check_eof,
     "trailing-whitespace": check_trailing_whitespace,
     "mixed-line-ending": check_mixed_line_endings,

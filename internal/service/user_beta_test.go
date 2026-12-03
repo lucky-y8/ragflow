@@ -71,9 +71,9 @@ func TestUserServiceResolveBetaAPIToken(t *testing.T) {
 	}).Error; err != nil {
 		t.Fatalf("failed to create api token: %v", err)
 	}
-	expectedTenantID, err := resolveUserAuthTenant(ctx, &entity.User{ID: "user-1"}, "tenant-1")
-	if err != nil {
-		t.Fatalf("resolveUserAuthTenant() failed: %v", err)
+	expectedTenantID := "tenant-1"
+	if err := dao.DB.Create(&entity.Tenant{ID: expectedTenantID, Status: &status}).Error; err != nil {
+		t.Fatal(err)
 	}
 
 	svc := NewUserService()

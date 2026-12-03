@@ -25,6 +25,7 @@ import (
 	"encoding/hex"
 	"fmt"
 	"hash"
+	keyidentity "ragflow/custom/identity"
 	"ragflow/internal/common"
 	"ragflow/internal/engine/kvrocks"
 	"ragflow/internal/entity"
@@ -793,7 +794,7 @@ func (s *UserService) resolveAPITokenIdentity(ctx context.Context, apiToken *ent
 	if user.AccessToken == nil || *user.AccessToken == "" {
 		return nil, common.CodeUnauthorized, fmt.Errorf("user has empty access_token in database")
 	}
-	tenantID, err := resolveUserAuthTenant(ctx, user, apiToken.TenantID)
+	tenantID, err := keyidentity.ResolveTenant(ctx, dao.DB, user, apiToken.TenantID)
 	if err != nil {
 		return nil, common.CodeUnauthorized, err
 	}

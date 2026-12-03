@@ -54,11 +54,17 @@
           "term_similarity": null,
           "keyword_stats": {
             "occurrences": 2,
-            "matched_chars": 10
+            "matched_chars": 10,
+            "keyword_counts": {
+              "供应商名称": 2
+            }
           },
           "counted_keyword_stats": {
             "occurrences": 2,
-            "matched_chars": 10
+            "matched_chars": 10,
+            "keyword_counts": {
+              "供应商名称": 2
+            }
           },
           "source_chunk_ids": [
             "1"
@@ -79,7 +85,10 @@
           "limitations": [
             "missing_source_boundaries"
           ],
-          "initial_reg_cert_no": ""
+          "initial_reg_cert_no": "",
+          "keyword_counts": {
+            "供应商名称": 2
+          }
         }
       ],
       "page": 1,
@@ -101,7 +110,10 @@
         ],
         "deduplicated_occurrences": 0,
         "cross_chunk_occurrences": 0,
-        "elapsed_ms": 0
+        "elapsed_ms": 0,
+        "keyword_counts": {
+          "供应商名称": 2
+        }
       }
     }
   },
@@ -146,7 +158,10 @@
         "limitations": [],
         "deduplicated_occurrences": 0,
         "cross_chunk_occurrences": 0,
-        "elapsed_ms": 0
+        "elapsed_ms": 0,
+        "keyword_counts": {
+          "供应商名称": 0
+        }
       }
     }
   },
@@ -193,7 +208,10 @@
           "limitations": [
             "missing_source_boundaries"
           ],
-          "initial_reg_cert_no": ""
+          "initial_reg_cert_no": "",
+          "keyword_counts": {
+            "供应商名称": 1
+          }
         }
       ],
       "page": 100,
@@ -215,7 +233,10 @@
         ],
         "deduplicated_occurrences": 0,
         "cross_chunk_occurrences": 0,
-        "elapsed_ms": 0
+        "elapsed_ms": 0,
+        "keyword_counts": {
+          "供应商名称": 1
+        }
       }
     }
   },
@@ -309,11 +330,17 @@
           "term_similarity": null,
           "keyword_stats": {
             "occurrences": 1,
-            "matched_chars": 5
+            "matched_chars": 5,
+            "keyword_counts": {
+              "供应商名称": 1
+            }
           },
           "counted_keyword_stats": {
             "occurrences": 1,
-            "matched_chars": 5
+            "matched_chars": 5,
+            "keyword_counts": {
+              "供应商名称": 1
+            }
           },
           "source_chunk_ids": [
             "1"
@@ -334,7 +361,10 @@
           "limitations": [
             "missing_source_boundaries"
           ],
-          "initial_reg_cert_no": ""
+          "initial_reg_cert_no": "",
+          "keyword_counts": {
+            "供应商名称": 1
+          }
         }
       ],
       "page": 1,
@@ -356,7 +386,10 @@
         ],
         "deduplicated_occurrences": 0,
         "cross_chunk_occurrences": 0,
-        "elapsed_ms": 0
+        "elapsed_ms": 0,
+        "keyword_counts": {
+          "供应商名称": 1
+        }
       }
     }
   },
@@ -416,11 +449,17 @@
           "term_similarity": null,
           "keyword_stats": {
             "occurrences": 1,
-            "matched_chars": 5
+            "matched_chars": 5,
+            "keyword_counts": {
+              "供应商名称": 1
+            }
           },
           "counted_keyword_stats": {
             "occurrences": 1,
-            "matched_chars": 5
+            "matched_chars": 5,
+            "keyword_counts": {
+              "供应商名称": 1
+            }
           },
           "source_chunk_ids": [
             "1"
@@ -444,11 +483,17 @@
           "term_similarity": null,
           "keyword_stats": {
             "occurrences": 1,
-            "matched_chars": 5
+            "matched_chars": 5,
+            "keyword_counts": {
+              "供应商名称": 1
+            }
           },
           "counted_keyword_stats": {
             "occurrences": 1,
-            "matched_chars": 5
+            "matched_chars": 5,
+            "keyword_counts": {
+              "供应商名称": 1
+            }
           },
           "source_chunk_ids": [
             "2"
@@ -469,7 +514,10 @@
           "limitations": [
             "missing_source_boundaries"
           ],
-          "initial_reg_cert_no": ""
+          "initial_reg_cert_no": "",
+          "keyword_counts": {
+            "供应商名称": 2
+          }
         }
       ],
       "page": 1,
@@ -491,7 +539,10 @@
         ],
         "deduplicated_occurrences": 0,
         "cross_chunk_occurrences": 0,
-        "elapsed_ms": 0
+        "elapsed_ms": 0,
+        "keyword_counts": {
+          "供应商名称": 2
+        }
       }
     }
   },
@@ -542,11 +593,17 @@
           "term_similarity": null,
           "keyword_stats": {
             "occurrences": 1,
-            "matched_chars": 2
+            "matched_chars": 2,
+            "keyword_counts": {
+              ".*": 1
+            }
           },
           "counted_keyword_stats": {
             "occurrences": 1,
-            "matched_chars": 2
+            "matched_chars": 2,
+            "keyword_counts": {
+              ".*": 1
+            }
           },
           "source_chunk_ids": [
             "1"
@@ -567,7 +624,10 @@
           "limitations": [
             "missing_source_boundaries"
           ],
-          "initial_reg_cert_no": ""
+          "initial_reg_cert_no": "",
+          "keyword_counts": {
+            ".*": 1
+          }
         }
       ],
       "page": 1,
@@ -589,7 +649,10 @@
         ],
         "deduplicated_occurrences": 0,
         "cross_chunk_occurrences": 0,
-        "elapsed_ms": 0
+        "elapsed_ms": 0,
+        "keyword_counts": {
+          ".*": 1
+        }
       }
     }
   },
@@ -645,7 +708,10 @@
         ],
         "deduplicated_occurrences": 0,
         "cross_chunk_occurrences": 0,
-        "elapsed_ms": 0
+        "elapsed_ms": 0,
+        "keyword_counts": {
+          ".*": 0
+        }
       }
     }
   },
@@ -696,11 +762,17 @@
           "term_similarity": null,
           "keyword_stats": {
             "occurrences": 1,
-            "matched_chars": 3
+            "matched_chars": 3,
+            "keyword_counts": {
+              "ABC": 1
+            }
           },
           "counted_keyword_stats": {
             "occurrences": 1,
-            "matched_chars": 3
+            "matched_chars": 3,
+            "keyword_counts": {
+              "ABC": 1
+            }
           },
           "source_chunk_ids": [
             "1"
@@ -721,7 +793,10 @@
           "limitations": [
             "missing_source_boundaries"
           ],
-          "initial_reg_cert_no": ""
+          "initial_reg_cert_no": "",
+          "keyword_counts": {
+            "ABC": 1
+          }
         }
       ],
       "page": 1,
@@ -743,7 +818,10 @@
         ],
         "deduplicated_occurrences": 0,
         "cross_chunk_occurrences": 0,
-        "elapsed_ms": 0
+        "elapsed_ms": 0,
+        "keyword_counts": {
+          "ABC": 1
+        }
       }
     }
   },
@@ -794,11 +872,17 @@
           "term_similarity": null,
           "keyword_stats": {
             "occurrences": 2,
-            "matched_chars": 6
+            "matched_chars": 6,
+            "keyword_counts": {
+              "ABC": 2
+            }
           },
           "counted_keyword_stats": {
             "occurrences": 2,
-            "matched_chars": 6
+            "matched_chars": 6,
+            "keyword_counts": {
+              "ABC": 2
+            }
           },
           "source_chunk_ids": [
             "1"
@@ -819,7 +903,10 @@
           "limitations": [
             "missing_source_boundaries"
           ],
-          "initial_reg_cert_no": ""
+          "initial_reg_cert_no": "",
+          "keyword_counts": {
+            "ABC": 2
+          }
         }
       ],
       "page": 1,
@@ -841,7 +928,10 @@
         ],
         "deduplicated_occurrences": 0,
         "cross_chunk_occurrences": 0,
-        "elapsed_ms": 0
+        "elapsed_ms": 0,
+        "keyword_counts": {
+          "ABC": 2
+        }
       }
     }
   },
@@ -892,11 +982,17 @@
           "term_similarity": null,
           "keyword_stats": {
             "occurrences": 2,
-            "matched_chars": 2
+            "matched_chars": 2,
+            "keyword_counts": {
+              "😀": 2
+            }
           },
           "counted_keyword_stats": {
             "occurrences": 2,
-            "matched_chars": 2
+            "matched_chars": 2,
+            "keyword_counts": {
+              "😀": 2
+            }
           },
           "source_chunk_ids": [
             "1"
@@ -917,7 +1013,10 @@
           "limitations": [
             "missing_source_boundaries"
           ],
-          "initial_reg_cert_no": ""
+          "initial_reg_cert_no": "",
+          "keyword_counts": {
+            "😀": 2
+          }
         }
       ],
       "page": 1,
@@ -939,7 +1038,10 @@
         ],
         "deduplicated_occurrences": 0,
         "cross_chunk_occurrences": 0,
-        "elapsed_ms": 0
+        "elapsed_ms": 0,
+        "keyword_counts": {
+          "😀": 2
+        }
       }
     }
   },
@@ -990,11 +1092,17 @@
           "term_similarity": null,
           "keyword_stats": {
             "occurrences": 1,
-            "matched_chars": 2
+            "matched_chars": 2,
+            "keyword_counts": {
+              "aa": 1
+            }
           },
           "counted_keyword_stats": {
             "occurrences": 1,
-            "matched_chars": 2
+            "matched_chars": 2,
+            "keyword_counts": {
+              "aa": 1
+            }
           },
           "source_chunk_ids": [
             "1"
@@ -1015,7 +1123,10 @@
           "limitations": [
             "missing_source_boundaries"
           ],
-          "initial_reg_cert_no": ""
+          "initial_reg_cert_no": "",
+          "keyword_counts": {
+            "aa": 1
+          }
         }
       ],
       "page": 1,
@@ -1037,7 +1148,10 @@
         ],
         "deduplicated_occurrences": 0,
         "cross_chunk_occurrences": 0,
-        "elapsed_ms": 0
+        "elapsed_ms": 0,
+        "keyword_counts": {
+          "aa": 1
+        }
       }
     }
   },
@@ -1122,11 +1236,17 @@
           "term_similarity": null,
           "keyword_stats": {
             "occurrences": 1,
-            "matched_chars": 5
+            "matched_chars": 5,
+            "keyword_counts": {
+              "供应商名称": 1
+            }
           },
           "counted_keyword_stats": {
             "occurrences": 1,
-            "matched_chars": 5
+            "matched_chars": 5,
+            "keyword_counts": {
+              "供应商名称": 1
+            }
           },
           "source_chunk_ids": [
             "1"
@@ -1158,11 +1278,17 @@
           "term_similarity": null,
           "keyword_stats": {
             "occurrences": 1,
-            "matched_chars": 5
+            "matched_chars": 5,
+            "keyword_counts": {
+              "供应商名称": 1
+            }
           },
           "counted_keyword_stats": {
             "occurrences": 0,
-            "matched_chars": 0
+            "matched_chars": 0,
+            "keyword_counts": {
+              "供应商名称": 0
+            }
           },
           "source_chunk_ids": [
             "2"
@@ -1181,7 +1307,10 @@
           "occurrences": 1,
           "matched_chars": 5,
           "limitations": [],
-          "initial_reg_cert_no": ""
+          "initial_reg_cert_no": "",
+          "keyword_counts": {
+            "供应商名称": 1
+          }
         }
       ],
       "page": 1,
@@ -1201,7 +1330,10 @@
         "limitations": [],
         "deduplicated_occurrences": 1,
         "cross_chunk_occurrences": 0,
-        "elapsed_ms": 0
+        "elapsed_ms": 0,
+        "keyword_counts": {
+          "供应商名称": 1
+        }
       }
     }
   },
@@ -1286,11 +1418,17 @@
           "term_similarity": null,
           "keyword_stats": {
             "occurrences": 1,
-            "matched_chars": 5
+            "matched_chars": 5,
+            "keyword_counts": {
+              "供应商名称": 1
+            }
           },
           "counted_keyword_stats": {
             "occurrences": 1,
-            "matched_chars": 5
+            "matched_chars": 5,
+            "keyword_counts": {
+              "供应商名称": 1
+            }
           },
           "source_chunk_ids": [
             "1"
@@ -1309,7 +1447,10 @@
           "occurrences": 1,
           "matched_chars": 5,
           "limitations": [],
-          "initial_reg_cert_no": ""
+          "initial_reg_cert_no": "",
+          "keyword_counts": {
+            "供应商名称": 1
+          }
         }
       ],
       "page": 1,
@@ -1329,7 +1470,10 @@
         "limitations": [],
         "deduplicated_occurrences": 1,
         "cross_chunk_occurrences": 0,
-        "elapsed_ms": 0
+        "elapsed_ms": 0,
+        "keyword_counts": {
+          "供应商名称": 1
+        }
       }
     }
   },
@@ -1414,11 +1558,17 @@
           "term_similarity": null,
           "keyword_stats": {
             "occurrences": 1,
-            "matched_chars": 5
+            "matched_chars": 5,
+            "keyword_counts": {
+              "供应商名称": 1
+            }
           },
           "counted_keyword_stats": {
             "occurrences": 0,
-            "matched_chars": 0
+            "matched_chars": 0,
+            "keyword_counts": {
+              "供应商名称": 0
+            }
           },
           "source_chunk_ids": [
             "2"
@@ -1437,7 +1587,10 @@
           "occurrences": 1,
           "matched_chars": 5,
           "limitations": [],
-          "initial_reg_cert_no": ""
+          "initial_reg_cert_no": "",
+          "keyword_counts": {
+            "供应商名称": 1
+          }
         }
       ],
       "page": 2,
@@ -1457,7 +1610,10 @@
         "limitations": [],
         "deduplicated_occurrences": 1,
         "cross_chunk_occurrences": 0,
-        "elapsed_ms": 0
+        "elapsed_ms": 0,
+        "keyword_counts": {
+          "供应商名称": 1
+        }
       }
     }
   },
@@ -1563,11 +1719,17 @@
           "term_similarity": null,
           "keyword_stats": {
             "occurrences": 3,
-            "matched_chars": 15
+            "matched_chars": 15,
+            "keyword_counts": {
+              "供应商名称": 3
+            }
           },
           "counted_keyword_stats": {
             "occurrences": 3,
-            "matched_chars": 15
+            "matched_chars": 15,
+            "keyword_counts": {
+              "供应商名称": 3
+            }
           },
           "source_chunk_ids": [
             "1"
@@ -1599,11 +1761,17 @@
           "term_similarity": null,
           "keyword_stats": {
             "occurrences": 1,
-            "matched_chars": 5
+            "matched_chars": 5,
+            "keyword_counts": {
+              "供应商名称": 1
+            }
           },
           "counted_keyword_stats": {
             "occurrences": 1,
-            "matched_chars": 5
+            "matched_chars": 5,
+            "keyword_counts": {
+              "供应商名称": 1
+            }
           },
           "source_chunk_ids": [
             "2"
@@ -1635,11 +1803,17 @@
           "term_similarity": null,
           "keyword_stats": {
             "occurrences": 1,
-            "matched_chars": 5
+            "matched_chars": 5,
+            "keyword_counts": {
+              "供应商名称": 1
+            }
           },
           "counted_keyword_stats": {
             "occurrences": 1,
-            "matched_chars": 5
+            "matched_chars": 5,
+            "keyword_counts": {
+              "供应商名称": 1
+            }
           },
           "source_chunk_ids": [
             "3"
@@ -1658,7 +1832,10 @@
           "occurrences": 4,
           "matched_chars": 20,
           "limitations": [],
-          "initial_reg_cert_no": ""
+          "initial_reg_cert_no": "",
+          "keyword_counts": {
+            "供应商名称": 4
+          }
         },
         {
           "doc_id": "other",
@@ -1668,7 +1845,10 @@
           "occurrences": 1,
           "matched_chars": 5,
           "limitations": [],
-          "initial_reg_cert_no": ""
+          "initial_reg_cert_no": "",
+          "keyword_counts": {
+            "供应商名称": 1
+          }
         }
       ],
       "page": 1,
@@ -1688,7 +1868,10 @@
         "limitations": [],
         "deduplicated_occurrences": 0,
         "cross_chunk_occurrences": 0,
-        "elapsed_ms": 0
+        "elapsed_ms": 0,
+        "keyword_counts": {
+          "供应商名称": 5
+        }
       }
     }
   },
@@ -1773,11 +1956,17 @@
           "term_similarity": null,
           "keyword_stats": {
             "occurrences": 3,
-            "matched_chars": 15
+            "matched_chars": 15,
+            "keyword_counts": {
+              "供应商名称": 3
+            }
           },
           "counted_keyword_stats": {
             "occurrences": 3,
-            "matched_chars": 15
+            "matched_chars": 15,
+            "keyword_counts": {
+              "供应商名称": 3
+            }
           },
           "source_chunk_ids": [
             "1"
@@ -1809,11 +1998,17 @@
           "term_similarity": null,
           "keyword_stats": {
             "occurrences": 3,
-            "matched_chars": 15
+            "matched_chars": 15,
+            "keyword_counts": {
+              "供应商名称": 3
+            }
           },
           "counted_keyword_stats": {
             "occurrences": 0,
-            "matched_chars": 0
+            "matched_chars": 0,
+            "keyword_counts": {
+              "供应商名称": 0
+            }
           },
           "source_chunk_ids": [
             "2"
@@ -1832,7 +2027,10 @@
           "occurrences": 3,
           "matched_chars": 15,
           "limitations": [],
-          "initial_reg_cert_no": ""
+          "initial_reg_cert_no": "",
+          "keyword_counts": {
+            "供应商名称": 3
+          }
         }
       ],
       "page": 1,
@@ -1852,7 +2050,10 @@
         "limitations": [],
         "deduplicated_occurrences": 3,
         "cross_chunk_occurrences": 0,
-        "elapsed_ms": 0
+        "elapsed_ms": 0,
+        "keyword_counts": {
+          "供应商名称": 3
+        }
       }
     }
   },
@@ -1937,11 +2138,17 @@
           "term_similarity": null,
           "keyword_stats": {
             "occurrences": 1,
-            "matched_chars": 5
+            "matched_chars": 5,
+            "keyword_counts": {
+              "供应商名称": 1
+            }
           },
           "counted_keyword_stats": {
             "occurrences": 1,
-            "matched_chars": 5
+            "matched_chars": 5,
+            "keyword_counts": {
+              "供应商名称": 1
+            }
           },
           "source_chunk_ids": [
             "1"
@@ -1973,11 +2180,17 @@
           "term_similarity": null,
           "keyword_stats": {
             "occurrences": 1,
-            "matched_chars": 5
+            "matched_chars": 5,
+            "keyword_counts": {
+              "供应商名称": 1
+            }
           },
           "counted_keyword_stats": {
             "occurrences": 1,
-            "matched_chars": 5
+            "matched_chars": 5,
+            "keyword_counts": {
+              "供应商名称": 1
+            }
           },
           "source_chunk_ids": [
             "2"
@@ -1998,7 +2211,10 @@
           "limitations": [
             "conflicting_cell_values"
           ],
-          "initial_reg_cert_no": ""
+          "initial_reg_cert_no": "",
+          "keyword_counts": {
+            "供应商名称": 2
+          }
         }
       ],
       "page": 1,
@@ -2020,7 +2236,10 @@
         ],
         "deduplicated_occurrences": 0,
         "cross_chunk_occurrences": 0,
-        "elapsed_ms": 0
+        "elapsed_ms": 0,
+        "keyword_counts": {
+          "供应商名称": 2
+        }
       }
     }
   },
@@ -2088,11 +2307,17 @@
           "term_similarity": null,
           "keyword_stats": {
             "occurrences": 1,
-            "matched_chars": 5
+            "matched_chars": 5,
+            "keyword_counts": {
+              "供应商名称": 1
+            }
           },
           "counted_keyword_stats": {
             "occurrences": 1,
-            "matched_chars": 5
+            "matched_chars": 5,
+            "keyword_counts": {
+              "供应商名称": 1
+            }
           },
           "source_chunk_ids": [
             "1"
@@ -2111,7 +2336,10 @@
           "occurrences": 1,
           "matched_chars": 5,
           "limitations": [],
-          "initial_reg_cert_no": ""
+          "initial_reg_cert_no": "",
+          "keyword_counts": {
+            "供应商名称": 1
+          }
         }
       ],
       "page": 1,
@@ -2131,7 +2359,10 @@
         "limitations": [],
         "deduplicated_occurrences": 0,
         "cross_chunk_occurrences": 0,
-        "elapsed_ms": 0
+        "elapsed_ms": 0,
+        "keyword_counts": {
+          "供应商名称": 1
+        }
       }
     }
   },
@@ -2199,11 +2430,17 @@
           "term_similarity": null,
           "keyword_stats": {
             "occurrences": 1,
-            "matched_chars": 3
+            "matched_chars": 3,
+            "keyword_counts": {
+              "A&B": 1
+            }
           },
           "counted_keyword_stats": {
             "occurrences": 1,
-            "matched_chars": 3
+            "matched_chars": 3,
+            "keyword_counts": {
+              "A&B": 1
+            }
           },
           "source_chunk_ids": [
             "1"
@@ -2222,7 +2459,10 @@
           "occurrences": 1,
           "matched_chars": 3,
           "limitations": [],
-          "initial_reg_cert_no": ""
+          "initial_reg_cert_no": "",
+          "keyword_counts": {
+            "A&B": 1
+          }
         }
       ],
       "page": 1,
@@ -2242,7 +2482,10 @@
         "limitations": [],
         "deduplicated_occurrences": 0,
         "cross_chunk_occurrences": 0,
-        "elapsed_ms": 0
+        "elapsed_ms": 0,
+        "keyword_counts": {
+          "A&B": 1
+        }
       }
     }
   },
@@ -2305,7 +2548,10 @@
         "limitations": [],
         "deduplicated_occurrences": 0,
         "cross_chunk_occurrences": 0,
-        "elapsed_ms": 0
+        "elapsed_ms": 0,
+        "keyword_counts": {
+          "Sheet": 0
+        }
       }
     }
   },
@@ -2368,7 +2614,10 @@
         "limitations": [],
         "deduplicated_occurrences": 0,
         "cross_chunk_occurrences": 0,
-        "elapsed_ms": 0
+        "elapsed_ms": 0,
+        "keyword_counts": {
+          "th": 0
+        }
       }
     }
   },
@@ -2420,11 +2669,17 @@
           "term_similarity": null,
           "keyword_stats": {
             "occurrences": 1,
-            "matched_chars": 5
+            "matched_chars": 5,
+            "keyword_counts": {
+              "供应商名称": 1
+            }
           },
           "counted_keyword_stats": {
             "occurrences": 1,
-            "matched_chars": 5
+            "matched_chars": 5,
+            "keyword_counts": {
+              "供应商名称": 1
+            }
           },
           "source_chunk_ids": [
             "1"
@@ -2445,7 +2700,10 @@
           "limitations": [
             "missing_source_boundaries"
           ],
-          "initial_reg_cert_no": ""
+          "initial_reg_cert_no": "",
+          "keyword_counts": {
+            "供应商名称": 1
+          }
         }
       ],
       "page": 1,
@@ -2467,7 +2725,10 @@
         ],
         "deduplicated_occurrences": 0,
         "cross_chunk_occurrences": 0,
-        "elapsed_ms": 0
+        "elapsed_ms": 0,
+        "keyword_counts": {
+          "供应商名称": 1
+        }
       }
     }
   },
@@ -2535,11 +2796,17 @@
           "term_similarity": null,
           "keyword_stats": {
             "occurrences": 1,
-            "matched_chars": 5
+            "matched_chars": 5,
+            "keyword_counts": {
+              "供应商名称": 1
+            }
           },
           "counted_keyword_stats": {
             "occurrences": 1,
-            "matched_chars": 5
+            "matched_chars": 5,
+            "keyword_counts": {
+              "供应商名称": 1
+            }
           },
           "source_chunk_ids": [
             "1"
@@ -2560,7 +2827,10 @@
           "limitations": [
             "missing_source_boundaries"
           ],
-          "initial_reg_cert_no": ""
+          "initial_reg_cert_no": "",
+          "keyword_counts": {
+            "供应商名称": 1
+          }
         }
       ],
       "page": 1,
@@ -2582,7 +2852,10 @@
         ],
         "deduplicated_occurrences": 0,
         "cross_chunk_occurrences": 0,
-        "elapsed_ms": 0
+        "elapsed_ms": 0,
+        "keyword_counts": {
+          "供应商名称": 1
+        }
       }
     }
   },
@@ -2650,11 +2923,17 @@
           "term_similarity": null,
           "keyword_stats": {
             "occurrences": 1,
-            "matched_chars": 5
+            "matched_chars": 5,
+            "keyword_counts": {
+              "供应商名称": 1
+            }
           },
           "counted_keyword_stats": {
             "occurrences": 1,
-            "matched_chars": 5
+            "matched_chars": 5,
+            "keyword_counts": {
+              "供应商名称": 1
+            }
           },
           "source_chunk_ids": [
             "1"
@@ -2675,7 +2954,10 @@
           "limitations": [
             "missing_source_boundaries"
           ],
-          "initial_reg_cert_no": ""
+          "initial_reg_cert_no": "",
+          "keyword_counts": {
+            "供应商名称": 1
+          }
         }
       ],
       "page": 1,
@@ -2697,7 +2979,10 @@
         ],
         "deduplicated_occurrences": 0,
         "cross_chunk_occurrences": 0,
-        "elapsed_ms": 0
+        "elapsed_ms": 0,
+        "keyword_counts": {
+          "供应商名称": 1
+        }
       }
     }
   },
@@ -2786,11 +3071,17 @@
           "term_similarity": null,
           "keyword_stats": {
             "occurrences": 1,
-            "matched_chars": 4
+            "matched_chars": 4,
+            "keyword_counts": {
+              "xxxx": 1
+            }
           },
           "counted_keyword_stats": {
             "occurrences": 1,
-            "matched_chars": 4
+            "matched_chars": 4,
+            "keyword_counts": {
+              "xxxx": 1
+            }
           },
           "source_chunk_ids": [
             "1",
@@ -2812,7 +3103,10 @@
           "limitations": [
             "between_parent_boundaries"
           ],
-          "initial_reg_cert_no": ""
+          "initial_reg_cert_no": "",
+          "keyword_counts": {
+            "xxxx": 1
+          }
         }
       ],
       "page": 1,
@@ -2834,7 +3128,10 @@
         ],
         "deduplicated_occurrences": 0,
         "cross_chunk_occurrences": 1,
-        "elapsed_ms": 0
+        "elapsed_ms": 0,
+        "keyword_counts": {
+          "xxxx": 1
+        }
       }
     }
   },
@@ -2921,7 +3218,10 @@
         ],
         "deduplicated_occurrences": 0,
         "cross_chunk_occurrences": 0,
-        "elapsed_ms": 0
+        "elapsed_ms": 0,
+        "keyword_counts": {
+          "xxxx": 0
+        }
       }
     }
   },
@@ -3007,7 +3307,10 @@
         ],
         "deduplicated_occurrences": 0,
         "cross_chunk_occurrences": 0,
-        "elapsed_ms": 0
+        "elapsed_ms": 0,
+        "keyword_counts": {
+          "xxxx": 0
+        }
       }
     }
   },
@@ -3094,7 +3397,10 @@
         ],
         "deduplicated_occurrences": 0,
         "cross_chunk_occurrences": 0,
-        "elapsed_ms": 0
+        "elapsed_ms": 0,
+        "keyword_counts": {
+          "xxxx": 0
+        }
       }
     }
   },
@@ -3183,11 +3489,17 @@
           "term_similarity": null,
           "keyword_stats": {
             "occurrences": 1,
-            "matched_chars": 4
+            "matched_chars": 4,
+            "keyword_counts": {
+              "1234": 1
+            }
           },
           "counted_keyword_stats": {
             "occurrences": 1,
-            "matched_chars": 4
+            "matched_chars": 4,
+            "keyword_counts": {
+              "1234": 1
+            }
           },
           "source_chunk_ids": [
             "1"
@@ -3208,7 +3520,10 @@
           "limitations": [
             "between_parent_boundaries"
           ],
-          "initial_reg_cert_no": ""
+          "initial_reg_cert_no": "",
+          "keyword_counts": {
+            "1234": 1
+          }
         }
       ],
       "page": 1,
@@ -3230,7 +3545,10 @@
         ],
         "deduplicated_occurrences": 0,
         "cross_chunk_occurrences": 0,
-        "elapsed_ms": 0
+        "elapsed_ms": 0,
+        "keyword_counts": {
+          "1234": 1
+        }
       }
     }
   },
@@ -3357,11 +3675,17 @@
           "term_similarity": null,
           "keyword_stats": {
             "occurrences": 1,
-            "matched_chars": 4
+            "matched_chars": 4,
+            "keyword_counts": {
+              "xxxx": 1
+            }
           },
           "counted_keyword_stats": {
             "occurrences": 1,
-            "matched_chars": 4
+            "matched_chars": 4,
+            "keyword_counts": {
+              "xxxx": 1
+            }
           },
           "source_chunk_ids": [
             "1",
@@ -3394,11 +3718,17 @@
           "term_similarity": null,
           "keyword_stats": {
             "occurrences": 1,
-            "matched_chars": 4
+            "matched_chars": 4,
+            "keyword_counts": {
+              "xxxx": 1
+            }
           },
           "counted_keyword_stats": {
             "occurrences": 1,
-            "matched_chars": 4
+            "matched_chars": 4,
+            "keyword_counts": {
+              "xxxx": 1
+            }
           },
           "source_chunk_ids": [
             "1-other",
@@ -3420,7 +3750,10 @@
           "limitations": [
             "between_parent_boundaries"
           ],
-          "initial_reg_cert_no": ""
+          "initial_reg_cert_no": "",
+          "keyword_counts": {
+            "xxxx": 2
+          }
         }
       ],
       "page": 1,
@@ -3442,7 +3775,10 @@
         ],
         "deduplicated_occurrences": 0,
         "cross_chunk_occurrences": 2,
-        "elapsed_ms": 0
+        "elapsed_ms": 0,
+        "keyword_counts": {
+          "xxxx": 2
+        }
       }
     }
   },
@@ -3528,7 +3864,10 @@
         ],
         "deduplicated_occurrences": 0,
         "cross_chunk_occurrences": 0,
-        "elapsed_ms": 0
+        "elapsed_ms": 0,
+        "keyword_counts": {
+          "xxxx": 0
+        }
       }
     }
   },
@@ -3614,7 +3953,10 @@
         ],
         "deduplicated_occurrences": 0,
         "cross_chunk_occurrences": 0,
-        "elapsed_ms": 0
+        "elapsed_ms": 0,
+        "keyword_counts": {
+          "xxxx": 0
+        }
       }
     }
   },
@@ -3700,7 +4042,10 @@
         ],
         "deduplicated_occurrences": 0,
         "cross_chunk_occurrences": 0,
-        "elapsed_ms": 0
+        "elapsed_ms": 0,
+        "keyword_counts": {
+          "xxxx": 0
+        }
       }
     }
   },
@@ -3786,7 +4131,10 @@
         ],
         "deduplicated_occurrences": 0,
         "cross_chunk_occurrences": 0,
-        "elapsed_ms": 0
+        "elapsed_ms": 0,
+        "keyword_counts": {
+          "xxxx": 0
+        }
       }
     }
   },
@@ -3850,7 +4198,10 @@
         ],
         "deduplicated_occurrences": 0,
         "cross_chunk_occurrences": 0,
-        "elapsed_ms": 0
+        "elapsed_ms": 0,
+        "keyword_counts": {
+          "xxxx": 0
+        }
       }
     }
   },

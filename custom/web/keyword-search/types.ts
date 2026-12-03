@@ -13,6 +13,7 @@ export interface KeywordSearchRequest {
 export interface KeywordCounts {
   occurrences: number;
   matched_chars: number;
+  keyword_counts: Record<string, number>;
 }
 
 export interface KeywordChunk {

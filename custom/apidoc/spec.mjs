@@ -1,5 +1,6 @@
 // Generate the reviewed API contracts. Runtime-only routes are added by handler.go.
 import { writeFileSync } from "node:fs";
+import { addPlatformAPI } from "./platform.mjs";
 
 const string = { type: "string" };
 const integer = { type: "integer" };
@@ -16,6 +17,12 @@ const obj = (properties, required = []) => ({
   ...(required.length ? { required } : {}),
 });
 const textMap = { type: "object", additionalProperties: string };
+const keywordCounts = {
+  type: "object",
+  additionalProperties: { type: "integer", minimum: 0 },
+  description: "每个查询关键词的出现次数，未命中为 0。各词次数之和等于同一对象的 occurrences。",
+  example: { 转让: 3, 质押: 0 },
+};
 const registrationNumber = {
   ...string,
   description:
@@ -221,7 +228,7 @@ const schemas = {
       { required: ["filters"] },
     ],
   },
-  Counts: obj({ occurrences: integer, matched_chars: integer }),
+  Counts: obj({ occurrences: integer, matched_chars: integer, keyword_counts: keywordCounts }),
   KeywordChunk: obj({
     id: string,
     document_id: string,
@@ -256,6 +263,7 @@ const schemas = {
         dataset_id: string,
         count: integer,
         occurrences: integer,
+        keyword_counts: keywordCounts,
         matched_chars: integer,
         limitations: strings,
       }),
@@ -263,6 +271,7 @@ const schemas = {
     keyword_stats: obj({
       keyword: string,
       keywords: strings,
+      keyword_counts: keywordCounts,
       match_mode: { ...string, enum: ["any", "all"] },
       occurrences: {
         ...integer,
@@ -688,6 +697,7 @@ operation(
   },
 );
 
+addPlatformAPI(spec);
 writeFileSync(new URL("./openapi.json", import.meta.url), JSON.stringify(spec, null, 2) + "\n");
 console.log(
   `Generated ${Object.values(spec.paths).reduce((n, methods) => n + Object.keys(methods).length, 0)} reviewed operations.`,

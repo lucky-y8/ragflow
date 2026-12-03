@@ -8,6 +8,8 @@ module.exports = {
     '../custom/web/*.{ts,tsx}',
     '../custom/web/keyword-search/*.{ts,tsx}',
     '../custom/web/structured-search/*.{ts,tsx}',
+    '../custom/web/platform-key/*.{ts,tsx}',
+    '../custom/web/admin-datasets/**/*.{ts,tsx}',
     './src/pages/**/*.tsx',
     './src/components/**/*.tsx',
     './src/layouts/**/*.tsx',

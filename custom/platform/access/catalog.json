@@ -1,0 +1,428 @@
+[
+  {
+    "id": "GET /api/v1/datasets",
+    "group": "datasets",
+    "method": "GET",
+    "path": "/api/v1/datasets"
+  },
+  {
+    "id": "GET /api/v1/datasets/tags/aggregation",
+    "group": "datasets",
+    "method": "GET",
+    "path": "/api/v1/datasets/tags/aggregation"
+  },
+  {
+    "id": "GET /api/v1/datasets/:dataset_id",
+    "group": "datasets",
+    "method": "GET",
+    "path": "/api/v1/datasets/:dataset_id"
+  },
+  {
+    "id": "PUT /api/v1/datasets/:dataset_id",
+    "group": "datasets",
+    "method": "PUT",
+    "path": "/api/v1/datasets/:dataset_id"
+  },
+  {
+    "id": "GET /api/v1/datasets/:dataset_id/graph",
+    "group": "datasets",
+    "method": "GET",
+    "path": "/api/v1/datasets/:dataset_id/graph"
+  },
+  {
+    "id": "POST /api/v1/datasets/:dataset_id/embedding/check",
+    "group": "datasets",
+    "method": "POST",
+    "path": "/api/v1/datasets/:dataset_id/embedding/check"
+  },
+  {
+    "id": "POST /api/v1/datasets/:dataset_id/documents/batch-update-status",
+    "group": "documents",
+    "method": "POST",
+    "path": "/api/v1/datasets/:dataset_id/documents/batch-update-status"
+  },
+  {
+    "id": "POST /api/v1/datasets/:dataset_id/documents/apply-parser-config",
+    "group": "documents",
+    "method": "POST",
+    "path": "/api/v1/datasets/:dataset_id/documents/apply-parser-config"
+  },
+  {
+    "id": "GET /api/v1/datasets/:dataset_id/compilation/status",
+    "group": "datasets",
+    "method": "GET",
+    "path": "/api/v1/datasets/:dataset_id/compilation/status"
+  },
+  {
+    "id": "HEAD /api/v1/datasets/:dataset_id/artifacts",
+    "group": "datasets",
+    "method": "HEAD",
+    "path": "/api/v1/datasets/:dataset_id/artifacts"
+  },
+  {
+    "id": "GET /api/v1/datasets/:dataset_id/artifacts",
+    "group": "datasets",
+    "method": "GET",
+    "path": "/api/v1/datasets/:dataset_id/artifacts"
+  },
+  {
+    "id": "GET /api/v1/datasets/:dataset_id/artifacts/topics",
+    "group": "datasets",
+    "method": "GET",
+    "path": "/api/v1/datasets/:dataset_id/artifacts/topics"
+  },
+  {
+    "id": "GET /api/v1/datasets/:dataset_id/artifacts/alteration",
+    "group": "datasets",
+    "method": "GET",
+    "path": "/api/v1/datasets/:dataset_id/artifacts/alteration"
+  },
+  {
+    "id": "GET /api/v1/datasets/:dataset_id/artifacts/graph",
+    "group": "datasets",
+    "method": "GET",
+    "path": "/api/v1/datasets/:dataset_id/artifacts/graph"
+  },
+  {
+    "id": "GET /api/v1/datasets/:dataset_id/artifacts/:page_type/*slug",
+    "group": "datasets",
+    "method": "GET",
+    "path": "/api/v1/datasets/:dataset_id/artifacts/:page_type/*slug"
+  },
+  {
+    "id": "PUT /api/v1/datasets/:dataset_id/artifacts/:page_type/*slug",
+    "group": "datasets",
+    "method": "PUT",
+    "path": "/api/v1/datasets/:dataset_id/artifacts/:page_type/*slug"
+  },
+  {
+    "id": "GET /api/v1/datasets/:dataset_id/artifacts/structure",
+    "group": "datasets",
+    "method": "GET",
+    "path": "/api/v1/datasets/:dataset_id/artifacts/structure"
+  },
+  {
+    "id": "GET /api/v1/datasets/:dataset_id/navigation",
+    "group": "datasets",
+    "method": "GET",
+    "path": "/api/v1/datasets/:dataset_id/navigation"
+  },
+  {
+    "id": "GET /api/v1/datasets/:dataset_id/navigation/:name/children",
+    "group": "datasets",
+    "method": "GET",
+    "path": "/api/v1/datasets/:dataset_id/navigation/:name/children"
+  },
+  {
+    "id": "HEAD /api/v1/datasets/:dataset_id/skills",
+    "group": "datasets",
+    "method": "HEAD",
+    "path": "/api/v1/datasets/:dataset_id/skills"
+  },
+  {
+    "id": "GET /api/v1/datasets/:dataset_id/skills",
+    "group": "datasets",
+    "method": "GET",
+    "path": "/api/v1/datasets/:dataset_id/skills"
+  },
+  {
+    "id": "DELETE /api/v1/datasets/:dataset_id/skills",
+    "group": "datasets",
+    "method": "DELETE",
+    "path": "/api/v1/datasets/:dataset_id/skills"
+  },
+  {
+    "id": "GET /api/v1/datasets/:dataset_id/skills/:skill_kwd",
+    "group": "datasets",
+    "method": "GET",
+    "path": "/api/v1/datasets/:dataset_id/skills/:skill_kwd"
+  },
+  {
+    "id": "DELETE /api/v1/datasets/:dataset_id/skills/:skill_kwd",
+    "group": "datasets",
+    "method": "DELETE",
+    "path": "/api/v1/datasets/:dataset_id/skills/:skill_kwd"
+  },
+  {
+    "id": "POST /api/v1/datasets",
+    "group": "datasets",
+    "method": "POST",
+    "path": "/api/v1/datasets"
+  },
+  {
+    "id": "DELETE /api/v1/datasets",
+    "group": "datasets",
+    "method": "DELETE",
+    "path": "/api/v1/datasets"
+  },
+  {
+    "id": "POST /api/v1/datasets/search",
+    "group": "retrieval",
+    "method": "POST",
+    "path": "/api/v1/datasets/search"
+  },
+  {
+    "id": "POST /api/v1/datasets/:dataset_id/search",
+    "group": "retrieval",
+    "method": "POST",
+    "path": "/api/v1/datasets/:dataset_id/search"
+  },
+  {
+    "id": "GET /api/v1/datasets/metadata/flattened",
+    "group": "datasets",
+    "method": "GET",
+    "path": "/api/v1/datasets/metadata/flattened"
+  },
+  {
+    "id": "GET /api/v1/datasets/:dataset_id/metadata/summary",
+    "group": "datasets",
+    "method": "GET",
+    "path": "/api/v1/datasets/:dataset_id/metadata/summary"
+  },
+  {
+    "id": "GET /api/v1/datasets/:dataset_id/ingestions/summary",
+    "group": "documents",
+    "method": "GET",
+    "path": "/api/v1/datasets/:dataset_id/ingestions/summary"
+  },
+  {
+    "id": "GET /api/v1/datasets/:dataset_id/ingestions",
+    "group": "documents",
+    "method": "GET",
+    "path": "/api/v1/datasets/:dataset_id/ingestions"
+  },
+  {
+    "id": "GET /api/v1/datasets/:dataset_id/ingestions/:log_id/messages",
+    "group": "documents",
+    "method": "GET",
+    "path": "/api/v1/datasets/:dataset_id/ingestions/:log_id/messages"
+  },
+  {
+    "id": "GET /api/v1/datasets/:dataset_id/ingestions/:log_id",
+    "group": "documents",
+    "method": "GET",
+    "path": "/api/v1/datasets/:dataset_id/ingestions/:log_id"
+  },
+  {
+    "id": "GET /api/v1/datasets/:dataset_id/metadata/config",
+    "group": "datasets",
+    "method": "GET",
+    "path": "/api/v1/datasets/:dataset_id/metadata/config"
+  },
+  {
+    "id": "PUT /api/v1/datasets/:dataset_id/metadata/config",
+    "group": "datasets",
+    "method": "PUT",
+    "path": "/api/v1/datasets/:dataset_id/metadata/config"
+  },
+  {
+    "id": "GET /api/v1/datasets/:dataset_id/documents",
+    "group": "documents",
+    "method": "GET",
+    "path": "/api/v1/datasets/:dataset_id/documents"
+  },
+  {
+    "id": "POST /api/v1/datasets/:dataset_id/documents",
+    "group": "documents",
+    "method": "POST",
+    "path": "/api/v1/datasets/:dataset_id/documents"
+  },
+  {
+    "id": "GET /api/v1/datasets/:dataset_id/documents/:document_id",
+    "group": "documents",
+    "method": "GET",
+    "path": "/api/v1/datasets/:dataset_id/documents/:document_id"
+  },
+  {
+    "id": "PATCH /api/v1/datasets/:dataset_id/documents/:document_id",
+    "group": "documents",
+    "method": "PATCH",
+    "path": "/api/v1/datasets/:dataset_id/documents/:document_id"
+  },
+  {
+    "id": "DELETE /api/v1/datasets/:dataset_id/documents",
+    "group": "documents",
+    "method": "DELETE",
+    "path": "/api/v1/datasets/:dataset_id/documents"
+  },
+  {
+    "id": "POST /api/v1/datasets/:dataset_id/documents/:document_id/chunks",
+    "group": "chunks",
+    "method": "POST",
+    "path": "/api/v1/datasets/:dataset_id/documents/:document_id/chunks"
+  },
+  {
+    "id": "GET /api/v1/datasets/:dataset_id/documents/:document_id/chunks",
+    "group": "chunks",
+    "method": "GET",
+    "path": "/api/v1/datasets/:dataset_id/documents/:document_id/chunks"
+  },
+  {
+    "id": "PATCH /api/v1/datasets/:dataset_id/documents/:document_id/chunks",
+    "group": "chunks",
+    "method": "PATCH",
+    "path": "/api/v1/datasets/:dataset_id/documents/:document_id/chunks"
+  },
+  {
+    "id": "GET /api/v1/datasets/:dataset_id/documents/:document_id/chunks/:chunk_id",
+    "group": "chunks",
+    "method": "GET",
+    "path": "/api/v1/datasets/:dataset_id/documents/:document_id/chunks/:chunk_id"
+  },
+  {
+    "id": "POST /api/v1/datasets/:dataset_id/chunks",
+    "group": "chunks",
+    "method": "POST",
+    "path": "/api/v1/datasets/:dataset_id/chunks"
+  },
+  {
+    "id": "PATCH /api/v1/datasets/:dataset_id/documents/:document_id/chunks/:chunk_id",
+    "group": "chunks",
+    "method": "PATCH",
+    "path": "/api/v1/datasets/:dataset_id/documents/:document_id/chunks/:chunk_id"
+  },
+  {
+    "id": "POST /api/v1/datasets/:dataset_id/documents/parse",
+    "group": "documents",
+    "method": "POST",
+    "path": "/api/v1/datasets/:dataset_id/documents/parse"
+  },
+  {
+    "id": "POST /api/v1/datasets/:dataset_id/documents/stop",
+    "group": "documents",
+    "method": "POST",
+    "path": "/api/v1/datasets/:dataset_id/documents/stop"
+  },
+  {
+    "id": "GET /api/v1/datasets/ingestion/tasks",
+    "group": "documents",
+    "method": "GET",
+    "path": "/api/v1/datasets/ingestion/tasks"
+  },
+  {
+    "id": "PUT /api/v1/datasets/ingestion/tasks",
+    "group": "documents",
+    "method": "PUT",
+    "path": "/api/v1/datasets/ingestion/tasks"
+  },
+  {
+    "id": "DELETE /api/v1/datasets/ingestion/tasks",
+    "group": "documents",
+    "method": "DELETE",
+    "path": "/api/v1/datasets/ingestion/tasks"
+  },
+  {
+    "id": "DELETE /api/v1/datasets/:dataset_id/chunks",
+    "group": "chunks",
+    "method": "DELETE",
+    "path": "/api/v1/datasets/:dataset_id/chunks"
+  },
+  {
+    "id": "DELETE /api/v1/datasets/:dataset_id/documents/:document_id/chunks",
+    "group": "chunks",
+    "method": "DELETE",
+    "path": "/api/v1/datasets/:dataset_id/documents/:document_id/chunks"
+  },
+  {
+    "id": "PUT /api/v1/datasets/:dataset_id/documents/:document_id/metadata/config",
+    "group": "documents",
+    "method": "PUT",
+    "path": "/api/v1/datasets/:dataset_id/documents/:document_id/metadata/config"
+  },
+  {
+    "id": "GET /api/v1/datasets/:dataset_id/documents/:document_id/structure/graph",
+    "group": "documents",
+    "method": "GET",
+    "path": "/api/v1/datasets/:dataset_id/documents/:document_id/structure/graph"
+  },
+  {
+    "id": "GET /api/v1/datasets/:dataset_id/documents/:document_id/structure/claims",
+    "group": "documents",
+    "method": "GET",
+    "path": "/api/v1/datasets/:dataset_id/documents/:document_id/structure/claims"
+  },
+  {
+    "id": "DELETE /api/v1/datasets/:dataset_id/documents/:document_id/structure/graph",
+    "group": "documents",
+    "method": "DELETE",
+    "path": "/api/v1/datasets/:dataset_id/documents/:document_id/structure/graph"
+  },
+  {
+    "id": "POST /api/v1/datasets/:dataset_id/metadata/update",
+    "group": "datasets",
+    "method": "POST",
+    "path": "/api/v1/datasets/:dataset_id/metadata/update"
+  },
+  {
+    "id": "PATCH /api/v1/datasets/:dataset_id/documents/metadatas",
+    "group": "documents",
+    "method": "PATCH",
+    "path": "/api/v1/datasets/:dataset_id/documents/metadatas"
+  },
+  {
+    "id": "POST /api/v1/datasets/:dataset_id/commits",
+    "group": "datasets",
+    "method": "POST",
+    "path": "/api/v1/datasets/:dataset_id/commits"
+  },
+  {
+    "id": "GET /api/v1/datasets/:dataset_id/commits",
+    "group": "datasets",
+    "method": "GET",
+    "path": "/api/v1/datasets/:dataset_id/commits"
+  },
+  {
+    "id": "GET /api/v1/datasets/:dataset_id/commits/diff",
+    "group": "datasets",
+    "method": "GET",
+    "path": "/api/v1/datasets/:dataset_id/commits/diff"
+  },
+  {
+    "id": "GET /api/v1/datasets/:dataset_id/commits/:commit_id",
+    "group": "datasets",
+    "method": "GET",
+    "path": "/api/v1/datasets/:dataset_id/commits/:commit_id"
+  },
+  {
+    "id": "GET /api/v1/datasets/:dataset_id/commits/:commit_id/files",
+    "group": "datasets",
+    "method": "GET",
+    "path": "/api/v1/datasets/:dataset_id/commits/:commit_id/files"
+  },
+  {
+    "id": "GET /api/v1/datasets/:dataset_id/commits/:commit_id/tree",
+    "group": "datasets",
+    "method": "GET",
+    "path": "/api/v1/datasets/:dataset_id/commits/:commit_id/tree"
+  },
+  {
+    "id": "GET /api/v1/datasets/:dataset_id/commits/:commit_id/files/:file_id/content",
+    "group": "datasets",
+    "method": "GET",
+    "path": "/api/v1/datasets/:dataset_id/commits/:commit_id/files/:file_id/content"
+  },
+  {
+    "id": "GET /api/v1/datasets/:dataset_id/changes",
+    "group": "datasets",
+    "method": "GET",
+    "path": "/api/v1/datasets/:dataset_id/changes"
+  },
+  {
+    "id": "POST /api/v1/retrieval",
+    "group": "retrieval",
+    "method": "POST",
+    "path": "/api/v1/retrieval"
+  },
+  {
+    "id": "POST /api/v1/datasets/keyword_search",
+    "group": "retrieval",
+    "method": "POST",
+    "path": "/api/v1/datasets/keyword_search"
+  },
+  {
+    "id": "POST /api/v1/datasets/structured_search",
+    "group": "retrieval",
+    "method": "POST",
+    "path": "/api/v1/datasets/structured_search"
+  }
+]

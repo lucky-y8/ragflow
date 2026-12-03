@@ -23,6 +23,8 @@ import (
 	"errors"
 	"fmt"
 	"net/http"
+	"ragflow/custom/platform"
+	"ragflow/internal/dao"
 	"ragflow/internal/utility"
 	"time"
 
@@ -81,6 +83,7 @@ func Run(ctx context.Context, serverName string, args *bootstrap.ServerArgs) err
 
 	// Setup routes
 	r.Setup(ginEngine)
+	platform.New(dao.DB, adminService).Register(ginEngine, adminHandler.AuthMiddleware())
 
 	adminConfig := globalConfig.GetAdminServerConfig()
 	addr := fmt.Sprintf(":%d", adminConfig.HTTPPort)

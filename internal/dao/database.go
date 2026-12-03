@@ -20,6 +20,7 @@ import (
 	"context"
 	"errors"
 	"fmt"
+	platformschema "ragflow/custom/platform/schema"
 	"ragflow/internal/common"
 	"ragflow/internal/entity"
 	"ragflow/internal/entity/models"
@@ -245,6 +246,7 @@ func buildVastbaseMetaDSN(cfg config.VastbaseMetaConfig) string {
 // for InitDB and the dialect shape tests.
 func autoMigrateModels() []interface{} {
 	dataModels := []interface{}{
+		&platformschema.Key{},
 		&entity.User{},
 		&entity.Tenant{},
 		&entity.UserTenant{},
@@ -506,7 +508,12 @@ func GetDB() *gorm.DB {
 // This handles cases where indexes already exist (e.g., created by Python backend)
 func autoMigrateSafely(ctx context.Context, db *gorm.DB, model interface{}) error {
 	//err := db.Debug().AutoMigrate(model) // to print debug info
-	err := db.WithContext(ctx).AutoMigrate(model)
+	var err error
+	if _, ok := model.(*platformschema.Key); ok {
+		err = platformschema.Migrate(db.WithContext(ctx))
+	} else {
+		err = db.WithContext(ctx).AutoMigrate(model)
+	}
 	if err == nil {
 		return nil
 	}
