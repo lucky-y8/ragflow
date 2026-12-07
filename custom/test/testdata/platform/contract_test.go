@@ -41,7 +41,7 @@ func TestOpenAPIContainsEveryRegisteredPlatformRoute(t *testing.T) {
 			scheme = "AdminSession"
 		}
 		expectedSchemes := 1
-		if strings.HasSuffix(route.Path, "/datasets") || strings.HasSuffix(route.Path, "/dataset-workspaces") || strings.HasSuffix(route.Path, "/dataset-filter-options") {
+		if strings.HasSuffix(route.Path, "/datasets") || strings.HasSuffix(route.Path, "/dataset-workspaces") || strings.HasSuffix(route.Path, "/dataset-filter-options") || strings.Contains(route.Path, "/batches") {
 			expectedSchemes = 2
 		}
 		if len(operation.Security) != expectedSchemes {

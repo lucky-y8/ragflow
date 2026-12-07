@@ -247,6 +247,8 @@ func buildVastbaseMetaDSN(cfg config.VastbaseMetaConfig) string {
 func autoMigrateModels() []interface{} {
 	dataModels := []interface{}{
 		&platformschema.Key{},
+		&platformschema.Batch{},
+		&platformschema.BatchItem{},
 		&entity.User{},
 		&entity.Tenant{},
 		&entity.UserTenant{},
@@ -585,6 +587,8 @@ func isPostgresDuplicateObjectErr(err error) bool {
 // process never runs them itself.
 func autoMigrateRuntimeModels(ctx context.Context, db *gorm.DB) error {
 	goRuntimeModels := []interface{}{
+		&platformschema.Batch{},
+		&platformschema.BatchItem{},
 		&entity.IngestionTask{},
 		&entity.IngestionTaskLog{},
 		&entity.MemoryTask{},

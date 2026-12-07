@@ -1,4 +1,5 @@
 import { readFileSync } from "node:fs";
+import { addBatchAPI } from "./batch.mjs";
 
 // Add the platform control-plane contract with its own credential scheme.
 // 为平台管理接口添加独立凭据类型及接口契约。
@@ -8,13 +9,17 @@ export function addPlatformAPI(spec) {
   const str = { type: "string" };
   const bool = { type: "boolean" };
   const array = (items) => ({ type: "array", items });
-  const object = (properties, required = []) => ({ type: "object", properties, required });
+  const object = (properties, required = []) => ({
+    type: "object",
+    properties,
+    required,
+  });
   const policy = object(
     {
       name: { ...str, minLength: 1, maxLength: 80 },
       version: { type: "integer", minimum: 0 },
-      enabled: bool,
-      all_scopes: bool,
+      enabled: { ...bool, default: true },
+      all_scopes: { ...bool, default: true },
       scopes: array({
         ...str,
         description:
@@ -58,7 +63,12 @@ export function addPlatformAPI(spec) {
         "由 Go Admin 服务提供，使用同时代理 API 与 Admin 的入口地址。仅管理普通账号；target user 必须拥有目标工作空间。HTTP 200 仍检查 code=0。模型配置复用当前 Go 模型接口语义。",
       parameters,
       ...(body
-        ? { requestBody: { required: true, content: { "application/json": { schema: body } } } }
+        ? {
+            requestBody: {
+              required: true,
+              content: { "application/json": { schema: body } },
+            },
+          }
         : {}),
       responses: {
         200: {
@@ -93,7 +103,11 @@ export function addPlatformAPI(spec) {
     description:
       "仅超管登录会话可管理平台 Key。新增使用 version=0；修改、重置、删除使用该 Key 最新 version，冲突返回 409。expires_at 为 UTC 时间或 null（永久）；新增或变更截止时间必须为未来时间，已有过期时间未变化时可保留。完整 token 仅创建和重置时返回。",
   };
-  const result = object({ id: { type: "integer" }, version: { type: "integer" }, token: str });
+  const result = object({
+    id: { type: "integer" },
+    version: { type: "integer" },
+    token: str,
+  });
   add(
     "get",
     settings,
@@ -105,7 +119,14 @@ export function addPlatformAPI(spec) {
     }),
     admin,
   );
-  add("post", settings, "新增独立平台 Key", policy, result, admin);
+  add(
+    "post",
+    settings,
+    "新增独立平台 Key（默认永久、全部目录接口）",
+    { ...policy, required: ["name"] },
+    result,
+    admin,
+  );
   add(
     "put",
     settings + "/{key_id}",
@@ -233,7 +254,13 @@ export function addPlatformAPI(spec) {
     workspace + "/models/default",
     "设置或清除默认模型",
     object(
-      { model_type: str, model_id: str, model_provider: str, model_instance: str, model_name: str },
+      {
+        model_type: str,
+        model_id: str,
+        model_provider: str,
+        model_instance: str,
+        model_name: str,
+      },
       ["model_type"],
     ),
   );
@@ -292,7 +319,7 @@ export function addPlatformAPI(spec) {
       model_id: str,
       status: str,
       max_tokens: { type: "integer" },
-      model_type: {},
+      model_type: { oneOf: [str, array(str), { type: "integer" }] },
       extra: { type: "object", additionalProperties: true },
     }),
   );
@@ -305,8 +332,18 @@ export function addPlatformAPI(spec) {
   const adminOrPlatform = [{ PlatformKey: [] }, { AdminSession: [] }];
   const query = (name, schema = str) => ({ name, in: "query", schema });
   const pagination = [
-    query("page", { type: "integer", minimum: 1, maximum: 1000000, default: 1 }),
-    query("page_size", { type: "integer", minimum: 1, maximum: 100, default: 20 }),
+    query("page", {
+      type: "integer",
+      minimum: 1,
+      maximum: 1000000,
+      default: 1,
+    }),
+    query("page_size", {
+      type: "integer",
+      minimum: 1,
+      maximum: 100,
+      default: 20,
+    }),
   ];
   const row = object({
     id: str,
@@ -385,12 +422,17 @@ export function addPlatformAPI(spec) {
         inventoryDescription +
         " kind 必填：dataset 按知识库名称/ID 搜索，user 按昵称/邮箱/ID 搜索，workspace 按空间名称/ID及所有者昵称/邮箱搜索。keywords 为忽略大小写的字面子串，% 与 _ 不作为通配符；同名项保留各自 ID，选中后用 dataset_id/user_id/tenant_id 精确筛选知识库列表。",
       parameters: [
-        { ...query("kind", { ...str, enum: ["dataset", "user", "workspace"] }), required: true },
+        {
+          ...query("kind", { ...str, enum: ["dataset", "user", "workspace"] }),
+          required: true,
+        },
         query("keywords"),
         ...pagination,
       ],
     },
   );
+
+  addBatchAPI(add);
 
   // The authorization manifest is shared with Go; undocumented payloads remain read-only route entries.
   // 与 Go 共用权限目录；未补齐请求字段的路由仍保留为只读目录项。

@@ -26,6 +26,19 @@ for image in ragflow:v1.0.0-dev-arm64 mysql:8.0.40-arm64 redis:7.4.12-bookworm-a
   docker image inspect --format '{{.Os}}/{{.Architecture}}' "$registry/$image"
   docker push "$registry/$image"
 done
+
+
+# 导入镜像，会更新本机同名标签
+docker load -i ragflow-v1.0.0-dev-arm64-20261203-b2cd1efb5.tar
+
+# 登录内网镜像仓库，按提示输入用户名和密码
+docker login 10.224.32.103:32443
+
+# 推送带日期和提交号的版本标签
+docker push 10.224.32.103:32443/maas/ragflow:v1.0.0-dev-arm64-20261203-b2cd1efb5
+
+# 更新仓库中的固定标签，供现有 K8s 清单使用
+docker push 10.224.32.103:32443/maas/ragflow:v1.0.0-dev-arm64
 ```
 
 ## 在灵雀云控制台部署
@@ -73,7 +86,7 @@ MySQL、Redis、Elasticsearch 和 NATS 各使用一个独立的 StatefulSet 和 
 
 本次构建使用的基础镜像 digest 已记录在 `build-info.json`。内网构建可以把 runner 和资源镜像同步到你的仓库，用 `RUNNER_ARM64`、`DEPS_IMAGE` 指定；正式构建建议固定 digest。仅镜像同步还不够，构建还要访问 APT、Nginx 软件源、Go/npm 仓库及 InfiniFlow/resource。`NEED_MIRROR=1` 只切换上游已实现的部分镜像源，不等于离线构建。
 
-构建脚本会补入 `custom/httpapi`、`index`、`search`、`related`、`apidoc` 与 `custom/web`，因此镜像包含关键词检索、结构化查询、Excel 关联和 Swagger。它会检测 LLD/CMake 版本，并在构建层及最终运行层执行各 Go 模式的 `--help`，拦截“链接成功但启动崩溃”的镜像。Go 的 help 当前返回码为 1，检查同时要求输出包含帮助参数。
+构建脚本会补入 `custom/httpapi`、`index`、`search`、`related`、`apidoc`、`platform`、`identity` 与 `custom/web`，因此镜像包含关键词检索、结构化查询、Excel 关联、Swagger、平台 API Key 和跨用户知识库管理。它会检测 LLD/CMake 版本，并在构建层及最终运行层执行各 Go 模式的 `--help`，拦截“链接成功但启动崩溃”的镜像。Go 的 help 当前返回码为 1，检查同时要求输出包含帮助参数。
 
 ### 使用 Kubernetes 内的 ARM64 构建节点
 
@@ -107,6 +120,7 @@ BUILDER=ragflow-arm64 \
 
 docker buildx imagetools inspect \
   10.224.32.103:32443/maas/ragflow:v1.0.0-dev-arm64
+
 ```
 
 也可以在已有 ARM64 Linux 构建机上创建 `docker-container` 类型的 builder，再使用同一个脚本。当前 WSL 是 x86_64；没有 ARM 节点时，可使用 Docker Desktop 自带的 QEMU 模拟构建。先通过 `docker buildx ls` 确认 builder 的平台包含 `linux/arm64`，再指定相应名称，例如 `BUILDER=desktop-linux bash custom/deploy/arm64/k8s/build-image.sh --load`。模拟构建的编译速度通常比原生 ARM 慢，首次构建还需要下载镜像及项目依赖。`--load` 将镜像保存到本地 Docker，不推送仓库。
@@ -228,7 +242,7 @@ kubectl -n maas-rag logs deploy/ragflow-v100 -c ingestor --tail=100
 
 验收至少包括：原知识库列表、原 PDF 下载、MinerU 重解析、关键词检索、结构化查询、同编号 Excel 的非空 Sheet 返回、`initial_reg_cert_no`、`records.documents[].related_excel_files` 和 Swagger 文档。原来的 `/v1/user/login` 等 Python 路由不在新服务中，调用方继续使用已调整的 `/api/v1` 接口。
 
-ConfigMap 使用 subPath 挂载，修改后要重启对应 Deployment 才会加载新内容。环境变量随 Deployment / Job 定义更新。应用清单默认关闭新用户自助注册；需要时修改 API 的 `REGISTER_ENABLED` 环境变量并应用清单。
+ConfigMap 使用 subPath 挂载，修改后要重启对应 Deployment 才会加载新内容。环境变量随 Deployment / Job 定义更新。应用清单默认关闭新用户自助注册；需要时修改 API 的 `ENABLE_REGISTER` 环境变量并应用清单。
 
 ## 本地检查与参考
 

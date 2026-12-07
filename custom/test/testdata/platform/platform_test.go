@@ -41,6 +41,7 @@ type fixture struct {
 
 func setup(t *testing.T) fixture {
 	t.Helper()
+	dao.GetModelProviderManager()
 	gin.SetMode(gin.TestMode)
 	t.Setenv(common.EnvRAGFlowSecretKey, "platform-unit-test-secret")
 	dir := t.TempDir()
@@ -68,7 +69,7 @@ func setup(t *testing.T) fixture {
 	old := dao.DB
 	dao.DB = db
 	t.Cleanup(func() { dao.DB = old; sqlDB, _ := db.DB(); sqlDB.Close() })
-	if err := db.AutoMigrate(&schema.Key{}, &entity.User{}, &entity.Tenant{}, &entity.UserTenant{}, &entity.File{}, &entity.APIToken{}, &entity.TenantModelProvider{}, &entity.TenantModelInstance{}, &entity.TenantModel{}, &entity.Knowledgebase{}); err != nil {
+	if err := db.AutoMigrate(&schema.Key{}, &schema.Batch{}, &schema.BatchItem{}, &entity.Document{}, &entity.IngestionTask{}, &entity.User{}, &entity.Tenant{}, &entity.UserTenant{}, &entity.File{}, &entity.APIToken{}, &entity.TenantModelProvider{}, &entity.TenantModelInstance{}, &entity.TenantModel{}, &entity.Knowledgebase{}); err != nil {
 		t.Fatal(err)
 	}
 	status, access, isAdmin := "1", strings.Repeat("a", 32), true

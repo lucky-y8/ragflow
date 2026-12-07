@@ -1,6 +1,11 @@
 import { useContext, useLayoutEffect, useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { useNavigate } from 'react-router';
+import { BatchActions } from '@custom/admin-batch';
+import {
+  UserSelectionHeader,
+  UserSelectionCell,
+} from '@custom/admin-batch/selection';
 
 import {
   createColumnHelper,
@@ -239,6 +244,11 @@ function AdminUserManagement() {
 
   const columnDefs = useMemo(
     () => [
+      columnHelper.display({
+        id: 'batchSelection',
+        header: ({ table }) => <UserSelectionHeader table={table} />,
+        cell: ({ row }) => <UserSelectionCell row={row} />,
+      }),
       columnHelper.accessor('email', {
         header: t('admin.email'),
       }),
@@ -471,6 +481,9 @@ function AdminUserManagement() {
   const table = useReactTable({
     data: orderedUsersList,
     columns: columnDefs,
+    getRowId: (user) => user.id,
+    enableRowSelection: (row) =>
+      !row.original.is_superuser && row.original.is_active === '1',
 
     globalFilterFn,
 
@@ -481,6 +494,7 @@ function AdminUserManagement() {
 
     autoResetPageIndex: false,
   });
+  const clearBatchSelection = (): void => table.resetRowSelection();
 
   useLayoutEffect(() => {
     if (table.getState().pagination.pageIndex > table.getPageCount()) {
@@ -498,6 +512,13 @@ function AdminUserManagement() {
             <CardTitle>{t('admin.userManagement')}</CardTitle>
 
             <div className="ml-auto flex justify-end gap-4">
+              <BatchActions
+                kind="models"
+                targets={table
+                  .getSelectedRowModel()
+                  .rows.map((row) => ({ user_id: row.original.id }))}
+                onClear={clearBatchSelection}
+              />
               <Popover>
                 <PopoverTrigger asChild>
                   <Button size="icon-lg" variant="outline">

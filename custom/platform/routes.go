@@ -75,6 +75,15 @@ func New(db *gorm.DB, accounts *admin.Service) *Server {
 	add("GET", "/datasets", "datasets", s.listDatasets, false, false)
 	add("GET", "/dataset-workspaces", "datasets", s.listDatasetWorkspaces, false, false)
 	add("GET", "/dataset-filter-options", "datasets", s.listDatasetFilterOptions, false, false)
+	add("GET", "/batches/providers", "batches", providers.ListAvailableProviders, false, false)
+	add("POST", "/batches/dataset-models", "batches", s.listDatasetModels, false, false)
+	add("POST", "/batches/providers/:provider_name/models", "batches", s.listBatchModels, false, false)
+	add("POST", "/batches/providers/:provider_name/connection/verify", "batches", s.verifyBatchModel, false, false)
+	add("POST", "/batches/preview", "batches", s.previewBatchRequest, false, false)
+	add("POST", "/batches", "batches", s.createBatch, false, false)
+	add("GET", "/batches", "batches", s.listBatches, false, false)
+	add("GET", "/batches/:job_id", "batches", s.getBatch, false, false)
+	add("POST", "/batches/:job_id/retry", "batches", s.retryBatch, false, false)
 	return s
 }
 
@@ -97,7 +106,7 @@ func (s *Server) Register(engine *gin.Engine, adminAuth gin.HandlerFunc) {
 	settings.DELETE("/:key_id", s.deletePlatformKey)
 	for _, route := range s.routes {
 		handlers := []gin.HandlerFunc{s.authorize}
-		if route.Group == "datasets" {
+		if route.Group == "datasets" || route.Group == "batches" {
 			handlers = []gin.HandlerFunc{func(c *gin.Context) {
 				if access.IsCredential(c.GetHeader("Authorization")) {
 					s.authorize(c)

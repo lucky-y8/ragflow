@@ -10,6 +10,7 @@ module.exports = {
     '../custom/web/structured-search/*.{ts,tsx}',
     '../custom/web/platform-key/*.{ts,tsx}',
     '../custom/web/admin-datasets/**/*.{ts,tsx}',
+    '../custom/web/admin-batch/**/*.{ts,tsx}',
     './src/pages/**/*.tsx',
     './src/components/**/*.tsx',
     './src/layouts/**/*.tsx',

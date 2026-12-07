@@ -156,6 +156,9 @@ func (s *Server) writePlatformKey(c *gin.Context, create, rotate bool) {
 		}
 	}
 	var policy Policy
+	if create {
+		policy.Enabled, policy.AllScopes = true, true
+	}
 	if !s.validatePolicy(c, &policy, key) {
 		return
 	}

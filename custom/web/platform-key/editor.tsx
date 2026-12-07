@@ -24,6 +24,7 @@ const Groups = [
   "workspaces",
   "keys",
   "models",
+  "batches",
   "datasets",
   "documents",
   "chunks",
@@ -65,11 +66,9 @@ export default function PolicyEditor({ state, catalog, pending, onSave }: Editor
   const { t } = useTranslation("platformKey");
   const [name, setName] = useState(state ? state.name || t("keyName", { id: state.id }) : "");
   const [enabled, setEnabled] = useState(state?.enabled ?? true);
-  const [allScopes, setAllScopes] = useState(state?.all_scopes ?? false);
+  const [allScopes, setAllScopes] = useState(state?.all_scopes ?? true);
   const [scopes, setScopes] = useState(state?.scopes ?? []);
-  const [preset, setPreset] = useState<ExpiryPreset>(
-    state ? (state.expires_at ? "custom" : "permanent") : "7d",
-  );
+  const [preset, setPreset] = useState<ExpiryPreset>(state?.expires_at ? "custom" : "permanent");
   const [expiry, setExpiry] = useState(localExpiry(state?.expires_at ?? null));
   const [confirming, setConfirming] = useState(false);
   const handleName = (event: ChangeEvent<HTMLInputElement>): void => setName(event.target.value);

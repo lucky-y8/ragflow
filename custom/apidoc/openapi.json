@@ -258,7 +258,8 @@
             "schema": {
               "type": "string"
             },
-            "description": "例如 embedding。"
+            "description": "按模型能力类型筛选，例如 chat、embedding、rerank、vision、asr、tts、ocr；省略时不限定类型。",
+            "example": "embedding"
           }
         ],
         "responses": {
@@ -425,7 +426,9 @@
             "required": true,
             "schema": {
               "type": "string"
-            }
+            },
+            "description": "供应商 ID 或准确名称，从供应商列表取得。",
+            "example": "Tongyi-Qianwen"
           }
         ],
         "responses": {
@@ -488,7 +491,9 @@
             "required": true,
             "schema": {
               "type": "string"
-            }
+            },
+            "description": "供应商 ID 或准确名称，从供应商列表取得。",
+            "example": "Tongyi-Qianwen"
           },
           {
             "name": "instance_id_or_name",
@@ -496,7 +501,9 @@
             "required": true,
             "schema": {
               "type": "string"
-            }
+            },
+            "description": "供应商下的实例 ID 或准确名称，从实例列表取得。",
+            "example": "platform"
           }
         ],
         "responses": {
@@ -563,7 +570,8 @@
               "minimum": 1,
               "default": 1
             },
-            "description": ""
+            "description": "页码，从 1 开始。只影响本次返回的分页，不表示仅扫描这一页。",
+            "example": 1
           },
           {
             "name": "page_size",
@@ -575,7 +583,8 @@
               "maximum": 100,
               "default": 30
             },
-            "description": ""
+            "description": "每页返回条数，具体上限和默认值见字段约束。",
+            "example": 10
           },
           {
             "name": "id",
@@ -584,7 +593,8 @@
             "schema": {
               "type": "string"
             },
-            "description": ""
+            "description": "知识库 ID，从知识库列表取得；必须替换为有权访问的真实 ID。",
+            "example": "11111111111111111111111111111111"
           },
           {
             "name": "ids",
@@ -593,7 +603,8 @@
             "schema": {
               "type": "string"
             },
-            "description": "逗号分隔的知识库 UUID。"
+            "description": "要操作或筛选的知识库 ID 列表。查询参数使用逗号分隔，JSON 请求使用数组。",
+            "example": "11111111111111111111111111111111"
           },
           {
             "name": "name",
@@ -602,7 +613,8 @@
             "schema": {
               "type": "string"
             },
-            "description": ""
+            "description": "知识库名称；查询时用于按名称筛选，创建或修改时作为显示名称。",
+            "example": "采购知识库"
           },
           {
             "name": "keywords",
@@ -611,7 +623,8 @@
             "schema": {
               "type": "string"
             },
-            "description": ""
+            "description": "知识库名称搜索词。",
+            "example": "采购"
           },
           {
             "name": "orderby",
@@ -624,7 +637,8 @@
                 "update_time"
               ]
             },
-            "description": ""
+            "description": "排序字段，只能使用枚举列出的字段。",
+            "example": "create_time"
           },
           {
             "name": "desc",
@@ -633,7 +647,8 @@
             "schema": {
               "type": "boolean"
             },
-            "description": ""
+            "description": "是否按指定排序字段降序排列；true 降序，false 升序。",
+            "example": true
           },
           {
             "name": "X-RAGFlow-Tenant-ID",
@@ -642,7 +657,8 @@
             "schema": {
               "type": "string"
             },
-            "description": "平台 Key/超管调用集合接口时必填；普通业务凭据不使用此 header 切换身份。"
+            "description": "目标工作空间 ID。平台 Key/超管调用不含 dataset_id 的集合接口时必填；单知识库路径自动解析空间，提供时必须一致。普通业务 Key 不用此头切换身份。",
+            "example": "44444444444444444444444444444444"
           }
         ],
         "responses": {
@@ -715,7 +731,8 @@
             "schema": {
               "type": "string"
             },
-            "description": "平台 Key/超管调用集合接口时必填；普通业务凭据不使用此 header 切换身份。"
+            "description": "目标工作空间 ID。平台 Key/超管调用不含 dataset_id 的集合接口时必填；单知识库路径自动解析空间，提供时必须一致。普通业务 Key 不用此头切换身份。",
+            "example": "44444444444444444444444444444444"
           }
         ],
         "requestBody": {
@@ -802,7 +819,8 @@
             "schema": {
               "type": "string"
             },
-            "description": "平台 Key/超管调用集合接口时必填；普通业务凭据不使用此 header 切换身份。"
+            "description": "目标工作空间 ID。平台 Key/超管调用不含 dataset_id 的集合接口时必填；单知识库路径自动解析空间，提供时必须一致。普通业务 Key 不用此头切换身份。",
+            "example": "44444444444444444444444444444444"
           }
         ],
         "requestBody": {
@@ -819,12 +837,18 @@
                     },
                     "minItems": 1,
                     "example": [
-                      "替换为真实ID"
-                    ]
+                      "11111111111111111111111111111111"
+                    ],
+                    "description": "要操作或筛选的知识库 ID 列表。查询参数使用逗号分隔，JSON 请求使用数组。"
                   }
                 },
                 "required": [
                   "ids"
+                ]
+              },
+              "example": {
+                "ids": [
+                  "11111111111111111111111111111111"
                 ]
               }
             }
@@ -896,7 +920,9 @@
             "required": true,
             "schema": {
               "type": "string"
-            }
+            },
+            "description": "知识库 ID，从知识库列表取得；必须替换为有权访问的真实 ID。",
+            "example": "11111111111111111111111111111111"
           },
           {
             "name": "X-RAGFlow-Tenant-ID",
@@ -905,7 +931,8 @@
             "schema": {
               "type": "string"
             },
-            "description": "平台 Key/超管调用集合接口时必填；普通业务凭据不使用此 header 切换身份。"
+            "description": "目标工作空间 ID。平台 Key/超管调用不含 dataset_id 的集合接口时必填；单知识库路径自动解析空间，提供时必须一致。普通业务 Key 不用此头切换身份。",
+            "example": "44444444444444444444444444444444"
           }
         ],
         "responses": {
@@ -974,7 +1001,9 @@
             "required": true,
             "schema": {
               "type": "string"
-            }
+            },
+            "description": "知识库 ID，从知识库列表取得；必须替换为有权访问的真实 ID。",
+            "example": "11111111111111111111111111111111"
           },
           {
             "name": "X-RAGFlow-Tenant-ID",
@@ -983,7 +1012,8 @@
             "schema": {
               "type": "string"
             },
-            "description": "平台 Key/超管调用集合接口时必填；普通业务凭据不使用此 header 切换身份。"
+            "description": "目标工作空间 ID。平台 Key/超管调用不含 dataset_id 的集合接口时必填；单知识库路径自动解析空间，提供时必须一致。普通业务 Key 不用此头切换身份。",
+            "example": "44444444444444444444444444444444"
           }
         ],
         "requestBody": {
@@ -1067,7 +1097,9 @@
             "required": true,
             "schema": {
               "type": "string"
-            }
+            },
+            "description": "知识库 ID，从知识库列表取得；必须替换为有权访问的真实 ID。",
+            "example": "11111111111111111111111111111111"
           },
           {
             "name": "page",
@@ -1078,7 +1110,8 @@
               "minimum": 1,
               "default": 1
             },
-            "description": ""
+            "description": "页码，从 1 开始。只影响本次返回的分页，不表示仅扫描这一页。",
+            "example": 1
           },
           {
             "name": "page_size",
@@ -1090,7 +1123,8 @@
               "maximum": 100,
               "default": 30
             },
-            "description": ""
+            "description": "每页返回条数，具体上限和默认值见字段约束。",
+            "example": 10
           },
           {
             "name": "id",
@@ -1099,7 +1133,8 @@
             "schema": {
               "type": "string"
             },
-            "description": "按文档 ID 查询。"
+            "description": "文档 ID，从目标知识库的文档列表取得。",
+            "example": "22222222222222222222222222222222"
           },
           {
             "name": "keywords",
@@ -1108,7 +1143,8 @@
             "schema": {
               "type": "string"
             },
-            "description": ""
+            "description": "文档名称搜索词。",
+            "example": "采购"
           },
           {
             "name": "orderby",
@@ -1122,7 +1158,8 @@
                 "name"
               ]
             },
-            "description": ""
+            "description": "排序字段，只能使用枚举列出的字段。",
+            "example": "create_time"
           },
           {
             "name": "X-RAGFlow-Tenant-ID",
@@ -1131,7 +1168,8 @@
             "schema": {
               "type": "string"
             },
-            "description": "平台 Key/超管调用集合接口时必填；普通业务凭据不使用此 header 切换身份。"
+            "description": "目标工作空间 ID。平台 Key/超管调用不含 dataset_id 的集合接口时必填；单知识库路径自动解析空间，提供时必须一致。普通业务 Key 不用此头切换身份。",
+            "example": "44444444444444444444444444444444"
           }
         ],
         "responses": {
@@ -1211,7 +1249,9 @@
             "required": true,
             "schema": {
               "type": "string"
-            }
+            },
+            "description": "知识库 ID，从知识库列表取得；必须替换为有权访问的真实 ID。",
+            "example": "11111111111111111111111111111111"
           },
           {
             "name": "X-RAGFlow-Tenant-ID",
@@ -1220,7 +1260,8 @@
             "schema": {
               "type": "string"
             },
-            "description": "平台 Key/超管调用集合接口时必填；普通业务凭据不使用此 header 切换身份。"
+            "description": "目标工作空间 ID。平台 Key/超管调用不含 dataset_id 的集合接口时必填；单知识库路径自动解析空间，提供时必须一致。普通业务 Key 不用此头切换身份。",
+            "example": "44444444444444444444444444444444"
           }
         ],
         "requestBody": {
@@ -1235,11 +1276,16 @@
                     "items": {
                       "type": "string",
                       "format": "binary"
-                    }
+                    },
+                    "description": "要上传的本地文件。使用 multipart/form-data 的 file 字段，可重复该字段上传多个文件；示例仅表示文件名，实际需选择文件二进制。",
+                    "example": [
+                      "采购合同.pdf"
+                    ]
                   },
                   "parser_config": {
                     "type": "string",
-                    "description": "可选 JSON 字符串，仅支持上传处理函数允许的表格配置。"
+                    "description": "上传时可选的 JSON 字符串，仅保留 table_column_mode 和 table_column_roles 表格列配置，其他字段不会应用；无需覆盖时省略。 可选 JSON 字符串，仅支持上传处理函数允许的表格配置。",
+                    "example": "{\"table_column_mode\":\"manual\",\"table_column_roles\":{}}"
                   }
                 },
                 "required": [
@@ -1319,7 +1365,9 @@
             "required": true,
             "schema": {
               "type": "string"
-            }
+            },
+            "description": "知识库 ID，从知识库列表取得；必须替换为有权访问的真实 ID。",
+            "example": "11111111111111111111111111111111"
           },
           {
             "name": "X-RAGFlow-Tenant-ID",
@@ -1328,7 +1376,8 @@
             "schema": {
               "type": "string"
             },
-            "description": "平台 Key/超管调用集合接口时必填；普通业务凭据不使用此 header 切换身份。"
+            "description": "目标工作空间 ID。平台 Key/超管调用不含 dataset_id 的集合接口时必填；单知识库路径自动解析空间，提供时必须一致。普通业务 Key 不用此头切换身份。",
+            "example": "44444444444444444444444444444444"
           }
         ],
         "requestBody": {
@@ -1345,12 +1394,18 @@
                     },
                     "minItems": 1,
                     "example": [
-                      "替换为真实ID"
-                    ]
+                      "22222222222222222222222222222222"
+                    ],
+                    "description": "要操作的文档 ID 列表，文档必须属于路径中的知识库。"
                   }
                 },
                 "required": [
                   "ids"
+                ]
+              },
+              "example": {
+                "ids": [
+                  "22222222222222222222222222222222"
                 ]
               }
             }
@@ -1422,7 +1477,9 @@
             "required": true,
             "schema": {
               "type": "string"
-            }
+            },
+            "description": "知识库 ID，从知识库列表取得；必须替换为有权访问的真实 ID。",
+            "example": "11111111111111111111111111111111"
           },
           {
             "name": "document_id",
@@ -1430,7 +1487,9 @@
             "required": true,
             "schema": {
               "type": "string"
-            }
+            },
+            "description": "文档 ID，从目标知识库的文档列表取得。",
+            "example": "22222222222222222222222222222222"
           },
           {
             "name": "X-RAGFlow-Tenant-ID",
@@ -1439,7 +1498,8 @@
             "schema": {
               "type": "string"
             },
-            "description": "平台 Key/超管调用集合接口时必填；普通业务凭据不使用此 header 切换身份。"
+            "description": "目标工作空间 ID。平台 Key/超管调用不含 dataset_id 的集合接口时必填；单知识库路径自动解析空间，提供时必须一致。普通业务 Key 不用此头切换身份。",
+            "example": "44444444444444444444444444444444"
           }
         ],
         "responses": {
@@ -1491,7 +1551,9 @@
             "required": true,
             "schema": {
               "type": "string"
-            }
+            },
+            "description": "知识库 ID，从知识库列表取得；必须替换为有权访问的真实 ID。",
+            "example": "11111111111111111111111111111111"
           },
           {
             "name": "document_id",
@@ -1499,7 +1561,9 @@
             "required": true,
             "schema": {
               "type": "string"
-            }
+            },
+            "description": "文档 ID，从目标知识库的文档列表取得。",
+            "example": "22222222222222222222222222222222"
           },
           {
             "name": "X-RAGFlow-Tenant-ID",
@@ -1508,7 +1572,8 @@
             "schema": {
               "type": "string"
             },
-            "description": "平台 Key/超管调用集合接口时必填；普通业务凭据不使用此 header 切换身份。"
+            "description": "目标工作空间 ID。平台 Key/超管调用不含 dataset_id 的集合接口时必填；单知识库路径自动解析空间，提供时必须一致。普通业务 Key 不用此头切换身份。",
+            "example": "44444444444444444444444444444444"
           }
         ],
         "requestBody": {
@@ -1592,7 +1657,9 @@
             "required": true,
             "schema": {
               "type": "string"
-            }
+            },
+            "description": "知识库 ID，从知识库列表取得；必须替换为有权访问的真实 ID。",
+            "example": "11111111111111111111111111111111"
           },
           {
             "name": "X-RAGFlow-Tenant-ID",
@@ -1601,7 +1668,8 @@
             "schema": {
               "type": "string"
             },
-            "description": "平台 Key/超管调用集合接口时必填；普通业务凭据不使用此 header 切换身份。"
+            "description": "目标工作空间 ID。平台 Key/超管调用不含 dataset_id 的集合接口时必填；单知识库路径自动解析空间，提供时必须一致。普通业务 Key 不用此头切换身份。",
+            "example": "44444444444444444444444444444444"
           }
         ],
         "requestBody": {
@@ -1618,12 +1686,18 @@
                     },
                     "minItems": 1,
                     "example": [
-                      "替换为真实ID"
-                    ]
+                      "22222222222222222222222222222222"
+                    ],
+                    "description": "目标文档 ID 列表。查询时省略或传空数组表示不按文档缩小范围；解析和停止接口必须明确指定文档。"
                   }
                 },
                 "required": [
                   "document_ids"
+                ]
+              },
+              "example": {
+                "document_ids": [
+                  "22222222222222222222222222222222"
                 ]
               }
             }
@@ -1702,7 +1776,9 @@
             "required": true,
             "schema": {
               "type": "string"
-            }
+            },
+            "description": "知识库 ID，从知识库列表取得；必须替换为有权访问的真实 ID。",
+            "example": "11111111111111111111111111111111"
           },
           {
             "name": "X-RAGFlow-Tenant-ID",
@@ -1711,7 +1787,8 @@
             "schema": {
               "type": "string"
             },
-            "description": "平台 Key/超管调用集合接口时必填；普通业务凭据不使用此 header 切换身份。"
+            "description": "目标工作空间 ID。平台 Key/超管调用不含 dataset_id 的集合接口时必填；单知识库路径自动解析空间，提供时必须一致。普通业务 Key 不用此头切换身份。",
+            "example": "44444444444444444444444444444444"
           }
         ],
         "requestBody": {
@@ -1728,12 +1805,18 @@
                     },
                     "minItems": 1,
                     "example": [
-                      "替换为真实ID"
-                    ]
+                      "22222222222222222222222222222222"
+                    ],
+                    "description": "目标文档 ID 列表。查询时省略或传空数组表示不按文档缩小范围；解析和停止接口必须明确指定文档。"
                   }
                 },
                 "required": [
                   "document_ids"
+                ]
+              },
+              "example": {
+                "document_ids": [
+                  "22222222222222222222222222222222"
                 ]
               }
             }
@@ -1805,7 +1888,9 @@
             "required": true,
             "schema": {
               "type": "string"
-            }
+            },
+            "description": "知识库 ID，从知识库列表取得；必须替换为有权访问的真实 ID。",
+            "example": "11111111111111111111111111111111"
           },
           {
             "name": "X-RAGFlow-Tenant-ID",
@@ -1814,7 +1899,8 @@
             "schema": {
               "type": "string"
             },
-            "description": "平台 Key/超管调用集合接口时必填；普通业务凭据不使用此 header 切换身份。"
+            "description": "目标工作空间 ID。平台 Key/超管调用不含 dataset_id 的集合接口时必填；单知识库路径自动解析空间，提供时必须一致。普通业务 Key 不用此头切换身份。",
+            "example": "44444444444444444444444444444444"
           }
         ],
         "requestBody": {
@@ -1831,21 +1917,30 @@
                     },
                     "minItems": 1,
                     "example": [
-                      "替换为真实ID"
-                    ]
+                      "22222222222222222222222222222222"
+                    ],
+                    "description": "要启用或停用的文档 ID 列表，文档必须属于路径指定的知识库。"
                   },
                   "status": {
                     "type": "integer",
                     "enum": [
                       0,
                       1
-                    ]
+                    ],
+                    "description": "文档启停状态：1 启用，0 停用；不是解析进度。",
+                    "example": 1
                   }
                 },
                 "required": [
                   "doc_ids",
                   "status"
                 ]
+              },
+              "example": {
+                "doc_ids": [
+                  "22222222222222222222222222222222"
+                ],
+                "status": 1
               }
             }
           }
@@ -1917,7 +2012,8 @@
             "schema": {
               "type": "string"
             },
-            "description": "平台 Key/超管调用集合接口时必填；普通业务凭据不使用此 header 切换身份。"
+            "description": "目标工作空间 ID。平台 Key/超管调用不含 dataset_id 的集合接口时必填；单知识库路径自动解析空间，提供时必须一致。普通业务 Key 不用此头切换身份。",
+            "example": "44444444444444444444444444444444"
           }
         ],
         "requestBody": {
@@ -2026,7 +2122,8 @@
             "schema": {
               "type": "string"
             },
-            "description": "平台 Key/超管调用集合接口时必填；普通业务凭据不使用此 header 切换身份。"
+            "description": "目标工作空间 ID。平台 Key/超管调用不含 dataset_id 的集合接口时必填；单知识库路径自动解析空间，提供时必须一致。普通业务 Key 不用此头切换身份。",
+            "example": "44444444444444444444444444444444"
           }
         ],
         "requestBody": {
@@ -2134,7 +2231,9 @@
             "required": true,
             "schema": {
               "type": "string"
-            }
+            },
+            "description": "知识库 ID，从知识库列表取得；必须替换为有权访问的真实 ID。",
+            "example": "11111111111111111111111111111111"
           },
           {
             "name": "X-RAGFlow-Tenant-ID",
@@ -2143,7 +2242,8 @@
             "schema": {
               "type": "string"
             },
-            "description": "平台 Key/超管调用集合接口时必填；普通业务凭据不使用此 header 切换身份。"
+            "description": "目标工作空间 ID。平台 Key/超管调用不含 dataset_id 的集合接口时必填；单知识库路径自动解析空间，提供时必须一致。普通业务 Key 不用此头切换身份。",
+            "example": "44444444444444444444444444444444"
           }
         ],
         "requestBody": {
@@ -2155,77 +2255,140 @@
                 "properties": {
                   "question": {
                     "type": "string",
-                    "minLength": 1
+                    "minLength": 1,
+                    "description": "用于检索的问题或文本；执行配置的混合检索，不保证完整短语精确匹配。",
+                    "example": "供应商名称"
                   },
                   "document_ids": {
                     "type": "array",
                     "items": {
                       "type": "string"
-                    }
+                    },
+                    "description": "目标文档 ID 列表。查询时省略或传空数组表示不按文档缩小范围；解析和停止接口必须明确指定文档。",
+                    "example": [
+                      "22222222222222222222222222222222"
+                    ]
                   },
                   "page": {
                     "type": "integer",
                     "minimum": 1,
-                    "default": 1
+                    "default": 1,
+                    "description": "页码，从 1 开始。只影响本次返回的分页，不表示仅扫描这一页。",
+                    "example": 1
                   },
                   "page_size": {
                     "type": "integer",
                     "minimum": 1,
                     "maximum": 100,
-                    "default": 30
+                    "default": 30,
+                    "description": "每页返回条数，具体上限和默认值见字段约束。",
+                    "example": 10
                   },
                   "size": {
-                    "type": "integer"
+                    "type": "integer",
+                    "description": "每页条数；同时提供 page_size 时以 page_size 为准，建议使用 page_size。",
+                    "example": 10
                   },
                   "rerank_candidates_count": {
-                    "type": "integer"
+                    "type": "integer",
+                    "description": "参与最终排序的候选切片数，默认 64；分页需要 page × page_size 不超过候选范围。此接口不是全量字面匹配。",
+                    "example": 64
                   },
                   "use_kg": {
-                    "type": "boolean"
+                    "type": "boolean",
+                    "description": "是否同时使用知识图谱检索，需要知识库已有可用图谱数据。默认 false。",
+                    "example": false
                   },
                   "knn_top_k": {
-                    "type": "integer"
+                    "type": "integer",
+                    "description": "向量近邻召回数量，1–2048，默认 1024。不是最终返回条数。",
+                    "example": 1024
                   },
                   "knn_num_candidates": {
-                    "type": "integer"
+                    "type": "integer",
+                    "description": "向量检索候选数量，1–10000，默认 2048，必须大于或等于 knn_top_k。",
+                    "example": 2048
                   },
                   "cross_languages": {
                     "type": "array",
                     "items": {
                       "type": "string"
-                    }
+                    },
+                    "description": "将问题扩展到指定语言后检索，可能调用聊天模型；空数组表示不做跨语言扩展。",
+                    "example": [
+                      "English"
+                    ]
                   },
                   "search_id": {
-                    "type": "string"
+                    "type": "string",
+                    "description": "已保存的搜索配置 ID。提供后会读取该配置并覆盖部分请求检索参数；不使用保存配置时省略。",
+                    "example": "99999999999999999999999999999999"
                   },
                   "metadata_condition": {
                     "type": "object",
-                    "additionalProperties": true
+                    "additionalProperties": true,
+                    "description": "元数据条件对象：logic 为 and/or，conditions 每项含 name、comparison_operator、value。提供时优先于 meta_data_filter。",
+                    "example": {
+                      "logic": "and",
+                      "conditions": [
+                        {
+                          "name": "部门",
+                          "comparison_operator": "is",
+                          "value": "采购部"
+                        }
+                      ]
+                    }
                   },
                   "meta_data_filter": {
                     "type": "object",
-                    "additionalProperties": true
+                    "additionalProperties": true,
+                    "description": "元数据过滤对象。手动模式使用 method=manual、logic=and/or、manual 数组，每项含 key、op、value；未筛选时传空对象。",
+                    "example": {
+                      "method": "manual",
+                      "logic": "and",
+                      "manual": [
+                        {
+                          "key": "部门",
+                          "op": "is",
+                          "value": "采购部"
+                        }
+                      ]
+                    }
                   },
                   "rerank_id": {
-                    "type": "string"
+                    "type": "string",
+                    "description": "已配置的重排模型引用；不启用重排模型时省略。可使用完整 模型@实例@供应商 名称。",
+                    "example": "gte-rerank-v2@platform@Tongyi-Qianwen"
                   },
                   "keyword": {
-                    "type": "boolean"
+                    "type": "boolean",
+                    "description": "是否借助聊天模型提取关键词扩展问题；不是精确字面匹配开关，默认 false。",
+                    "example": false
                   },
                   "highlight": {
-                    "type": "boolean"
+                    "type": "boolean",
+                    "description": "是否返回检索结果中的高亮文本。高亮基于检索词，不等同于完整关键词精确匹配。",
+                    "example": true
                   },
                   "similarity_threshold": {
-                    "type": "number"
+                    "type": "number",
+                    "description": "最低相似度阈值，范围 0–1，默认 0.2；低于阈值的切片被过滤。",
+                    "example": 0.2
                   },
                   "keywords_similarity_weight": {
-                    "type": "number"
+                    "type": "number",
+                    "description": "关键词相似度权重，范围 0–1。转换后的向量权重为 1 减此值；同时指定向量权重时须一致。",
+                    "example": 0.7
                   },
                   "vector_similarity_weight": {
-                    "type": "number"
+                    "type": "number",
+                    "description": "向量相似度权重，范围 0–1，默认 0.3；剩余部分为关键词权重。设为 0 也不代表完整短语精确匹配。",
+                    "example": 0.3
                   },
                   "include_knowledge_compilation": {
-                    "type": "boolean"
+                    "type": "boolean",
+                    "description": "是否包含知识编译生成的内容；传 false 仅检索原始文档切片。",
+                    "example": false
                   },
                   "knowledge_compilation_scope": {
                     "type": "string",
@@ -2233,7 +2396,9 @@
                       "dataset",
                       "document",
                       "all"
-                    ]
+                    ],
+                    "description": "知识编译内容范围：dataset 知识库级、document 文档级、all 两者；与 include_knowledge_compilation 配合。",
+                    "example": "all"
                   }
                 },
                 "required": [
@@ -2336,7 +2501,8 @@
             "schema": {
               "type": "string"
             },
-            "description": "平台 Key/超管调用集合接口时必填；普通业务凭据不使用此 header 切换身份。"
+            "description": "目标工作空间 ID。平台 Key/超管调用不含 dataset_id 的集合接口时必填；单知识库路径自动解析空间，提供时必须一致。普通业务 Key 不用此头切换身份。",
+            "example": "44444444444444444444444444444444"
           }
         ],
         "requestBody": {
@@ -2346,18 +2512,32 @@
               "schema": {
                 "$ref": "#/components/schemas/KeywordRequest"
               },
-              "example": {
-                "dataset_ids": [
-                  "替换为知识库ID"
-                ],
-                "keywords": [
-                  "供应商名称",
-                  "财产描述"
-                ],
-                "match_mode": "any",
-                "page": 1,
-                "page_size": 10,
-                "case_sensitive": true
+              "examples": {
+                "multiple": {
+                  "summary": "同一文件包含全部关键词",
+                  "value": {
+                    "dataset_ids": [
+                      "11111111111111111111111111111111"
+                    ],
+                    "keywords": [
+                      "供应商名称",
+                      "财产描述"
+                    ],
+                    "match_mode": "all",
+                    "page": 1,
+                    "page_size": 10
+                  }
+                },
+                "single": {
+                  "summary": "查询单个完整关键词",
+                  "value": {
+                    "dataset_ids": [
+                      "11111111111111111111111111111111"
+                    ],
+                    "question": "供应商名称",
+                    "case_sensitive": true
+                  }
+                }
               }
             }
           }
@@ -2431,7 +2611,8 @@
             "schema": {
               "type": "string"
             },
-            "description": "平台 Key/超管调用集合接口时必填；普通业务凭据不使用此 header 切换身份。"
+            "description": "目标工作空间 ID。平台 Key/超管调用不含 dataset_id 的集合接口时必填；单知识库路径自动解析空间，提供时必须一致。普通业务 Key 不用此头切换身份。",
+            "example": "44444444444444444444444444444444"
           }
         ],
         "requestBody": {
@@ -2441,18 +2622,55 @@
               "schema": {
                 "$ref": "#/components/schemas/StructuredRequest"
               },
-              "example": {
-                "dataset_ids": [
-                  "替换为知识库ID"
-                ],
-                "field_keywords": [
-                  "供应商名称",
-                  "财产描述",
-                  "登记日期"
-                ],
-                "page": 1,
-                "page_size": 10,
-                "case_sensitive": true
+              "examples": {
+                "fields": {
+                  "summary": "按字段关键词提取键值对",
+                  "value": {
+                    "dataset_ids": [
+                      "11111111111111111111111111111111"
+                    ],
+                    "field_keywords": [
+                      "供应商名称",
+                      "财产描述"
+                    ],
+                    "page": 1,
+                    "page_size": 10
+                  }
+                },
+                "range": {
+                  "summary": "同一记录同时满足金额及日期范围",
+                  "value": {
+                    "dataset_ids": [
+                      "11111111111111111111111111111111"
+                    ],
+                    "filters": [
+                      {
+                        "field": "合同金额",
+                        "operator": "gte",
+                        "value": "10000",
+                        "value_type": "number"
+                      },
+                      {
+                        "field": "合同金额",
+                        "operator": "lte",
+                        "value": "50000",
+                        "value_type": "number"
+                      },
+                      {
+                        "field": "登记日期",
+                        "operator": "gte",
+                        "value": "2026-01-01",
+                        "value_type": "date"
+                      },
+                      {
+                        "field": "登记日期",
+                        "operator": "lte",
+                        "value": "2026-12-31",
+                        "value_type": "date"
+                      }
+                    ]
+                  }
+                }
               }
             }
           }
@@ -2556,10 +2774,12 @@
                                 "minimum": 0
                               },
                               "enabled": {
-                                "type": "boolean"
+                                "type": "boolean",
+                                "default": true
                               },
                               "all_scopes": {
-                                "type": "boolean"
+                                "type": "boolean",
+                                "default": true
                               },
                               "scopes": {
                                 "type": "array",
@@ -2647,7 +2867,7 @@
         "tags": [
           "平台管理"
         ],
-        "summary": "新增独立平台 Key",
+        "summary": "新增独立平台 Key（默认永久、全部目录接口）",
         "security": [
           {
             "AdminSession": []
@@ -2666,38 +2886,71 @@
                   "name": {
                     "type": "string",
                     "minLength": 1,
-                    "maxLength": 80
+                    "maxLength": 80,
+                    "description": "平台 Key 的显示名称，用于辨认用途。",
+                    "example": "内部管理平台"
                   },
                   "version": {
                     "type": "integer",
-                    "minimum": 0
+                    "minimum": 0,
+                    "description": "平台 Key 配置版本，用于并发修改检查。新增用 0；修改、重置或删除填写列表返回的最新 version，过期版本返回 409。",
+                    "example": 1
                   },
                   "enabled": {
-                    "type": "boolean"
+                    "type": "boolean",
+                    "default": true,
+                    "description": "是否启用平台 Key：true 启用，false 停用。",
+                    "example": true
                   },
                   "all_scopes": {
-                    "type": "boolean"
+                    "type": "boolean",
+                    "default": true,
+                    "description": "是否允许权限目录中的全部接口，默认 true；false 时仅允许 scopes 中列出的接口。",
+                    "example": true
                   },
                   "scopes": {
                     "type": "array",
                     "items": {
                       "type": "string",
                       "description": "Exact METHOD + route template from catalog; colon parameters are literal. Includes provisioning and knowledge APIs."
-                    }
+                    },
+                    "description": "授权接口 ID 列表，从平台 Key 列表的 catalog 取得。必须完整匹配 METHOD + 路由模板，冒号参数保持原样。all_scopes=true 时无需逐项选择。",
+                    "example": [
+                      "GET /api/v1/admin/platform/datasets"
+                    ]
                   },
                   "expires_at": {
                     "type": "string",
                     "format": "date-time",
-                    "nullable": true
+                    "nullable": true,
+                    "description": "平台 Key 到期时间，RFC 3339 / ISO 8601 格式并带时区。null 表示永久；新增或修改截止时间必须在未来。",
+                    "example": null
                   }
                 },
                 "required": [
-                  "name",
-                  "version",
-                  "enabled",
-                  "all_scopes",
-                  "scopes"
+                  "name"
                 ]
+              },
+              "examples": {
+                "permanent": {
+                  "summary": "永久 Key，允许全部目录接口（默认）",
+                  "value": {
+                    "name": "内部管理平台"
+                  }
+                },
+                "scoped": {
+                  "summary": "指定接口并设置到期时间",
+                  "value": {
+                    "name": "内部管理平台",
+                    "version": 0,
+                    "enabled": true,
+                    "all_scopes": false,
+                    "scopes": [
+                      "GET /api/v1/admin/platform/datasets"
+                    ],
+                    "expires_at": "2027-12-31T23:59:59Z"
+                  }
+                }
               }
             }
           }
@@ -2778,7 +3031,9 @@
             "required": true,
             "schema": {
               "type": "string"
-            }
+            },
+            "description": "平台 Key 的数字 ID，从平台 Key 列表取得，不是密钥原文。",
+            "example": "1"
           }
         ],
         "requestBody": {
@@ -2791,29 +3046,45 @@
                   "name": {
                     "type": "string",
                     "minLength": 1,
-                    "maxLength": 80
+                    "maxLength": 80,
+                    "description": "平台 Key 的显示名称，用于辨认用途。",
+                    "example": "内部管理平台"
                   },
                   "version": {
                     "type": "integer",
-                    "minimum": 0
+                    "minimum": 0,
+                    "description": "平台 Key 配置版本，用于并发修改检查。新增用 0；修改、重置或删除填写列表返回的最新 version，过期版本返回 409。",
+                    "example": 1
                   },
                   "enabled": {
-                    "type": "boolean"
+                    "type": "boolean",
+                    "default": true,
+                    "description": "是否启用平台 Key：true 启用，false 停用。",
+                    "example": true
                   },
                   "all_scopes": {
-                    "type": "boolean"
+                    "type": "boolean",
+                    "default": true,
+                    "description": "是否允许权限目录中的全部接口，默认 true；false 时仅允许 scopes 中列出的接口。",
+                    "example": true
                   },
                   "scopes": {
                     "type": "array",
                     "items": {
                       "type": "string",
                       "description": "Exact METHOD + route template from catalog; colon parameters are literal. Includes provisioning and knowledge APIs."
-                    }
+                    },
+                    "description": "授权接口 ID 列表，从平台 Key 列表的 catalog 取得。必须完整匹配 METHOD + 路由模板，冒号参数保持原样。all_scopes=true 时无需逐项选择。",
+                    "example": [
+                      "GET /api/v1/admin/platform/datasets"
+                    ]
                   },
                   "expires_at": {
                     "type": "string",
                     "format": "date-time",
-                    "nullable": true
+                    "nullable": true,
+                    "description": "平台 Key 到期时间，RFC 3339 / ISO 8601 格式并带时区。null 表示永久；新增或修改截止时间必须在未来。",
+                    "example": null
                   }
                 },
                 "required": [
@@ -2823,6 +3094,19 @@
                   "all_scopes",
                   "scopes"
                 ]
+              },
+              "examples": {
+                "update": {
+                  "summary": "更新 Key（version 替换为最新值）",
+                  "value": {
+                    "name": "内部管理平台",
+                    "version": 1,
+                    "enabled": true,
+                    "all_scopes": true,
+                    "scopes": [],
+                    "expires_at": null
+                  }
+                }
               }
             }
           }
@@ -2901,7 +3185,9 @@
             "required": true,
             "schema": {
               "type": "string"
-            }
+            },
+            "description": "平台 Key 的数字 ID，从平台 Key 列表取得，不是密钥原文。",
+            "example": "1"
           }
         ],
         "requestBody": {
@@ -2913,12 +3199,17 @@
                 "properties": {
                   "version": {
                     "type": "integer",
-                    "minimum": 1
+                    "minimum": 1,
+                    "description": "平台 Key 配置版本，用于并发修改检查。新增用 0；修改、重置或删除填写列表返回的最新 version，过期版本返回 409。",
+                    "example": 1
                   }
                 },
                 "required": [
                   "version"
                 ]
+              },
+              "example": {
+                "version": 1
               }
             }
           }
@@ -2987,7 +3278,9 @@
             "required": true,
             "schema": {
               "type": "string"
-            }
+            },
+            "description": "平台 Key 的数字 ID，从平台 Key 列表取得，不是密钥原文。",
+            "example": "1"
           }
         ],
         "requestBody": {
@@ -3000,29 +3293,45 @@
                   "name": {
                     "type": "string",
                     "minLength": 1,
-                    "maxLength": 80
+                    "maxLength": 80,
+                    "description": "平台 Key 的显示名称，用于辨认用途。",
+                    "example": "内部管理平台"
                   },
                   "version": {
                     "type": "integer",
-                    "minimum": 0
+                    "minimum": 0,
+                    "description": "平台 Key 配置版本，用于并发修改检查。新增用 0；修改、重置或删除填写列表返回的最新 version，过期版本返回 409。",
+                    "example": 1
                   },
                   "enabled": {
-                    "type": "boolean"
+                    "type": "boolean",
+                    "default": true,
+                    "description": "是否启用平台 Key：true 启用，false 停用。",
+                    "example": true
                   },
                   "all_scopes": {
-                    "type": "boolean"
+                    "type": "boolean",
+                    "default": true,
+                    "description": "是否允许权限目录中的全部接口，默认 true；false 时仅允许 scopes 中列出的接口。",
+                    "example": true
                   },
                   "scopes": {
                     "type": "array",
                     "items": {
                       "type": "string",
                       "description": "Exact METHOD + route template from catalog; colon parameters are literal. Includes provisioning and knowledge APIs."
-                    }
+                    },
+                    "description": "授权接口 ID 列表，从平台 Key 列表的 catalog 取得。必须完整匹配 METHOD + 路由模板，冒号参数保持原样。all_scopes=true 时无需逐项选择。",
+                    "example": [
+                      "GET /api/v1/admin/platform/datasets"
+                    ]
                   },
                   "expires_at": {
                     "type": "string",
                     "format": "date-time",
-                    "nullable": true
+                    "nullable": true,
+                    "description": "平台 Key 到期时间，RFC 3339 / ISO 8601 格式并带时区。null 表示永久；新增或修改截止时间必须在未来。",
+                    "example": null
                   }
                 },
                 "required": [
@@ -3032,6 +3341,19 @@
                   "all_scopes",
                   "scopes"
                 ]
+              },
+              "examples": {
+                "rotate": {
+                  "summary": "重置密钥并保留所列策略（version 替换为最新值）",
+                  "value": {
+                    "name": "内部管理平台",
+                    "version": 1,
+                    "enabled": true,
+                    "all_scopes": true,
+                    "scopes": [],
+                    "expires_at": null
+                  }
+                }
               }
             }
           }
@@ -3114,7 +3436,9 @@
               "minimum": 1,
               "maximum": 1000000,
               "default": 1
-            }
+            },
+            "description": "页码，从 1 开始。只影响本次返回的分页，不表示仅扫描这一页。",
+            "example": 1
           },
           {
             "name": "page_size",
@@ -3124,14 +3448,18 @@
               "minimum": 1,
               "maximum": 100,
               "default": 20
-            }
+            },
+            "description": "每页返回条数，具体上限和默认值见字段约束。",
+            "example": 10
           },
           {
             "name": "email",
             "in": "query",
             "schema": {
               "type": "string"
-            }
+            },
+            "description": "按完整邮箱精确筛选普通账号，省略时查询全部普通账号。",
+            "example": "user@example.com"
           }
         ],
         "responses": {
@@ -3232,17 +3560,24 @@
                 "properties": {
                   "username": {
                     "type": "string",
-                    "format": "email"
+                    "format": "email",
+                    "description": "用于登录的用户邮箱，创建普通账号时使用。",
+                    "example": "user@example.com"
                   },
                   "password": {
                     "type": "string",
-                    "description": "RSA PKCS#1 v1.5 encryption using deployment conf/public.pem, then Base64; same contract as Admin account creation."
+                    "description": "使用当前部署 conf/public.pem 的 RSA PKCS#1 v1.5 加密密码，再进行 Base64 编码。不能提交明文密码；示例为占位文本。 RSA PKCS#1 v1.5 encryption using deployment conf/public.pem, then Base64; same contract as Admin account creation.",
+                    "example": "REPLACE_WITH_BASE64_RSA_ENCRYPTED_PASSWORD"
                   }
                 },
                 "required": [
                   "username",
                   "password"
                 ]
+              },
+              "example": {
+                "username": "user@example.com",
+                "password": "REPLACE_WITH_BASE64_RSA_ENCRYPTED_PASSWORD"
               }
             }
           }
@@ -3326,7 +3661,9 @@
             "required": true,
             "schema": {
               "type": "string"
-            }
+            },
+            "description": "目标普通用户 ID，从平台用户列表取得。批量模型分发必须指定，知识库批量配置由服务端解析所有者。",
+            "example": "33333333333333333333333333333333"
           }
         ],
         "responses": {
@@ -3406,7 +3743,9 @@
             "required": true,
             "schema": {
               "type": "string"
-            }
+            },
+            "description": "目标普通用户 ID，从平台用户列表取得。批量模型分发必须指定，知识库批量配置由服务端解析所有者。",
+            "example": "33333333333333333333333333333333"
           }
         ],
         "requestBody": {
@@ -3418,12 +3757,17 @@
                 "properties": {
                   "nickname": {
                     "type": "string",
-                    "maxLength": 100
+                    "maxLength": 100,
+                    "description": "用户显示名称，不改变登录邮箱。",
+                    "example": "采购部用户"
                   }
                 },
                 "required": [
                   "nickname"
                 ]
+              },
+              "example": {
+                "nickname": "采购部用户"
               }
             }
           }
@@ -3505,7 +3849,9 @@
             "required": true,
             "schema": {
               "type": "string"
-            }
+            },
+            "description": "目标普通用户 ID，从平台用户列表取得。批量模型分发必须指定，知识库批量配置由服务端解析所有者。",
+            "example": "33333333333333333333333333333333"
           }
         ],
         "responses": {
@@ -3573,7 +3919,9 @@
             "required": true,
             "schema": {
               "type": "string"
-            }
+            },
+            "description": "目标普通用户 ID，从平台用户列表取得。批量模型分发必须指定，知识库批量配置由服务端解析所有者。",
+            "example": "33333333333333333333333333333333"
           }
         ],
         "requestBody": {
@@ -3585,12 +3933,16 @@
                 "properties": {
                   "password": {
                     "type": "string",
-                    "description": "RSA PKCS#1 v1.5 encryption using deployment conf/public.pem, then Base64; same contract as Admin account creation."
+                    "description": "使用当前部署 conf/public.pem 的 RSA PKCS#1 v1.5 加密密码，再进行 Base64 编码。不能提交明文密码；示例为占位文本。 RSA PKCS#1 v1.5 encryption using deployment conf/public.pem, then Base64; same contract as Admin account creation.",
+                    "example": "REPLACE_WITH_BASE64_RSA_ENCRYPTED_PASSWORD"
                   }
                 },
                 "required": [
                   "password"
                 ]
+              },
+              "example": {
+                "password": "REPLACE_WITH_BASE64_RSA_ENCRYPTED_PASSWORD"
               }
             }
           }
@@ -3660,7 +4012,9 @@
             "required": true,
             "schema": {
               "type": "string"
-            }
+            },
+            "description": "目标普通用户 ID，从平台用户列表取得。批量模型分发必须指定，知识库批量配置由服务端解析所有者。",
+            "example": "33333333333333333333333333333333"
           }
         ],
         "requestBody": {
@@ -3671,12 +4025,17 @@
                 "type": "object",
                 "properties": {
                   "active": {
-                    "type": "boolean"
+                    "type": "boolean",
+                    "description": "是否允许账号使用服务：true 启用，false 停用。",
+                    "example": true
                   }
                 },
                 "required": [
                   "active"
                 ]
+              },
+              "example": {
+                "active": true
               }
             }
           }
@@ -3746,7 +4105,9 @@
             "required": true,
             "schema": {
               "type": "string"
-            }
+            },
+            "description": "目标普通用户 ID，从平台用户列表取得。批量模型分发必须指定，知识库批量配置由服务端解析所有者。",
+            "example": "33333333333333333333333333333333"
           }
         ],
         "responses": {
@@ -3823,7 +4184,9 @@
             "required": true,
             "schema": {
               "type": "string"
-            }
+            },
+            "description": "目标普通用户 ID，从平台用户列表取得。批量模型分发必须指定，知识库批量配置由服务端解析所有者。",
+            "example": "33333333333333333333333333333333"
           }
         ],
         "requestBody": {
@@ -3836,12 +4199,17 @@
                   "name": {
                     "type": "string",
                     "minLength": 1,
-                    "maxLength": 128
+                    "maxLength": 128,
+                    "description": "工作空间显示名称。",
+                    "example": "采购工作空间"
                   }
                 },
                 "required": [
                   "name"
                 ]
+              },
+              "example": {
+                "name": "采购工作空间"
               }
             }
           }
@@ -3911,7 +4279,9 @@
             "required": true,
             "schema": {
               "type": "string"
-            }
+            },
+            "description": "目标普通用户 ID，从平台用户列表取得。批量模型分发必须指定，知识库批量配置由服务端解析所有者。",
+            "example": "33333333333333333333333333333333"
           },
           {
             "name": "tenant_id",
@@ -3919,7 +4289,9 @@
             "required": true,
             "schema": {
               "type": "string"
-            }
+            },
+            "description": "工作空间 ID。平台用户管理要求目标用户拥有此空间；批量模型分发省略时使用 user_id 对应的默认空间。",
+            "example": "44444444444444444444444444444444"
           }
         ],
         "responses": {
@@ -3985,7 +4357,9 @@
             "required": true,
             "schema": {
               "type": "string"
-            }
+            },
+            "description": "目标普通用户 ID，从平台用户列表取得。批量模型分发必须指定，知识库批量配置由服务端解析所有者。",
+            "example": "33333333333333333333333333333333"
           },
           {
             "name": "tenant_id",
@@ -3993,7 +4367,9 @@
             "required": true,
             "schema": {
               "type": "string"
-            }
+            },
+            "description": "工作空间 ID。平台用户管理要求目标用户拥有此空间；批量模型分发省略时使用 user_id 对应的默认空间。",
+            "example": "44444444444444444444444444444444"
           }
         ],
         "requestBody": {
@@ -4006,12 +4382,17 @@
                   "name": {
                     "type": "string",
                     "minLength": 1,
-                    "maxLength": 128
+                    "maxLength": 128,
+                    "description": "工作空间显示名称。",
+                    "example": "采购工作空间"
                   }
                 },
                 "required": [
                   "name"
                 ]
+              },
+              "example": {
+                "name": "采购工作空间"
               }
             }
           }
@@ -4079,7 +4460,9 @@
             "required": true,
             "schema": {
               "type": "string"
-            }
+            },
+            "description": "目标普通用户 ID，从平台用户列表取得。批量模型分发必须指定，知识库批量配置由服务端解析所有者。",
+            "example": "33333333333333333333333333333333"
           },
           {
             "name": "tenant_id",
@@ -4087,7 +4470,9 @@
             "required": true,
             "schema": {
               "type": "string"
-            }
+            },
+            "description": "工作空间 ID。平台用户管理要求目标用户拥有此空间；批量模型分发省略时使用 user_id 对应的默认空间。",
+            "example": "44444444444444444444444444444444"
           }
         ],
         "responses": {
@@ -4155,7 +4540,9 @@
             "required": true,
             "schema": {
               "type": "string"
-            }
+            },
+            "description": "目标普通用户 ID，从平台用户列表取得。批量模型分发必须指定，知识库批量配置由服务端解析所有者。",
+            "example": "33333333333333333333333333333333"
           },
           {
             "name": "tenant_id",
@@ -4163,7 +4550,9 @@
             "required": true,
             "schema": {
               "type": "string"
-            }
+            },
+            "description": "工作空间 ID。平台用户管理要求目标用户拥有此空间；批量模型分发省略时使用 user_id 对应的默认空间。",
+            "example": "44444444444444444444444444444444"
           }
         ],
         "responses": {
@@ -4246,7 +4635,9 @@
             "required": true,
             "schema": {
               "type": "string"
-            }
+            },
+            "description": "目标普通用户 ID，从平台用户列表取得。批量模型分发必须指定，知识库批量配置由服务端解析所有者。",
+            "example": "33333333333333333333333333333333"
           },
           {
             "name": "tenant_id",
@@ -4254,7 +4645,9 @@
             "required": true,
             "schema": {
               "type": "string"
-            }
+            },
+            "description": "工作空间 ID。平台用户管理要求目标用户拥有此空间；批量模型分发省略时使用 user_id 对应的默认空间。",
+            "example": "44444444444444444444444444444444"
           }
         ],
         "responses": {
@@ -4346,7 +4739,9 @@
             "required": true,
             "schema": {
               "type": "string"
-            }
+            },
+            "description": "目标普通用户 ID，从平台用户列表取得。批量模型分发必须指定，知识库批量配置由服务端解析所有者。",
+            "example": "33333333333333333333333333333333"
           },
           {
             "name": "tenant_id",
@@ -4354,7 +4749,9 @@
             "required": true,
             "schema": {
               "type": "string"
-            }
+            },
+            "description": "工作空间 ID。平台用户管理要求目标用户拥有此空间；批量模型分发省略时使用 user_id 对应的默认空间。",
+            "example": "44444444444444444444444444444444"
           },
           {
             "name": "key_id",
@@ -4362,7 +4759,9 @@
             "required": true,
             "schema": {
               "type": "string"
-            }
+            },
+            "description": "业务 Key 的非敏感指纹 ID，从业务 Key 列表取得，不是 token。",
+            "example": "REPLACE_WITH_KEY_FINGERPRINT"
           }
         ],
         "responses": {
@@ -4430,7 +4829,9 @@
             "required": true,
             "schema": {
               "type": "string"
-            }
+            },
+            "description": "目标普通用户 ID，从平台用户列表取得。批量模型分发必须指定，知识库批量配置由服务端解析所有者。",
+            "example": "33333333333333333333333333333333"
           },
           {
             "name": "tenant_id",
@@ -4438,7 +4839,9 @@
             "required": true,
             "schema": {
               "type": "string"
-            }
+            },
+            "description": "工作空间 ID。平台用户管理要求目标用户拥有此空间；批量模型分发省略时使用 user_id 对应的默认空间。",
+            "example": "44444444444444444444444444444444"
           },
           {
             "name": "key_id",
@@ -4446,7 +4849,9 @@
             "required": true,
             "schema": {
               "type": "string"
-            }
+            },
+            "description": "业务 Key 的非敏感指纹 ID，从业务 Key 列表取得，不是 token。",
+            "example": "REPLACE_WITH_KEY_FINGERPRINT"
           }
         ],
         "responses": {
@@ -4538,7 +4943,9 @@
             "required": true,
             "schema": {
               "type": "string"
-            }
+            },
+            "description": "目标普通用户 ID，从平台用户列表取得。批量模型分发必须指定，知识库批量配置由服务端解析所有者。",
+            "example": "33333333333333333333333333333333"
           },
           {
             "name": "tenant_id",
@@ -4546,7 +4953,9 @@
             "required": true,
             "schema": {
               "type": "string"
-            }
+            },
+            "description": "工作空间 ID。平台用户管理要求目标用户拥有此空间；批量模型分发省略时使用 user_id 对应的默认空间。",
+            "example": "44444444444444444444444444444444"
           }
         ],
         "responses": {
@@ -4625,7 +5034,9 @@
             "required": true,
             "schema": {
               "type": "string"
-            }
+            },
+            "description": "目标普通用户 ID，从平台用户列表取得。批量模型分发必须指定，知识库批量配置由服务端解析所有者。",
+            "example": "33333333333333333333333333333333"
           },
           {
             "name": "tenant_id",
@@ -4633,7 +5044,9 @@
             "required": true,
             "schema": {
               "type": "string"
-            }
+            },
+            "description": "工作空间 ID。平台用户管理要求目标用户拥有此空间；批量模型分发省略时使用 user_id 对应的默认空间。",
+            "example": "44444444444444444444444444444444"
           }
         ],
         "responses": {
@@ -4699,7 +5112,9 @@
             "required": true,
             "schema": {
               "type": "string"
-            }
+            },
+            "description": "目标普通用户 ID，从平台用户列表取得。批量模型分发必须指定，知识库批量配置由服务端解析所有者。",
+            "example": "33333333333333333333333333333333"
           },
           {
             "name": "tenant_id",
@@ -4707,7 +5122,9 @@
             "required": true,
             "schema": {
               "type": "string"
-            }
+            },
+            "description": "工作空间 ID。平台用户管理要求目标用户拥有此空间；批量模型分发省略时使用 user_id 对应的默认空间。",
+            "example": "44444444444444444444444444444444"
           }
         ],
         "requestBody": {
@@ -4718,24 +5135,58 @@
                 "type": "object",
                 "properties": {
                   "model_type": {
-                    "type": "string"
+                    "type": "string",
+                    "description": "模型能力类型，如 chat、embedding、rerank、vision、asr、tts、ocr、decision；可用类型以当前字段枚举为准。字符串选择一个类别，数组定义支持的能力；更新实例模型也接受服务端模型类型位掩码整数。",
+                    "example": "embedding"
                   },
                   "model_id": {
-                    "type": "string"
+                    "type": "string",
+                    "description": "已配置模型的内部 ID，从目标工作空间的模型列表取得，不是模型名称。",
+                    "example": "55555555555555555555555555555555"
                   },
                   "model_provider": {
-                    "type": "string"
+                    "type": "string",
+                    "description": "默认模型所在的供应商名称，与 model_instance、model_name 配合；优先推荐使用 model_id。",
+                    "example": "Tongyi-Qianwen"
                   },
                   "model_instance": {
-                    "type": "string"
+                    "type": "string",
+                    "description": "默认模型所在的实例名称，须在目标空间真实存在。",
+                    "example": "platform"
                   },
                   "model_name": {
-                    "type": "string"
+                    "type": "string",
+                    "description": "模型在供应商中的准确名称，从模型发现接口取得；数组形式用于批量删除。",
+                    "example": "text-embedding-v4"
                   }
                 },
                 "required": [
                   "model_type"
                 ]
+              },
+              "examples": {
+                "id": {
+                  "summary": "按目标空间模型 ID 设置默认嵌入模型",
+                  "value": {
+                    "model_type": "embedding",
+                    "model_id": "55555555555555555555555555555555"
+                  }
+                },
+                "name": {
+                  "summary": "按供应商、实例和模型名称设置",
+                  "value": {
+                    "model_type": "embedding",
+                    "model_provider": "Tongyi-Qianwen",
+                    "model_instance": "platform",
+                    "model_name": "text-embedding-v4"
+                  }
+                },
+                "clear": {
+                  "summary": "清除指定类型的默认模型",
+                  "value": {
+                    "model_type": "embedding"
+                  }
+                }
               }
             }
           }
@@ -4805,7 +5256,9 @@
             "required": true,
             "schema": {
               "type": "string"
-            }
+            },
+            "description": "目标普通用户 ID，从平台用户列表取得。批量模型分发必须指定，知识库批量配置由服务端解析所有者。",
+            "example": "33333333333333333333333333333333"
           },
           {
             "name": "tenant_id",
@@ -4813,14 +5266,18 @@
             "required": true,
             "schema": {
               "type": "string"
-            }
+            },
+            "description": "工作空间 ID。平台用户管理要求目标用户拥有此空间；批量模型分发省略时使用 user_id 对应的默认空间。",
+            "example": "44444444444444444444444444444444"
           },
           {
             "name": "available",
             "in": "query",
             "schema": {
               "type": "boolean"
-            }
+            },
+            "description": "是否查询可添加的供应商目录；省略或 false 查询当前空间已配置供应商。",
+            "example": true
           }
         ],
         "responses": {
@@ -4888,7 +5345,9 @@
             "required": true,
             "schema": {
               "type": "string"
-            }
+            },
+            "description": "目标普通用户 ID，从平台用户列表取得。批量模型分发必须指定，知识库批量配置由服务端解析所有者。",
+            "example": "33333333333333333333333333333333"
           },
           {
             "name": "tenant_id",
@@ -4896,7 +5355,9 @@
             "required": true,
             "schema": {
               "type": "string"
-            }
+            },
+            "description": "工作空间 ID。平台用户管理要求目标用户拥有此空间；批量模型分发省略时使用 user_id 对应的默认空间。",
+            "example": "44444444444444444444444444444444"
           }
         ],
         "requestBody": {
@@ -4907,12 +5368,17 @@
                 "type": "object",
                 "properties": {
                   "provider_name": {
-                    "type": "string"
+                    "type": "string",
+                    "description": "模型供应商的准确名称，从供应商目录选择。",
+                    "example": "Tongyi-Qianwen"
                   }
                 },
                 "required": [
                   "provider_name"
                 ]
+              },
+              "example": {
+                "provider_name": "Tongyi-Qianwen"
               }
             }
           }
@@ -4982,7 +5448,9 @@
             "required": true,
             "schema": {
               "type": "string"
-            }
+            },
+            "description": "目标普通用户 ID，从平台用户列表取得。批量模型分发必须指定，知识库批量配置由服务端解析所有者。",
+            "example": "33333333333333333333333333333333"
           },
           {
             "name": "tenant_id",
@@ -4990,7 +5458,9 @@
             "required": true,
             "schema": {
               "type": "string"
-            }
+            },
+            "description": "工作空间 ID。平台用户管理要求目标用户拥有此空间；批量模型分发省略时使用 user_id 对应的默认空间。",
+            "example": "44444444444444444444444444444444"
           },
           {
             "name": "provider_id_or_name",
@@ -4998,7 +5468,9 @@
             "required": true,
             "schema": {
               "type": "string"
-            }
+            },
+            "description": "供应商 ID 或准确名称，从供应商列表取得。",
+            "example": "Tongyi-Qianwen"
           }
         ],
         "responses": {
@@ -5064,7 +5536,9 @@
             "required": true,
             "schema": {
               "type": "string"
-            }
+            },
+            "description": "目标普通用户 ID，从平台用户列表取得。批量模型分发必须指定，知识库批量配置由服务端解析所有者。",
+            "example": "33333333333333333333333333333333"
           },
           {
             "name": "tenant_id",
@@ -5072,7 +5546,9 @@
             "required": true,
             "schema": {
               "type": "string"
-            }
+            },
+            "description": "工作空间 ID。平台用户管理要求目标用户拥有此空间；批量模型分发省略时使用 user_id 对应的默认空间。",
+            "example": "44444444444444444444444444444444"
           },
           {
             "name": "provider_id_or_name",
@@ -5080,7 +5556,9 @@
             "required": true,
             "schema": {
               "type": "string"
-            }
+            },
+            "description": "供应商 ID 或准确名称，从供应商列表取得。",
+            "example": "Tongyi-Qianwen"
           }
         ],
         "responses": {
@@ -5148,7 +5626,9 @@
             "required": true,
             "schema": {
               "type": "string"
-            }
+            },
+            "description": "目标普通用户 ID，从平台用户列表取得。批量模型分发必须指定，知识库批量配置由服务端解析所有者。",
+            "example": "33333333333333333333333333333333"
           },
           {
             "name": "tenant_id",
@@ -5156,7 +5636,9 @@
             "required": true,
             "schema": {
               "type": "string"
-            }
+            },
+            "description": "工作空间 ID。平台用户管理要求目标用户拥有此空间；批量模型分发省略时使用 user_id 对应的默认空间。",
+            "example": "44444444444444444444444444444444"
           },
           {
             "name": "provider_id_or_name",
@@ -5164,7 +5646,9 @@
             "required": true,
             "schema": {
               "type": "string"
-            }
+            },
+            "description": "供应商 ID 或准确名称，从供应商列表取得。",
+            "example": "Tongyi-Qianwen"
           }
         ],
         "responses": {
@@ -5232,7 +5716,9 @@
             "required": true,
             "schema": {
               "type": "string"
-            }
+            },
+            "description": "目标普通用户 ID，从平台用户列表取得。批量模型分发必须指定，知识库批量配置由服务端解析所有者。",
+            "example": "33333333333333333333333333333333"
           },
           {
             "name": "tenant_id",
@@ -5240,7 +5726,9 @@
             "required": true,
             "schema": {
               "type": "string"
-            }
+            },
+            "description": "工作空间 ID。平台用户管理要求目标用户拥有此空间；批量模型分发省略时使用 user_id 对应的默认空间。",
+            "example": "44444444444444444444444444444444"
           },
           {
             "name": "provider_id_or_name",
@@ -5248,7 +5736,9 @@
             "required": true,
             "schema": {
               "type": "string"
-            }
+            },
+            "description": "供应商 ID 或准确名称，从供应商列表取得。",
+            "example": "Tongyi-Qianwen"
           }
         ],
         "requestBody": {
@@ -5259,7 +5749,9 @@
                 "type": "object",
                 "properties": {
                   "instance_name": {
-                    "type": "string"
+                    "type": "string",
+                    "description": "供应商下的实例名称，用于区分不同地址或凭据。",
+                    "example": "platform"
                   },
                   "api_key": {
                     "oneOf": [
@@ -5270,13 +5762,19 @@
                         "type": "object",
                         "additionalProperties": true
                       }
-                    ]
+                    ],
+                    "description": "模型供应商凭据，必须替换为实际 Key；无需鉴权的服务可留空。支持对象的接口按供应商约定传结构化凭据，不是 RAGFlow 平台 Key。",
+                    "example": "REPLACE_WITH_PROVIDER_API_KEY"
                   },
                   "base_url": {
-                    "type": "string"
+                    "type": "string",
+                    "description": "RAGFlow 服务端可访问的模型服务地址，路径按供应商协议填写；示例地址需要替换。",
+                    "example": "http://model-server:8000/v1"
                   },
                   "region": {
-                    "type": "string"
+                    "type": "string",
+                    "description": "供应商要求的服务区域，如 Bedrock 的区域；不需要区域的供应商可省略。",
+                    "example": "us-east-1"
                   },
                   "model_info": {
                     "type": "array",
@@ -5284,31 +5782,70 @@
                       "type": "object",
                       "properties": {
                         "model_name": {
-                          "type": "string"
+                          "type": "string",
+                          "description": "模型在供应商中的准确名称，从模型发现接口取得；数组形式用于批量删除。",
+                          "example": "text-embedding-v4"
                         },
                         "model_type": {
                           "type": "array",
                           "items": {
                             "type": "string"
-                          }
+                          },
+                          "description": "模型能力类型，如 chat、embedding、rerank、vision、asr、tts、ocr、decision；可用类型以当前字段枚举为准。字符串选择一个类别，数组定义支持的能力；更新实例模型也接受服务端模型类型位掩码整数。",
+                          "example": [
+                            "embedding"
+                          ]
                         },
                         "max_tokens": {
-                          "type": "integer"
+                          "type": "integer",
+                          "description": "模型支持的 Token 上限，按供应商模型规格填写。",
+                          "example": 8192
                         },
                         "extra": {
                           "type": "object",
-                          "additionalProperties": true
+                          "additionalProperties": true,
+                          "description": "供应商模型的附加配置，结构由具体模型驱动决定；无需额外参数时使用空对象。",
+                          "example": {}
                         }
                       },
                       "required": [
                         "model_name"
                       ]
-                    }
+                    },
+                    "description": "实例的模型定义列表。更新实例时这是完整保留列表，传空数组会清空该实例模型；连接测试仅允许一个模型。",
+                    "example": [
+                      {
+                        "model_name": "text-embedding-v4",
+                        "model_type": [
+                          "embedding"
+                        ],
+                        "max_tokens": 8192
+                      }
+                    ]
                   }
                 },
                 "required": [
                   "instance_name"
                 ]
+              },
+              "examples": {
+                "create": {
+                  "summary": "创建实例及嵌入模型",
+                  "value": {
+                    "instance_name": "platform",
+                    "api_key": "REPLACE_WITH_PROVIDER_API_KEY",
+                    "base_url": "http://model-server:8000/v1",
+                    "model_info": [
+                      {
+                        "model_name": "text-embedding-v4",
+                        "model_type": [
+                          "embedding"
+                        ],
+                        "max_tokens": 8192
+                      }
+                    ]
+                  }
+                }
               }
             }
           }
@@ -5376,7 +5913,9 @@
             "required": true,
             "schema": {
               "type": "string"
-            }
+            },
+            "description": "目标普通用户 ID，从平台用户列表取得。批量模型分发必须指定，知识库批量配置由服务端解析所有者。",
+            "example": "33333333333333333333333333333333"
           },
           {
             "name": "tenant_id",
@@ -5384,7 +5923,9 @@
             "required": true,
             "schema": {
               "type": "string"
-            }
+            },
+            "description": "工作空间 ID。平台用户管理要求目标用户拥有此空间；批量模型分发省略时使用 user_id 对应的默认空间。",
+            "example": "44444444444444444444444444444444"
           },
           {
             "name": "provider_id_or_name",
@@ -5392,7 +5933,9 @@
             "required": true,
             "schema": {
               "type": "string"
-            }
+            },
+            "description": "供应商 ID 或准确名称，从供应商列表取得。",
+            "example": "Tongyi-Qianwen"
           }
         ],
         "requestBody": {
@@ -5407,11 +5950,20 @@
                     "items": {
                       "type": "string"
                     },
-                    "minItems": 1
+                    "minItems": 1,
+                    "description": "待删除的实例名称列表，均须属于路径指定的供应商。",
+                    "example": [
+                      "platform"
+                    ]
                   }
                 },
                 "required": [
                   "instances"
+                ]
+              },
+              "example": {
+                "instances": [
+                  "platform"
                 ]
               }
             }
@@ -5482,7 +6034,9 @@
             "required": true,
             "schema": {
               "type": "string"
-            }
+            },
+            "description": "目标普通用户 ID，从平台用户列表取得。批量模型分发必须指定，知识库批量配置由服务端解析所有者。",
+            "example": "33333333333333333333333333333333"
           },
           {
             "name": "tenant_id",
@@ -5490,7 +6044,9 @@
             "required": true,
             "schema": {
               "type": "string"
-            }
+            },
+            "description": "工作空间 ID。平台用户管理要求目标用户拥有此空间；批量模型分发省略时使用 user_id 对应的默认空间。",
+            "example": "44444444444444444444444444444444"
           },
           {
             "name": "provider_id_or_name",
@@ -5498,7 +6054,9 @@
             "required": true,
             "schema": {
               "type": "string"
-            }
+            },
+            "description": "供应商 ID 或准确名称，从供应商列表取得。",
+            "example": "Tongyi-Qianwen"
           },
           {
             "name": "instance_id_or_name",
@@ -5506,7 +6064,9 @@
             "required": true,
             "schema": {
               "type": "string"
-            }
+            },
+            "description": "供应商下的实例 ID 或准确名称，从实例列表取得。",
+            "example": "platform"
           }
         ],
         "responses": {
@@ -5572,7 +6132,9 @@
             "required": true,
             "schema": {
               "type": "string"
-            }
+            },
+            "description": "目标普通用户 ID，从平台用户列表取得。批量模型分发必须指定，知识库批量配置由服务端解析所有者。",
+            "example": "33333333333333333333333333333333"
           },
           {
             "name": "tenant_id",
@@ -5580,7 +6142,9 @@
             "required": true,
             "schema": {
               "type": "string"
-            }
+            },
+            "description": "工作空间 ID。平台用户管理要求目标用户拥有此空间；批量模型分发省略时使用 user_id 对应的默认空间。",
+            "example": "44444444444444444444444444444444"
           },
           {
             "name": "provider_id_or_name",
@@ -5588,7 +6152,9 @@
             "required": true,
             "schema": {
               "type": "string"
-            }
+            },
+            "description": "供应商 ID 或准确名称，从供应商列表取得。",
+            "example": "Tongyi-Qianwen"
           },
           {
             "name": "instance_id_or_name",
@@ -5596,7 +6162,9 @@
             "required": true,
             "schema": {
               "type": "string"
-            }
+            },
+            "description": "供应商下的实例 ID 或准确名称，从实例列表取得。",
+            "example": "platform"
           }
         ],
         "requestBody": {
@@ -5607,7 +6175,9 @@
                 "type": "object",
                 "properties": {
                   "instance_name": {
-                    "type": "string"
+                    "type": "string",
+                    "description": "供应商下的实例名称，用于区分不同地址或凭据。",
+                    "example": "platform"
                   },
                   "api_key": {
                     "oneOf": [
@@ -5618,13 +6188,19 @@
                         "type": "object",
                         "additionalProperties": true
                       }
-                    ]
+                    ],
+                    "description": "模型供应商凭据，必须替换为实际 Key；无需鉴权的服务可留空。支持对象的接口按供应商约定传结构化凭据，不是 RAGFlow 平台 Key。",
+                    "example": "REPLACE_WITH_PROVIDER_API_KEY"
                   },
                   "base_url": {
-                    "type": "string"
+                    "type": "string",
+                    "description": "RAGFlow 服务端可访问的模型服务地址，路径按供应商协议填写；示例地址需要替换。",
+                    "example": "http://model-server:8000/v1"
                   },
                   "region": {
-                    "type": "string"
+                    "type": "string",
+                    "description": "供应商要求的服务区域，如 Bedrock 的区域；不需要区域的供应商可省略。",
+                    "example": "us-east-1"
                   },
                   "model_info": {
                     "type": "array",
@@ -5632,34 +6208,72 @@
                       "type": "object",
                       "properties": {
                         "model_name": {
-                          "type": "string"
+                          "type": "string",
+                          "description": "模型在供应商中的准确名称，从模型发现接口取得；数组形式用于批量删除。",
+                          "example": "text-embedding-v4"
                         },
                         "model_type": {
                           "type": "array",
                           "items": {
                             "type": "string"
-                          }
+                          },
+                          "description": "模型能力类型，如 chat、embedding、rerank、vision、asr、tts、ocr、decision；可用类型以当前字段枚举为准。字符串选择一个类别，数组定义支持的能力；更新实例模型也接受服务端模型类型位掩码整数。",
+                          "example": [
+                            "embedding"
+                          ]
                         },
                         "max_tokens": {
-                          "type": "integer"
+                          "type": "integer",
+                          "description": "模型支持的 Token 上限，按供应商模型规格填写。",
+                          "example": 8192
                         },
                         "extra": {
                           "type": "object",
-                          "additionalProperties": true
+                          "additionalProperties": true,
+                          "description": "供应商模型的附加配置，结构由具体模型驱动决定；无需额外参数时使用空对象。",
+                          "example": {}
                         }
                       },
                       "required": [
                         "model_name"
                       ]
-                    }
+                    },
+                    "description": "实例的模型定义列表。更新实例时这是完整保留列表，传空数组会清空该实例模型；连接测试仅允许一个模型。",
+                    "example": [
+                      {
+                        "model_name": "text-embedding-v4",
+                        "model_type": [
+                          "embedding"
+                        ],
+                        "max_tokens": 8192
+                      }
+                    ]
                   },
                   "clear_api_key": {
-                    "type": "boolean"
+                    "type": "boolean",
+                    "description": "显式清空已保存凭据。仅在确定无需凭据时设为 true，保留凭据时省略或传 false。",
+                    "example": false
                   }
                 },
                 "required": [
                   "model_info"
                 ]
+              },
+              "examples": {
+                "update": {
+                  "summary": "保留凭据，替换完整模型列表",
+                  "value": {
+                    "model_info": [
+                      {
+                        "model_name": "text-embedding-v4",
+                        "model_type": [
+                          "embedding"
+                        ],
+                        "max_tokens": 8192
+                      }
+                    ]
+                  }
+                }
               }
             }
           }
@@ -5729,7 +6343,9 @@
             "required": true,
             "schema": {
               "type": "string"
-            }
+            },
+            "description": "目标普通用户 ID，从平台用户列表取得。批量模型分发必须指定，知识库批量配置由服务端解析所有者。",
+            "example": "33333333333333333333333333333333"
           },
           {
             "name": "tenant_id",
@@ -5737,7 +6353,9 @@
             "required": true,
             "schema": {
               "type": "string"
-            }
+            },
+            "description": "工作空间 ID。平台用户管理要求目标用户拥有此空间；批量模型分发省略时使用 user_id 对应的默认空间。",
+            "example": "44444444444444444444444444444444"
           },
           {
             "name": "provider_id_or_name",
@@ -5745,7 +6363,9 @@
             "required": true,
             "schema": {
               "type": "string"
-            }
+            },
+            "description": "供应商 ID 或准确名称，从供应商列表取得。",
+            "example": "Tongyi-Qianwen"
           },
           {
             "name": "instance_id_or_name",
@@ -5753,7 +6373,9 @@
             "required": true,
             "schema": {
               "type": "string"
-            }
+            },
+            "description": "供应商下的实例 ID 或准确名称，从实例列表取得。",
+            "example": "platform"
           }
         ],
         "responses": {
@@ -5821,7 +6443,9 @@
             "required": true,
             "schema": {
               "type": "string"
-            }
+            },
+            "description": "目标普通用户 ID，从平台用户列表取得。批量模型分发必须指定，知识库批量配置由服务端解析所有者。",
+            "example": "33333333333333333333333333333333"
           },
           {
             "name": "tenant_id",
@@ -5829,7 +6453,9 @@
             "required": true,
             "schema": {
               "type": "string"
-            }
+            },
+            "description": "工作空间 ID。平台用户管理要求目标用户拥有此空间；批量模型分发省略时使用 user_id 对应的默认空间。",
+            "example": "44444444444444444444444444444444"
           },
           {
             "name": "provider_id_or_name",
@@ -5837,7 +6463,9 @@
             "required": true,
             "schema": {
               "type": "string"
-            }
+            },
+            "description": "供应商 ID 或准确名称，从供应商列表取得。",
+            "example": "Tongyi-Qianwen"
           },
           {
             "name": "instance_id_or_name",
@@ -5845,7 +6473,9 @@
             "required": true,
             "schema": {
               "type": "string"
-            }
+            },
+            "description": "供应商下的实例 ID 或准确名称，从实例列表取得。",
+            "example": "platform"
           }
         ],
         "requestBody": {
@@ -5856,25 +6486,38 @@
                 "type": "object",
                 "properties": {
                   "model_name": {
-                    "type": "string"
+                    "type": "string",
+                    "description": "模型在供应商中的准确名称，从模型发现接口取得；数组形式用于批量删除。",
+                    "example": "text-embedding-v4"
                   },
                   "model_type": {
                     "type": "array",
                     "items": {
                       "type": "string"
-                    }
+                    },
+                    "description": "模型能力类型，如 chat、embedding、rerank、vision、asr、tts、ocr、decision；可用类型以当前字段枚举为准。字符串选择一个类别，数组定义支持的能力；更新实例模型也接受服务端模型类型位掩码整数。",
+                    "example": [
+                      "embedding"
+                    ]
                   },
                   "max_tokens": {
-                    "type": "integer"
+                    "type": "integer",
+                    "description": "模型支持的 Token 上限，按供应商模型规格填写。",
+                    "example": 8192
                   },
                   "extra": {
                     "type": "object",
-                    "additionalProperties": true
+                    "additionalProperties": true,
+                    "description": "供应商模型的附加配置，结构由具体模型驱动决定；无需额外参数时使用空对象。",
+                    "example": {}
                   }
                 },
                 "required": [
                   "model_name"
                 ]
+              },
+              "example": {
+                "model_name": "text-embedding-v4"
               }
             }
           }
@@ -5942,7 +6585,9 @@
             "required": true,
             "schema": {
               "type": "string"
-            }
+            },
+            "description": "目标普通用户 ID，从平台用户列表取得。批量模型分发必须指定，知识库批量配置由服务端解析所有者。",
+            "example": "33333333333333333333333333333333"
           },
           {
             "name": "tenant_id",
@@ -5950,7 +6595,9 @@
             "required": true,
             "schema": {
               "type": "string"
-            }
+            },
+            "description": "工作空间 ID。平台用户管理要求目标用户拥有此空间；批量模型分发省略时使用 user_id 对应的默认空间。",
+            "example": "44444444444444444444444444444444"
           },
           {
             "name": "provider_id_or_name",
@@ -5958,7 +6605,9 @@
             "required": true,
             "schema": {
               "type": "string"
-            }
+            },
+            "description": "供应商 ID 或准确名称，从供应商列表取得。",
+            "example": "Tongyi-Qianwen"
           },
           {
             "name": "instance_id_or_name",
@@ -5966,7 +6615,9 @@
             "required": true,
             "schema": {
               "type": "string"
-            }
+            },
+            "description": "供应商下的实例 ID 或准确名称，从实例列表取得。",
+            "example": "platform"
           }
         ],
         "requestBody": {
@@ -5980,11 +6631,20 @@
                     "type": "array",
                     "items": {
                       "type": "string"
-                    }
+                    },
+                    "description": "模型在供应商中的准确名称，从模型发现接口取得；数组形式用于批量删除。",
+                    "example": [
+                      "text-embedding-v4"
+                    ]
                   }
                 },
                 "required": [
                   "model_name"
+                ]
+              },
+              "example": {
+                "model_name": [
+                  "text-embedding-v4"
                 ]
               }
             }
@@ -6055,7 +6715,9 @@
             "required": true,
             "schema": {
               "type": "string"
-            }
+            },
+            "description": "目标普通用户 ID，从平台用户列表取得。批量模型分发必须指定，知识库批量配置由服务端解析所有者。",
+            "example": "33333333333333333333333333333333"
           },
           {
             "name": "tenant_id",
@@ -6063,7 +6725,9 @@
             "required": true,
             "schema": {
               "type": "string"
-            }
+            },
+            "description": "工作空间 ID。平台用户管理要求目标用户拥有此空间；批量模型分发省略时使用 user_id 对应的默认空间。",
+            "example": "44444444444444444444444444444444"
           },
           {
             "name": "provider_id_or_name",
@@ -6071,7 +6735,9 @@
             "required": true,
             "schema": {
               "type": "string"
-            }
+            },
+            "description": "供应商 ID 或准确名称，从供应商列表取得。",
+            "example": "Tongyi-Qianwen"
           },
           {
             "name": "instance_id_or_name",
@@ -6079,7 +6745,9 @@
             "required": true,
             "schema": {
               "type": "string"
-            }
+            },
+            "description": "供应商下的实例 ID 或准确名称，从实例列表取得。",
+            "example": "platform"
           },
           {
             "name": "model_name",
@@ -6087,7 +6755,9 @@
             "required": true,
             "schema": {
               "type": "string"
-            }
+            },
+            "description": "模型在供应商中的准确名称，从模型发现接口取得；数组形式用于批量删除。",
+            "example": "text-embedding-v4"
           }
         ],
         "requestBody": {
@@ -6098,21 +6768,54 @@
                 "type": "object",
                 "properties": {
                   "model_id": {
-                    "type": "string"
+                    "type": "string",
+                    "description": "已配置模型的内部 ID，从目标工作空间的模型列表取得，不是模型名称。",
+                    "example": "55555555555555555555555555555555"
                   },
                   "status": {
-                    "type": "string"
+                    "type": "string",
+                    "description": "实例模型状态：active 启用、inactive 停用。",
+                    "example": "active"
                   },
                   "max_tokens": {
-                    "type": "integer"
+                    "type": "integer",
+                    "description": "模型支持的 Token 上限，按供应商模型规格填写。",
+                    "example": 8192
                   },
-                  "model_type": {},
+                  "model_type": {
+                    "oneOf": [
+                      {
+                        "type": "string"
+                      },
+                      {
+                        "type": "array",
+                        "items": {
+                          "type": "string"
+                        }
+                      },
+                      {
+                        "type": "integer"
+                      }
+                    ],
+                    "description": "模型能力类型，如 chat、embedding、rerank、vision、asr、tts、ocr、decision；可用类型以当前字段枚举为准。字符串选择一个类别，数组定义支持的能力；更新实例模型也接受服务端模型类型位掩码整数。",
+                    "example": "embedding"
+                  },
                   "extra": {
                     "type": "object",
-                    "additionalProperties": true
+                    "additionalProperties": true,
+                    "description": "供应商模型的附加配置，结构由具体模型驱动决定；无需额外参数时使用空对象。",
+                    "example": {}
                   }
                 },
                 "required": []
+              },
+              "examples": {
+                "status": {
+                  "summary": "启用指定模型",
+                  "value": {
+                    "status": "active"
+                  }
+                }
               }
             }
           }
@@ -6187,7 +6890,9 @@
               "minimum": 1,
               "maximum": 1000000,
               "default": 1
-            }
+            },
+            "description": "页码，从 1 开始。只影响本次返回的分页，不表示仅扫描这一页。",
+            "example": 1
           },
           {
             "name": "page_size",
@@ -6197,42 +6902,54 @@
               "minimum": 1,
               "maximum": 100,
               "default": 20
-            }
+            },
+            "description": "每页返回条数，具体上限和默认值见字段约束。",
+            "example": 10
           },
           {
             "name": "keywords",
             "in": "query",
             "schema": {
               "type": "string"
-            }
+            },
+            "description": "知识库名称搜索词。",
+            "example": "采购"
           },
           {
             "name": "user",
             "in": "query",
             "schema": {
               "type": "string"
-            }
+            },
+            "description": "按知识库所有者或创建者的邮箱、昵称模糊筛选。",
+            "example": "采购"
           },
           {
             "name": "user_id",
             "in": "query",
             "schema": {
               "type": "string"
-            }
+            },
+            "description": "目标普通用户 ID，从平台用户列表取得。批量模型分发必须指定，知识库批量配置由服务端解析所有者。",
+            "example": "33333333333333333333333333333333"
           },
           {
             "name": "dataset_id",
             "in": "query",
             "schema": {
               "type": "string"
-            }
+            },
+            "description": "知识库 ID，从知识库列表取得；必须替换为有权访问的真实 ID。",
+            "example": "11111111111111111111111111111111"
           },
           {
             "name": "tenant_id",
             "in": "query",
             "schema": {
               "type": "string"
-            }
+            },
+            "description": "工作空间 ID。平台用户管理要求目标用户拥有此空间；批量模型分发省略时使用 user_id 对应的默认空间。",
+            "example": "44444444444444444444444444444444"
           }
         ],
         "responses": {
@@ -6367,7 +7084,9 @@
               "minimum": 1,
               "maximum": 1000000,
               "default": 1
-            }
+            },
+            "description": "页码，从 1 开始。只影响本次返回的分页，不表示仅扫描这一页。",
+            "example": 1
           },
           {
             "name": "page_size",
@@ -6377,14 +7096,18 @@
               "minimum": 1,
               "maximum": 100,
               "default": 20
-            }
+            },
+            "description": "每页返回条数，具体上限和默认值见字段约束。",
+            "example": 10
           },
           {
             "name": "keywords",
             "in": "query",
             "schema": {
               "type": "string"
-            }
+            },
+            "description": "工作空间名称、所有者邮箱或昵称的模糊搜索词，也可填写完整工作空间 ID。",
+            "example": "采购"
           }
         ],
         "responses": {
@@ -6492,14 +7215,18 @@
                 "workspace"
               ]
             },
-            "required": true
+            "required": true,
+            "description": "下拉选项种类：dataset 知识库、user 用户、workspace 工作空间。",
+            "example": "dataset"
           },
           {
             "name": "keywords",
             "in": "query",
             "schema": {
               "type": "string"
-            }
+            },
+            "description": "选项搜索词，按 kind 指定的字段忽略大小写匹配字面子串；% 和 _ 不作为通配符。",
+            "example": "采购"
           },
           {
             "name": "page",
@@ -6509,7 +7236,9 @@
               "minimum": 1,
               "maximum": 1000000,
               "default": 1
-            }
+            },
+            "description": "页码，从 1 开始。只影响本次返回的分页，不表示仅扫描这一页。",
+            "example": 1
           },
           {
             "name": "page_size",
@@ -6519,7 +7248,9 @@
               "minimum": 1,
               "maximum": 100,
               "default": 20
-            }
+            },
+            "description": "每页返回条数，具体上限和默认值见字段约束。",
+            "example": 10
           }
         ],
         "responses": {
@@ -6565,6 +7296,1886 @@
                         },
                         "page_size": {
                           "type": "integer"
+                        }
+                      },
+                      "required": []
+                    }
+                  },
+                  "required": []
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "参数错误。"
+          },
+          "401": {
+            "description": "凭据无效、停用或过期。"
+          },
+          "403": {
+            "description": "接口未授权、目标是管理员或工作空间归属不符。"
+          },
+          "404": {
+            "description": "资源不存在。"
+          },
+          "409": {
+            "description": "配置版本冲突或工作空间仍有资源。"
+          },
+          "500": {
+            "description": "内部服务或数据库异常。"
+          }
+        }
+      }
+    },
+    "/api/v1/admin/platform/batches/dataset-models": {
+      "post": {
+        "tags": [
+          "平台管理"
+        ],
+        "summary": "查询所选知识库已配置的模型",
+        "security": [
+          {
+            "PlatformKey": []
+          },
+          {
+            "AdminSession": []
+          }
+        ],
+        "operationId": "platform_post__api_v1_admin_platform_batches_dataset_models",
+        "description": "仅查询知识库所有者在对应工作空间中启用的已配置模型。按供应商、实例、模型名称去重，dataset_count 表示覆盖的所选知识库数。无模型时返回空数组；目标不存在、停用或归属无效时返回错误。只读数据库，不返回凭据、不调用模型、不修改配置。预览仍逐个校验模型可用性。",
+        "parameters": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "targets": {
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "properties": {
+                        "dataset_id": {
+                          "type": "string",
+                          "minLength": 1,
+                          "maxLength": 32,
+                          "description": "知识库 ID，从知识库列表取得；必须替换为有权访问的真实 ID。",
+                          "example": "11111111111111111111111111111111"
+                        }
+                      },
+                      "required": [
+                        "dataset_id"
+                      ]
+                    },
+                    "minItems": 1,
+                    "maxItems": 1000,
+                    "description": "当前勾选的知识库，每项填写 dataset_id，1–1000 项；查询这些知识库所属空间已启用的模型。",
+                    "example": [
+                      {
+                        "dataset_id": "11111111111111111111111111111111"
+                      }
+                    ]
+                  },
+                  "model_type": {
+                    "type": "string",
+                    "enum": [
+                      "embedding",
+                      "ocr"
+                    ],
+                    "description": "要查询的已配置模型能力：embedding 嵌入模型；ocr 文档识别模型（如 MinerU）。",
+                    "example": "ocr"
+                  }
+                },
+                "required": [
+                  "targets",
+                  "model_type"
+                ]
+              },
+              "examples": {
+                "ocr": {
+                  "summary": "查询勾选知识库已配置的 OCR 模型",
+                  "value": {
+                    "targets": [
+                      {
+                        "dataset_id": "11111111111111111111111111111111"
+                      }
+                    ],
+                    "model_type": "ocr"
+                  }
+                },
+                "embedding": {
+                  "summary": "查询勾选知识库已配置的嵌入模型",
+                  "value": {
+                    "targets": [
+                      {
+                        "dataset_id": "11111111111111111111111111111111"
+                      }
+                    ],
+                    "model_type": "embedding"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "检查业务 code=0。",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "code": {
+                      "type": "integer"
+                    },
+                    "message": {
+                      "type": "string"
+                    },
+                    "data": {
+                      "type": "object",
+                      "properties": {
+                        "models": {
+                          "type": "array",
+                          "items": {
+                            "type": "object",
+                            "properties": {
+                              "provider": {
+                                "type": "string"
+                              },
+                              "instance": {
+                                "type": "string"
+                              },
+                              "name": {
+                                "type": "string"
+                              },
+                              "dataset_count": {
+                                "type": "integer"
+                              }
+                            },
+                            "required": []
+                          }
+                        },
+                        "total_datasets": {
+                          "type": "integer"
+                        }
+                      },
+                      "required": []
+                    }
+                  },
+                  "required": []
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "参数错误。"
+          },
+          "401": {
+            "description": "凭据无效、停用或过期。"
+          },
+          "403": {
+            "description": "接口未授权、目标是管理员或工作空间归属不符。"
+          },
+          "404": {
+            "description": "资源不存在。"
+          },
+          "409": {
+            "description": "配置版本冲突或工作空间仍有资源。"
+          },
+          "500": {
+            "description": "内部服务或数据库异常。"
+          }
+        }
+      }
+    },
+    "/api/v1/admin/platform/batches/providers/{provider_name}/models": {
+      "post": {
+        "tags": [
+          "平台管理"
+        ],
+        "summary": "加载批量配置的可用模型",
+        "security": [
+          {
+            "PlatformKey": []
+          },
+          {
+            "AdminSession": []
+          }
+        ],
+        "operationId": "platform_post__api_v1_admin_platform_batches_providers_provider_name_models",
+        "description": "使用本次表单凭据，禁止读取已保存实例；不写入用户配置。凭据通过 JSON 请求体传递。空连接参数返回内置模型目录；填入地址及凭据时复用个人模型设置的远端发现逻辑。连接测试实际调用模型驱动，可能产生供应商费用。每次测试仅允许一个模型。",
+        "parameters": [
+          {
+            "name": "provider_name",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "模型供应商的准确名称，从供应商目录选择。",
+            "example": "Tongyi-Qianwen"
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "api_key": {
+                    "oneOf": [
+                      {
+                        "type": "string"
+                      },
+                      {
+                        "type": "object",
+                        "additionalProperties": true
+                      }
+                    ],
+                    "writeOnly": true,
+                    "description": "模型供应商凭据，必须替换为实际 Key；无需鉴权的服务可留空。支持对象的接口按供应商约定传结构化凭据，不是 RAGFlow 平台 Key。",
+                    "example": "REPLACE_WITH_PROVIDER_API_KEY"
+                  },
+                  "base_url": {
+                    "type": "string",
+                    "description": "RAGFlow 服务端可访问的模型服务地址，路径按供应商协议填写；示例地址需要替换。",
+                    "example": "http://model-server:8000/v1"
+                  },
+                  "region": {
+                    "type": "string",
+                    "description": "供应商要求的服务区域，如 Bedrock 的区域；不需要区域的供应商可省略。",
+                    "example": "us-east-1"
+                  }
+                },
+                "required": []
+              },
+              "examples": {
+                "builtin": {
+                  "summary": "仅加载供应商内置模型目录",
+                  "value": {}
+                },
+                "remote": {
+                  "summary": "使用本次表单地址和 Key 发现模型",
+                  "value": {
+                    "api_key": "REPLACE_WITH_PROVIDER_API_KEY",
+                    "base_url": "http://model-server:8000/v1"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "检查业务 code=0。",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "code": {
+                      "type": "integer"
+                    },
+                    "message": {
+                      "type": "string"
+                    },
+                    "data": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "name": {
+                            "type": "string"
+                          },
+                          "model_types": {
+                            "type": "array",
+                            "items": {
+                              "type": "string"
+                            }
+                          },
+                          "max_tokens": {
+                            "type": "integer"
+                          },
+                          "features": {
+                            "type": "array",
+                            "items": {
+                              "type": "string"
+                            }
+                          }
+                        },
+                        "required": []
+                      }
+                    }
+                  },
+                  "required": []
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "参数错误。"
+          },
+          "401": {
+            "description": "凭据无效、停用或过期。"
+          },
+          "403": {
+            "description": "接口未授权、目标是管理员或工作空间归属不符。"
+          },
+          "404": {
+            "description": "资源不存在。"
+          },
+          "409": {
+            "description": "配置版本冲突或工作空间仍有资源。"
+          },
+          "500": {
+            "description": "内部服务或数据库异常。"
+          }
+        }
+      }
+    },
+    "/api/v1/admin/platform/batches/providers/{provider_name}/connection/verify": {
+      "post": {
+        "tags": [
+          "平台管理"
+        ],
+        "summary": "测试批量模型配置的连接",
+        "security": [
+          {
+            "PlatformKey": []
+          },
+          {
+            "AdminSession": []
+          }
+        ],
+        "operationId": "platform_post__api_v1_admin_platform_batches_providers_provider_name_connection_verify",
+        "description": "使用本次表单凭据，禁止读取已保存实例；不写入用户配置。凭据通过 JSON 请求体传递。空连接参数返回内置模型目录；填入地址及凭据时复用个人模型设置的远端发现逻辑。连接测试实际调用模型驱动，可能产生供应商费用。每次测试仅允许一个模型。",
+        "parameters": [
+          {
+            "name": "provider_name",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "模型供应商的准确名称，从供应商目录选择。",
+            "example": "Tongyi-Qianwen"
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "api_key": {
+                    "oneOf": [
+                      {
+                        "type": "string"
+                      },
+                      {
+                        "type": "object",
+                        "additionalProperties": true
+                      }
+                    ],
+                    "writeOnly": true,
+                    "description": "模型供应商凭据，必须替换为实际 Key；无需鉴权的服务可留空。支持对象的接口按供应商约定传结构化凭据，不是 RAGFlow 平台 Key。",
+                    "example": "REPLACE_WITH_PROVIDER_API_KEY"
+                  },
+                  "base_url": {
+                    "type": "string",
+                    "description": "RAGFlow 服务端可访问的模型服务地址，路径按供应商协议填写；示例地址需要替换。",
+                    "example": "http://model-server:8000/v1"
+                  },
+                  "region": {
+                    "type": "string",
+                    "description": "供应商要求的服务区域，如 Bedrock 的区域；不需要区域的供应商可省略。",
+                    "example": "us-east-1"
+                  },
+                  "model_info": {
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "properties": {
+                        "model_name": {
+                          "type": "string",
+                          "description": "模型在供应商中的准确名称，从模型发现接口取得；数组形式用于批量删除。",
+                          "example": "text-embedding-v4"
+                        },
+                        "model_type": {
+                          "type": "array",
+                          "items": {
+                            "type": "string"
+                          },
+                          "description": "模型能力类型，如 chat、embedding、rerank、vision、asr、tts、ocr、decision；可用类型以当前字段枚举为准。字符串选择一个类别，数组定义支持的能力；更新实例模型也接受服务端模型类型位掩码整数。",
+                          "example": [
+                            "embedding"
+                          ]
+                        },
+                        "max_tokens": {
+                          "type": "integer",
+                          "minimum": 0,
+                          "description": "模型支持的 Token 上限，按供应商模型规格填写。",
+                          "example": 8192
+                        },
+                        "extra": {
+                          "type": "object",
+                          "description": "供应商模型的附加配置，结构由具体模型驱动决定；无需额外参数时使用空对象。",
+                          "example": {}
+                        }
+                      },
+                      "required": [
+                        "model_name",
+                        "model_type"
+                      ]
+                    },
+                    "minItems": 1,
+                    "maxItems": 1,
+                    "description": "实例的模型定义列表。更新实例时这是完整保留列表，传空数组会清空该实例模型；连接测试仅允许一个模型。",
+                    "example": [
+                      {
+                        "model_name": "text-embedding-v4",
+                        "model_type": [
+                          "embedding"
+                        ],
+                        "max_tokens": 8192
+                      }
+                    ]
+                  }
+                },
+                "required": [
+                  "model_info"
+                ]
+              },
+              "examples": {
+                "connection": {
+                  "summary": "测试一个嵌入模型（替换地址、凭据及模型名称）",
+                  "value": {
+                    "api_key": "REPLACE_WITH_PROVIDER_API_KEY",
+                    "base_url": "http://model-server:8000/v1",
+                    "model_info": [
+                      {
+                        "model_name": "text-embedding-v4",
+                        "model_type": [
+                          "embedding"
+                        ],
+                        "max_tokens": 8192
+                      }
+                    ]
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "检查业务 code=0。",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "code": {
+                      "type": "integer"
+                    },
+                    "message": {
+                      "type": "string"
+                    },
+                    "data": {
+                      "nullable": true
+                    }
+                  },
+                  "required": []
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "参数错误。"
+          },
+          "401": {
+            "description": "凭据无效、停用或过期。"
+          },
+          "403": {
+            "description": "接口未授权、目标是管理员或工作空间归属不符。"
+          },
+          "404": {
+            "description": "资源不存在。"
+          },
+          "409": {
+            "description": "配置版本冲突或工作空间仍有资源。"
+          },
+          "500": {
+            "description": "内部服务或数据库异常。"
+          }
+        }
+      }
+    },
+    "/api/v1/admin/platform/batches/providers": {
+      "get": {
+        "tags": [
+          "平台管理"
+        ],
+        "summary": "获取批量模型配置可用的供应商目录",
+        "security": [
+          {
+            "PlatformKey": []
+          },
+          {
+            "AdminSession": []
+          }
+        ],
+        "operationId": "platform_get__api_v1_admin_platform_batches_providers",
+        "description": "超管会话或具备此接口权限的平台 Key 可调用。返回公共供应商目录，不读取用户已配置的实例或密钥；不需要目标用户或工作空间。",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "检查业务 code=0。",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "code": {
+                      "type": "integer"
+                    },
+                    "message": {
+                      "type": "string"
+                    },
+                    "data": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "name": {
+                            "type": "string"
+                          },
+                          "model_types": {
+                            "type": "array",
+                            "items": {
+                              "type": "string"
+                            }
+                          },
+                          "url": {
+                            "type": "object",
+                            "nullable": true,
+                            "additionalProperties": {
+                              "type": "string"
+                            }
+                          },
+                          "url_hint": {
+                            "type": "string"
+                          },
+                          "rank": {
+                            "type": "integer"
+                          }
+                        },
+                        "required": []
+                      }
+                    }
+                  },
+                  "required": []
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "参数错误。"
+          },
+          "401": {
+            "description": "凭据无效、停用或过期。"
+          },
+          "403": {
+            "description": "接口未授权、目标是管理员或工作空间归属不符。"
+          },
+          "404": {
+            "description": "资源不存在。"
+          },
+          "409": {
+            "description": "配置版本冲突或工作空间仍有资源。"
+          },
+          "500": {
+            "description": "内部服务或数据库异常。"
+          }
+        }
+      }
+    },
+    "/api/v1/admin/platform/batches/preview": {
+      "post": {
+        "tags": [
+          "平台管理"
+        ],
+        "summary": "预览模型分发或知识库批量配置",
+        "security": [
+          {
+            "PlatformKey": []
+          },
+          {
+            "AdminSession": []
+          }
+        ],
+        "operationId": "platform_post__api_v1_admin_platform_batches_preview",
+        "description": "由 Go Admin 执行。超管会话或已授权的平台 Key 可调用。平台 Key 仅能读取/重试自己创建的任务；超管可查看全部。模型分发默认补齐，overwrite=true 才覆盖同名实例凭据及指定模型。解析设置分别按各空间解析模型 ID。已有向量必须通过兼容检查，不提供绕过检查的嵌入模型切换。reparse=true 复用原解析队列，清理旧解析结果后重新入队；sync_documents=true 才把知识库设置同步到已有文档。原始文件保留。仅处理普通用户拥有的空间。重启后未完成任务可继续，关闭网页不会中止。API Key 仅保存在加密请求中，不在响应返回。",
+        "parameters": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "request_id": {
+                    "type": "string",
+                    "pattern": "^[a-zA-Z0-9-]{16,64}$",
+                    "description": "客户端生成的 16–64 位字母、数字或连字符标识（如 UUID）。同一请求原样重试使用相同 ID，返回原任务；新操作使用新 ID。预览可省略，提交必填。 Client UUID. Retrying identical payload with the same ID returns the existing job.",
+                    "example": "a5b6c7d8-1234-4567-8901-123456789abc"
+                  },
+                  "kind": {
+                    "type": "string",
+                    "enum": [
+                      "models",
+                      "datasets"
+                    ],
+                    "description": "批量任务类型：models 分发模型及默认模型设置；datasets 更新知识库配置或重新解析。使用与类型对应的 models/dataset 参数。",
+                    "example": "models"
+                  },
+                  "targets": {
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "properties": {
+                        "user_id": {
+                          "type": "string",
+                          "description": "目标普通用户 ID，从平台用户列表取得。批量模型分发必须指定，知识库批量配置由服务端解析所有者。",
+                          "example": "33333333333333333333333333333333"
+                        },
+                        "tenant_id": {
+                          "type": "string",
+                          "description": "工作空间 ID。平台用户管理要求目标用户拥有此空间；批量模型分发省略时使用 user_id 对应的默认空间。",
+                          "example": "44444444444444444444444444444444"
+                        },
+                        "dataset_id": {
+                          "type": "string",
+                          "description": "知识库 ID，从知识库列表取得；必须替换为有权访问的真实 ID。",
+                          "example": "11111111111111111111111111111111"
+                        }
+                      },
+                      "required": []
+                    },
+                    "minItems": 1,
+                    "maxItems": 1000,
+                    "description": "批量目标，最多 1000 项。models 任务指定 user_id，可选 tenant_id；datasets 任务指定 dataset_id，由服务端解析所有者和空间。 models: user_id required, tenant_id defaults to user_id; datasets: dataset_id required, owner and workspace resolved server-side.",
+                    "example": [
+                      {
+                        "user_id": "33333333333333333333333333333333"
+                      }
+                    ]
+                  },
+                  "models": {
+                    "type": "object",
+                    "properties": {
+                      "provider": {
+                        "type": "string",
+                        "description": "模型供应商的准确名称，从供应商目录选择。",
+                        "example": "Tongyi-Qianwen"
+                      },
+                      "instance": {
+                        "type": "string",
+                        "description": "模型实例名称。批量配置在各目标空间按此名称解析实例，不使用管理员自己的实例 ID。",
+                        "example": "platform"
+                      },
+                      "api_key": {
+                        "type": "string",
+                        "writeOnly": true,
+                        "description": "模型供应商凭据，必须替换为实际 Key；无需鉴权的服务可留空。支持对象的接口按供应商约定传结构化凭据，不是 RAGFlow 平台 Key。",
+                        "example": "REPLACE_WITH_PROVIDER_API_KEY"
+                      },
+                      "base_url": {
+                        "type": "string",
+                        "description": "RAGFlow 服务端可访问的模型服务地址，路径按供应商协议填写；示例地址需要替换。",
+                        "example": "http://model-server:8000/v1"
+                      },
+                      "region": {
+                        "type": "string",
+                        "description": "供应商要求的服务区域，如 Bedrock 的区域；不需要区域的供应商可省略。",
+                        "example": "us-east-1"
+                      },
+                      "overwrite": {
+                        "type": "boolean",
+                        "default": false,
+                        "description": "默认 false，仅补齐缺失模型并保留已有凭据；true 覆盖同名实例凭据及本次指定模型，不删除未选模型。",
+                        "example": false
+                      },
+                      "models": {
+                        "type": "array",
+                        "items": {
+                          "type": "object",
+                          "properties": {
+                            "model_name": {
+                              "type": "string",
+                              "description": "模型在供应商中的准确名称，从模型发现接口取得；数组形式用于批量删除。",
+                              "example": "text-embedding-v4"
+                            },
+                            "model_type": {
+                              "type": "array",
+                              "items": {
+                                "type": "string"
+                              },
+                              "description": "模型能力类型，如 chat、embedding、rerank、vision、asr、tts、ocr、decision；可用类型以当前字段枚举为准。字符串选择一个类别，数组定义支持的能力；更新实例模型也接受服务端模型类型位掩码整数。",
+                              "example": [
+                                "embedding"
+                              ]
+                            },
+                            "max_tokens": {
+                              "type": "integer",
+                              "minimum": 0,
+                              "description": "模型支持的 Token 上限，按供应商模型规格填写。",
+                              "example": 8192
+                            },
+                            "extra": {
+                              "type": "object",
+                              "description": "供应商模型的附加配置，结构由具体模型驱动决定；无需额外参数时使用空对象。",
+                              "example": {}
+                            }
+                          },
+                          "required": [
+                            "model_name",
+                            "model_type"
+                          ]
+                        },
+                        "minItems": 1,
+                        "maxItems": 100,
+                        "description": "本次要分发的模型定义，1–100 项；不会删除未列出的其他模型。",
+                        "example": [
+                          {
+                            "model_name": "text-embedding-v4",
+                            "model_type": [
+                              "embedding"
+                            ],
+                            "max_tokens": 8192
+                          }
+                        ]
+                      },
+                      "defaults": {
+                        "type": "object",
+                        "additionalProperties": {
+                          "type": "string"
+                        },
+                        "description": "随本次模型分发设置的默认模型映射，键为模型类型，值为本次 models 列表中的模型名称；省略的类型保持原默认值。 model type -> supplied model name; only specified defaults change.",
+                        "example": {
+                          "embedding": "text-embedding-v4"
+                        }
+                      }
+                    },
+                    "required": [
+                      "provider",
+                      "instance",
+                      "models"
+                    ],
+                    "description": "kind=models 时使用的供应商、实例、凭据及模型分发配置。",
+                    "example": {
+                      "provider": "Tongyi-Qianwen",
+                      "instance": "platform",
+                      "models": [
+                        {
+                          "model_name": "text-embedding-v4",
+                          "model_type": [
+                            "embedding"
+                          ],
+                          "max_tokens": 8192
+                        }
+                      ]
+                    }
+                  },
+                  "dataset": {
+                    "type": "object",
+                    "properties": {
+                      "embedding": {
+                        "type": "object",
+                        "properties": {
+                          "provider": {
+                            "type": "string",
+                            "description": "模型供应商的准确名称，从供应商目录选择。",
+                            "example": "Tongyi-Qianwen"
+                          },
+                          "instance": {
+                            "type": "string",
+                            "description": "模型实例名称。批量配置在各目标空间按此名称解析实例，不使用管理员自己的实例 ID。",
+                            "example": "platform"
+                          },
+                          "name": {
+                            "type": "string",
+                            "description": "目标空间中已配置的准确模型名称，与 provider、instance 共同定位模型。",
+                            "example": "text-embedding-v4"
+                          }
+                        },
+                        "required": [
+                          "provider",
+                          "instance",
+                          "name"
+                        ],
+                        "description": "要设置的嵌入模型引用。每个目标空间必须存在同名供应商、实例和模型；已有向量需通过兼容检查。",
+                        "example": {
+                          "provider": "Tongyi-Qianwen",
+                          "instance": "platform",
+                          "name": "text-embedding-v4"
+                        }
+                      },
+                      "ocr": {
+                        "type": "object",
+                        "properties": {
+                          "provider": {
+                            "type": "string",
+                            "description": "模型供应商的准确名称，从供应商目录选择。",
+                            "example": "Tongyi-Qianwen"
+                          },
+                          "instance": {
+                            "type": "string",
+                            "description": "模型实例名称。批量配置在各目标空间按此名称解析实例，不使用管理员自己的实例 ID。",
+                            "example": "platform"
+                          },
+                          "name": {
+                            "type": "string",
+                            "description": "目标空间中已配置的准确模型名称，与 provider、instance 共同定位模型。",
+                            "example": "text-embedding-v4"
+                          }
+                        },
+                        "required": [
+                          "provider",
+                          "instance",
+                          "name"
+                        ],
+                        "description": "PDF 解析使用的已配置 OCR 模型引用，如 MinerU。与 pdf_method 互斥，各目标空间必须已配置对应模型。",
+                        "example": {
+                          "provider": "MinerU",
+                          "instance": "platform",
+                          "name": "MinerU-model"
+                        }
+                      },
+                      "pdf_method": {
+                        "type": "string",
+                        "enum": [
+                          "DeepDOC",
+                          "Plain Text"
+                        ],
+                        "description": "内置 PDF 解析方式：DeepDOC 或 Plain Text。与 ocr 二选一；都省略时保留当前 PDF 解析器。 Mutually exclusive with ocr.",
+                        "example": "DeepDOC"
+                      },
+                      "parser_id": {
+                        "type": "string",
+                        "description": "内置解析模板标识，如 general；不是 MinerU 等模型供应商名称。切换模板时先应用模板默认参数。",
+                        "example": "general"
+                      },
+                      "parser_config": {
+                        "type": "object",
+                        "additionalProperties": true,
+                        "description": "按组件节点 ID 分组的解析配置；从知识库或文档详情取得实际节点 ID 后修改，例如 GeneralChunker:SixApplesFall 下的 chunk_token_size。扁平的 chunk_token_num 等字段会被丢弃。批量配置只合并指定参数；未指定项保留。",
+                        "example": {
+                          "GeneralChunker:SixApplesFall": {
+                            "chunk_token_size": 512
+                          }
+                        }
+                      },
+                      "chunk_size": {
+                        "type": "integer",
+                        "minimum": 1,
+                        "maximum": 8192,
+                        "description": "切片目标 Token 数，范围 1–8192；不表示按字符数切分。",
+                        "example": 512
+                      },
+                      "overlap": {
+                        "type": "integer",
+                        "minimum": 0,
+                        "maximum": 90,
+                        "description": "相邻切片重叠比例，单位百分比，范围 0–90；10 表示 10%。",
+                        "example": 10
+                      },
+                      "sync_documents": {
+                        "type": "boolean",
+                        "default": false,
+                        "description": "是否把本次知识库解析设置同步到已有文档，默认 false。只同步配置不会自动重新解析。",
+                        "example": false
+                      },
+                      "reparse": {
+                        "type": "boolean",
+                        "default": false,
+                        "description": "是否重新解析全部已有文档，默认 false。开启后清理旧解析结果并重新入队；要使用本次配置还需 sync_documents=true。原始文件保留。",
+                        "example": false
+                      }
+                    },
+                    "required": [],
+                    "description": "kind=datasets 时使用的批量知识库设置。只修改提供的选项。",
+                    "example": {
+                      "embedding": {
+                        "provider": "Tongyi-Qianwen",
+                        "instance": "platform",
+                        "name": "text-embedding-v4"
+                      },
+                      "sync_documents": true,
+                      "reparse": false
+                    }
+                  }
+                },
+                "required": [
+                  "kind",
+                  "targets"
+                ]
+              },
+              "examples": {
+                "models": {
+                  "summary": "分发嵌入模型并设置为默认",
+                  "value": {
+                    "request_id": "a5b6c7d8-1234-4567-8901-123456789abc",
+                    "kind": "models",
+                    "targets": [
+                      {
+                        "user_id": "33333333333333333333333333333333"
+                      }
+                    ],
+                    "models": {
+                      "provider": "Tongyi-Qianwen",
+                      "instance": "platform",
+                      "api_key": "REPLACE_WITH_PROVIDER_API_KEY",
+                      "base_url": "https://dashscope.aliyuncs.com/compatible-mode/v1",
+                      "overwrite": false,
+                      "models": [
+                        {
+                          "model_name": "text-embedding-v4",
+                          "model_type": [
+                            "embedding"
+                          ],
+                          "max_tokens": 8192
+                        }
+                      ],
+                      "defaults": {
+                        "embedding": "text-embedding-v4"
+                      }
+                    }
+                  }
+                },
+                "datasets": {
+                  "summary": "配置 MinerU 并同步文档设置（不重新解析）",
+                  "value": {
+                    "request_id": "a5b6c7d8-1234-4567-8901-123456789abd",
+                    "kind": "datasets",
+                    "targets": [
+                      {
+                        "dataset_id": "11111111111111111111111111111111"
+                      }
+                    ],
+                    "dataset": {
+                      "ocr": {
+                        "provider": "MinerU",
+                        "instance": "platform",
+                        "name": "MinerU-model"
+                      },
+                      "chunk_size": 512,
+                      "overlap": 10,
+                      "sync_documents": true,
+                      "reparse": false
+                    }
+                  }
+                },
+                "reparse": {
+                  "summary": "按当前文档配置重新解析",
+                  "value": {
+                    "request_id": "a5b6c7d8-1234-4567-8901-123456789abe",
+                    "kind": "datasets",
+                    "targets": [
+                      {
+                        "dataset_id": "11111111111111111111111111111111"
+                      }
+                    ],
+                    "dataset": {
+                      "reparse": true
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "检查业务 code=0。",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "code": {
+                      "type": "integer"
+                    },
+                    "message": {
+                      "type": "string"
+                    },
+                    "data": {
+                      "type": "object",
+                      "properties": {
+                        "items": {
+                          "type": "array",
+                          "items": {
+                            "type": "object",
+                            "properties": {
+                              "id": {
+                                "type": "integer"
+                              },
+                              "kind": {
+                                "type": "string"
+                              },
+                              "target_id": {
+                                "type": "string"
+                              },
+                              "user_id": {
+                                "type": "string"
+                              },
+                              "tenant_id": {
+                                "type": "string"
+                              },
+                              "dataset_id": {
+                                "type": "string"
+                              },
+                              "name": {
+                                "type": "string"
+                              },
+                              "status": {
+                                "type": "string"
+                              },
+                              "error": {
+                                "type": "string"
+                              },
+                              "task_id": {
+                                "type": "string"
+                              },
+                              "run_id": {
+                                "type": "string"
+                              },
+                              "progress": {
+                                "type": "number"
+                              }
+                            },
+                            "required": []
+                          }
+                        },
+                        "documents": {
+                          "type": "integer"
+                        }
+                      },
+                      "required": []
+                    }
+                  },
+                  "required": []
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "参数错误。"
+          },
+          "401": {
+            "description": "凭据无效、停用或过期。"
+          },
+          "403": {
+            "description": "接口未授权、目标是管理员或工作空间归属不符。"
+          },
+          "404": {
+            "description": "资源不存在。"
+          },
+          "409": {
+            "description": "配置版本冲突或工作空间仍有资源。"
+          },
+          "500": {
+            "description": "内部服务或数据库异常。"
+          }
+        }
+      }
+    },
+    "/api/v1/admin/platform/batches": {
+      "post": {
+        "tags": [
+          "平台管理"
+        ],
+        "summary": "提交持久化批量任务（幂等）",
+        "security": [
+          {
+            "PlatformKey": []
+          },
+          {
+            "AdminSession": []
+          }
+        ],
+        "operationId": "platform_post__api_v1_admin_platform_batches",
+        "description": "由 Go Admin 执行。超管会话或已授权的平台 Key 可调用。平台 Key 仅能读取/重试自己创建的任务；超管可查看全部。模型分发默认补齐，overwrite=true 才覆盖同名实例凭据及指定模型。解析设置分别按各空间解析模型 ID。已有向量必须通过兼容检查，不提供绕过检查的嵌入模型切换。reparse=true 复用原解析队列，清理旧解析结果后重新入队；sync_documents=true 才把知识库设置同步到已有文档。原始文件保留。仅处理普通用户拥有的空间。重启后未完成任务可继续，关闭网页不会中止。API Key 仅保存在加密请求中，不在响应返回。",
+        "parameters": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "request_id": {
+                    "type": "string",
+                    "pattern": "^[a-zA-Z0-9-]{16,64}$",
+                    "description": "客户端生成的 16–64 位字母、数字或连字符标识（如 UUID）。同一请求原样重试使用相同 ID，返回原任务；新操作使用新 ID。预览可省略，提交必填。 Client UUID. Retrying identical payload with the same ID returns the existing job.",
+                    "example": "a5b6c7d8-1234-4567-8901-123456789abc"
+                  },
+                  "kind": {
+                    "type": "string",
+                    "enum": [
+                      "models",
+                      "datasets"
+                    ],
+                    "description": "批量任务类型：models 分发模型及默认模型设置；datasets 更新知识库配置或重新解析。使用与类型对应的 models/dataset 参数。",
+                    "example": "models"
+                  },
+                  "targets": {
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "properties": {
+                        "user_id": {
+                          "type": "string",
+                          "description": "目标普通用户 ID，从平台用户列表取得。批量模型分发必须指定，知识库批量配置由服务端解析所有者。",
+                          "example": "33333333333333333333333333333333"
+                        },
+                        "tenant_id": {
+                          "type": "string",
+                          "description": "工作空间 ID。平台用户管理要求目标用户拥有此空间；批量模型分发省略时使用 user_id 对应的默认空间。",
+                          "example": "44444444444444444444444444444444"
+                        },
+                        "dataset_id": {
+                          "type": "string",
+                          "description": "知识库 ID，从知识库列表取得；必须替换为有权访问的真实 ID。",
+                          "example": "11111111111111111111111111111111"
+                        }
+                      },
+                      "required": []
+                    },
+                    "minItems": 1,
+                    "maxItems": 1000,
+                    "description": "批量目标，最多 1000 项。models 任务指定 user_id，可选 tenant_id；datasets 任务指定 dataset_id，由服务端解析所有者和空间。 models: user_id required, tenant_id defaults to user_id; datasets: dataset_id required, owner and workspace resolved server-side.",
+                    "example": [
+                      {
+                        "user_id": "33333333333333333333333333333333"
+                      }
+                    ]
+                  },
+                  "models": {
+                    "type": "object",
+                    "properties": {
+                      "provider": {
+                        "type": "string",
+                        "description": "模型供应商的准确名称，从供应商目录选择。",
+                        "example": "Tongyi-Qianwen"
+                      },
+                      "instance": {
+                        "type": "string",
+                        "description": "模型实例名称。批量配置在各目标空间按此名称解析实例，不使用管理员自己的实例 ID。",
+                        "example": "platform"
+                      },
+                      "api_key": {
+                        "type": "string",
+                        "writeOnly": true,
+                        "description": "模型供应商凭据，必须替换为实际 Key；无需鉴权的服务可留空。支持对象的接口按供应商约定传结构化凭据，不是 RAGFlow 平台 Key。",
+                        "example": "REPLACE_WITH_PROVIDER_API_KEY"
+                      },
+                      "base_url": {
+                        "type": "string",
+                        "description": "RAGFlow 服务端可访问的模型服务地址，路径按供应商协议填写；示例地址需要替换。",
+                        "example": "http://model-server:8000/v1"
+                      },
+                      "region": {
+                        "type": "string",
+                        "description": "供应商要求的服务区域，如 Bedrock 的区域；不需要区域的供应商可省略。",
+                        "example": "us-east-1"
+                      },
+                      "overwrite": {
+                        "type": "boolean",
+                        "default": false,
+                        "description": "默认 false，仅补齐缺失模型并保留已有凭据；true 覆盖同名实例凭据及本次指定模型，不删除未选模型。",
+                        "example": false
+                      },
+                      "models": {
+                        "type": "array",
+                        "items": {
+                          "type": "object",
+                          "properties": {
+                            "model_name": {
+                              "type": "string",
+                              "description": "模型在供应商中的准确名称，从模型发现接口取得；数组形式用于批量删除。",
+                              "example": "text-embedding-v4"
+                            },
+                            "model_type": {
+                              "type": "array",
+                              "items": {
+                                "type": "string"
+                              },
+                              "description": "模型能力类型，如 chat、embedding、rerank、vision、asr、tts、ocr、decision；可用类型以当前字段枚举为准。字符串选择一个类别，数组定义支持的能力；更新实例模型也接受服务端模型类型位掩码整数。",
+                              "example": [
+                                "embedding"
+                              ]
+                            },
+                            "max_tokens": {
+                              "type": "integer",
+                              "minimum": 0,
+                              "description": "模型支持的 Token 上限，按供应商模型规格填写。",
+                              "example": 8192
+                            },
+                            "extra": {
+                              "type": "object",
+                              "description": "供应商模型的附加配置，结构由具体模型驱动决定；无需额外参数时使用空对象。",
+                              "example": {}
+                            }
+                          },
+                          "required": [
+                            "model_name",
+                            "model_type"
+                          ]
+                        },
+                        "minItems": 1,
+                        "maxItems": 100,
+                        "description": "本次要分发的模型定义，1–100 项；不会删除未列出的其他模型。",
+                        "example": [
+                          {
+                            "model_name": "text-embedding-v4",
+                            "model_type": [
+                              "embedding"
+                            ],
+                            "max_tokens": 8192
+                          }
+                        ]
+                      },
+                      "defaults": {
+                        "type": "object",
+                        "additionalProperties": {
+                          "type": "string"
+                        },
+                        "description": "随本次模型分发设置的默认模型映射，键为模型类型，值为本次 models 列表中的模型名称；省略的类型保持原默认值。 model type -> supplied model name; only specified defaults change.",
+                        "example": {
+                          "embedding": "text-embedding-v4"
+                        }
+                      }
+                    },
+                    "required": [
+                      "provider",
+                      "instance",
+                      "models"
+                    ],
+                    "description": "kind=models 时使用的供应商、实例、凭据及模型分发配置。",
+                    "example": {
+                      "provider": "Tongyi-Qianwen",
+                      "instance": "platform",
+                      "models": [
+                        {
+                          "model_name": "text-embedding-v4",
+                          "model_type": [
+                            "embedding"
+                          ],
+                          "max_tokens": 8192
+                        }
+                      ]
+                    }
+                  },
+                  "dataset": {
+                    "type": "object",
+                    "properties": {
+                      "embedding": {
+                        "type": "object",
+                        "properties": {
+                          "provider": {
+                            "type": "string",
+                            "description": "模型供应商的准确名称，从供应商目录选择。",
+                            "example": "Tongyi-Qianwen"
+                          },
+                          "instance": {
+                            "type": "string",
+                            "description": "模型实例名称。批量配置在各目标空间按此名称解析实例，不使用管理员自己的实例 ID。",
+                            "example": "platform"
+                          },
+                          "name": {
+                            "type": "string",
+                            "description": "目标空间中已配置的准确模型名称，与 provider、instance 共同定位模型。",
+                            "example": "text-embedding-v4"
+                          }
+                        },
+                        "required": [
+                          "provider",
+                          "instance",
+                          "name"
+                        ],
+                        "description": "要设置的嵌入模型引用。每个目标空间必须存在同名供应商、实例和模型；已有向量需通过兼容检查。",
+                        "example": {
+                          "provider": "Tongyi-Qianwen",
+                          "instance": "platform",
+                          "name": "text-embedding-v4"
+                        }
+                      },
+                      "ocr": {
+                        "type": "object",
+                        "properties": {
+                          "provider": {
+                            "type": "string",
+                            "description": "模型供应商的准确名称，从供应商目录选择。",
+                            "example": "Tongyi-Qianwen"
+                          },
+                          "instance": {
+                            "type": "string",
+                            "description": "模型实例名称。批量配置在各目标空间按此名称解析实例，不使用管理员自己的实例 ID。",
+                            "example": "platform"
+                          },
+                          "name": {
+                            "type": "string",
+                            "description": "目标空间中已配置的准确模型名称，与 provider、instance 共同定位模型。",
+                            "example": "text-embedding-v4"
+                          }
+                        },
+                        "required": [
+                          "provider",
+                          "instance",
+                          "name"
+                        ],
+                        "description": "PDF 解析使用的已配置 OCR 模型引用，如 MinerU。与 pdf_method 互斥，各目标空间必须已配置对应模型。",
+                        "example": {
+                          "provider": "MinerU",
+                          "instance": "platform",
+                          "name": "MinerU-model"
+                        }
+                      },
+                      "pdf_method": {
+                        "type": "string",
+                        "enum": [
+                          "DeepDOC",
+                          "Plain Text"
+                        ],
+                        "description": "内置 PDF 解析方式：DeepDOC 或 Plain Text。与 ocr 二选一；都省略时保留当前 PDF 解析器。 Mutually exclusive with ocr.",
+                        "example": "DeepDOC"
+                      },
+                      "parser_id": {
+                        "type": "string",
+                        "description": "内置解析模板标识，如 general；不是 MinerU 等模型供应商名称。切换模板时先应用模板默认参数。",
+                        "example": "general"
+                      },
+                      "parser_config": {
+                        "type": "object",
+                        "additionalProperties": true,
+                        "description": "按组件节点 ID 分组的解析配置；从知识库或文档详情取得实际节点 ID 后修改，例如 GeneralChunker:SixApplesFall 下的 chunk_token_size。扁平的 chunk_token_num 等字段会被丢弃。批量配置只合并指定参数；未指定项保留。",
+                        "example": {
+                          "GeneralChunker:SixApplesFall": {
+                            "chunk_token_size": 512
+                          }
+                        }
+                      },
+                      "chunk_size": {
+                        "type": "integer",
+                        "minimum": 1,
+                        "maximum": 8192,
+                        "description": "切片目标 Token 数，范围 1–8192；不表示按字符数切分。",
+                        "example": 512
+                      },
+                      "overlap": {
+                        "type": "integer",
+                        "minimum": 0,
+                        "maximum": 90,
+                        "description": "相邻切片重叠比例，单位百分比，范围 0–90；10 表示 10%。",
+                        "example": 10
+                      },
+                      "sync_documents": {
+                        "type": "boolean",
+                        "default": false,
+                        "description": "是否把本次知识库解析设置同步到已有文档，默认 false。只同步配置不会自动重新解析。",
+                        "example": false
+                      },
+                      "reparse": {
+                        "type": "boolean",
+                        "default": false,
+                        "description": "是否重新解析全部已有文档，默认 false。开启后清理旧解析结果并重新入队；要使用本次配置还需 sync_documents=true。原始文件保留。",
+                        "example": false
+                      }
+                    },
+                    "required": [],
+                    "description": "kind=datasets 时使用的批量知识库设置。只修改提供的选项。",
+                    "example": {
+                      "embedding": {
+                        "provider": "Tongyi-Qianwen",
+                        "instance": "platform",
+                        "name": "text-embedding-v4"
+                      },
+                      "sync_documents": true,
+                      "reparse": false
+                    }
+                  }
+                },
+                "required": [
+                  "request_id",
+                  "kind",
+                  "targets"
+                ]
+              },
+              "examples": {
+                "models": {
+                  "summary": "分发嵌入模型并设置为默认",
+                  "value": {
+                    "request_id": "a5b6c7d8-1234-4567-8901-123456789abc",
+                    "kind": "models",
+                    "targets": [
+                      {
+                        "user_id": "33333333333333333333333333333333"
+                      }
+                    ],
+                    "models": {
+                      "provider": "Tongyi-Qianwen",
+                      "instance": "platform",
+                      "api_key": "REPLACE_WITH_PROVIDER_API_KEY",
+                      "base_url": "https://dashscope.aliyuncs.com/compatible-mode/v1",
+                      "overwrite": false,
+                      "models": [
+                        {
+                          "model_name": "text-embedding-v4",
+                          "model_type": [
+                            "embedding"
+                          ],
+                          "max_tokens": 8192
+                        }
+                      ],
+                      "defaults": {
+                        "embedding": "text-embedding-v4"
+                      }
+                    }
+                  }
+                },
+                "datasets": {
+                  "summary": "配置 MinerU 并同步文档设置（不重新解析）",
+                  "value": {
+                    "request_id": "a5b6c7d8-1234-4567-8901-123456789abd",
+                    "kind": "datasets",
+                    "targets": [
+                      {
+                        "dataset_id": "11111111111111111111111111111111"
+                      }
+                    ],
+                    "dataset": {
+                      "ocr": {
+                        "provider": "MinerU",
+                        "instance": "platform",
+                        "name": "MinerU-model"
+                      },
+                      "chunk_size": 512,
+                      "overlap": 10,
+                      "sync_documents": true,
+                      "reparse": false
+                    }
+                  }
+                },
+                "reparse": {
+                  "summary": "按当前文档配置重新解析",
+                  "value": {
+                    "request_id": "a5b6c7d8-1234-4567-8901-123456789abe",
+                    "kind": "datasets",
+                    "targets": [
+                      {
+                        "dataset_id": "11111111111111111111111111111111"
+                      }
+                    ],
+                    "dataset": {
+                      "reparse": true
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "检查业务 code=0。",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "code": {
+                      "type": "integer"
+                    },
+                    "message": {
+                      "type": "string"
+                    },
+                    "data": {
+                      "type": "object",
+                      "properties": {
+                        "id": {
+                          "type": "string"
+                        },
+                        "kind": {
+                          "type": "string"
+                        },
+                        "status": {
+                          "type": "string"
+                        },
+                        "created_at": {
+                          "type": "string",
+                          "format": "date-time"
+                        },
+                        "updated_at": {
+                          "type": "string",
+                          "format": "date-time"
+                        }
+                      },
+                      "required": []
+                    }
+                  },
+                  "required": []
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "参数错误。"
+          },
+          "401": {
+            "description": "凭据无效、停用或过期。"
+          },
+          "403": {
+            "description": "接口未授权、目标是管理员或工作空间归属不符。"
+          },
+          "404": {
+            "description": "资源不存在。"
+          },
+          "409": {
+            "description": "配置版本冲突或工作空间仍有资源。"
+          },
+          "500": {
+            "description": "内部服务或数据库异常。"
+          }
+        }
+      },
+      "get": {
+        "tags": [
+          "平台管理"
+        ],
+        "summary": "列出最近 30 个批量任务",
+        "security": [
+          {
+            "PlatformKey": []
+          },
+          {
+            "AdminSession": []
+          }
+        ],
+        "operationId": "platform_get__api_v1_admin_platform_batches",
+        "description": "由 Go Admin 执行。超管会话或已授权的平台 Key 可调用。平台 Key 仅能读取/重试自己创建的任务；超管可查看全部。模型分发默认补齐，overwrite=true 才覆盖同名实例凭据及指定模型。解析设置分别按各空间解析模型 ID。已有向量必须通过兼容检查，不提供绕过检查的嵌入模型切换。reparse=true 复用原解析队列，清理旧解析结果后重新入队；sync_documents=true 才把知识库设置同步到已有文档。原始文件保留。仅处理普通用户拥有的空间。重启后未完成任务可继续，关闭网页不会中止。API Key 仅保存在加密请求中，不在响应返回。",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "检查业务 code=0。",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "code": {
+                      "type": "integer"
+                    },
+                    "message": {
+                      "type": "string"
+                    },
+                    "data": {
+                      "type": "object",
+                      "properties": {
+                        "jobs": {
+                          "type": "array",
+                          "items": {
+                            "type": "object",
+                            "properties": {
+                              "id": {
+                                "type": "string"
+                              },
+                              "kind": {
+                                "type": "string"
+                              },
+                              "status": {
+                                "type": "string"
+                              },
+                              "created_at": {
+                                "type": "string",
+                                "format": "date-time"
+                              },
+                              "updated_at": {
+                                "type": "string",
+                                "format": "date-time"
+                              }
+                            },
+                            "required": []
+                          }
+                        }
+                      },
+                      "required": []
+                    }
+                  },
+                  "required": []
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "参数错误。"
+          },
+          "401": {
+            "description": "凭据无效、停用或过期。"
+          },
+          "403": {
+            "description": "接口未授权、目标是管理员或工作空间归属不符。"
+          },
+          "404": {
+            "description": "资源不存在。"
+          },
+          "409": {
+            "description": "配置版本冲突或工作空间仍有资源。"
+          },
+          "500": {
+            "description": "内部服务或数据库异常。"
+          }
+        }
+      }
+    },
+    "/api/v1/admin/platform/batches/{job_id}": {
+      "get": {
+        "tags": [
+          "平台管理"
+        ],
+        "summary": "读取批量任务进度和逐项结果",
+        "security": [
+          {
+            "PlatformKey": []
+          },
+          {
+            "AdminSession": []
+          }
+        ],
+        "operationId": "platform_get__api_v1_admin_platform_batches_job_id_",
+        "description": "由 Go Admin 执行。超管会话或已授权的平台 Key 可调用。平台 Key 仅能读取/重试自己创建的任务；超管可查看全部。模型分发默认补齐，overwrite=true 才覆盖同名实例凭据及指定模型。解析设置分别按各空间解析模型 ID。已有向量必须通过兼容检查，不提供绕过检查的嵌入模型切换。reparse=true 复用原解析队列，清理旧解析结果后重新入队；sync_documents=true 才把知识库设置同步到已有文档。原始文件保留。仅处理普通用户拥有的空间。重启后未完成任务可继续，关闭网页不会中止。API Key 仅保存在加密请求中，不在响应返回。",
+        "parameters": [
+          {
+            "name": "job_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "批量任务 ID，从提交任务或任务列表响应取得。",
+            "example": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+          },
+          {
+            "name": "page",
+            "in": "query",
+            "schema": {
+              "type": "integer",
+              "minimum": 1,
+              "default": 1
+            },
+            "description": "页码，从 1 开始。只影响本次返回的分页，不表示仅扫描这一页。",
+            "example": 1
+          },
+          {
+            "name": "page_size",
+            "in": "query",
+            "schema": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 100,
+              "default": 20
+            },
+            "description": "每页返回条数，具体上限和默认值见字段约束。",
+            "example": 10
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "检查业务 code=0。",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "code": {
+                      "type": "integer"
+                    },
+                    "message": {
+                      "type": "string"
+                    },
+                    "data": {
+                      "type": "object",
+                      "properties": {
+                        "job": {
+                          "type": "object",
+                          "properties": {
+                            "id": {
+                              "type": "string"
+                            },
+                            "kind": {
+                              "type": "string"
+                            },
+                            "status": {
+                              "type": "string"
+                            },
+                            "created_at": {
+                              "type": "string",
+                              "format": "date-time"
+                            },
+                            "updated_at": {
+                              "type": "string",
+                              "format": "date-time"
+                            }
+                          },
+                          "required": []
+                        },
+                        "items": {
+                          "type": "array",
+                          "items": {
+                            "type": "object",
+                            "properties": {
+                              "id": {
+                                "type": "integer"
+                              },
+                              "kind": {
+                                "type": "string"
+                              },
+                              "target_id": {
+                                "type": "string"
+                              },
+                              "user_id": {
+                                "type": "string"
+                              },
+                              "tenant_id": {
+                                "type": "string"
+                              },
+                              "dataset_id": {
+                                "type": "string"
+                              },
+                              "name": {
+                                "type": "string"
+                              },
+                              "status": {
+                                "type": "string"
+                              },
+                              "error": {
+                                "type": "string"
+                              },
+                              "task_id": {
+                                "type": "string"
+                              },
+                              "run_id": {
+                                "type": "string"
+                              },
+                              "progress": {
+                                "type": "number"
+                              }
+                            },
+                            "required": []
+                          }
+                        },
+                        "counts": {
+                          "type": "array",
+                          "items": {
+                            "type": "object",
+                            "properties": {
+                              "status": {
+                                "type": "string"
+                              },
+                              "count": {
+                                "type": "integer"
+                              }
+                            },
+                            "required": []
+                          }
+                        },
+                        "page": {
+                          "type": "integer"
+                        },
+                        "page_size": {
+                          "type": "integer"
+                        }
+                      },
+                      "required": []
+                    }
+                  },
+                  "required": []
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "参数错误。"
+          },
+          "401": {
+            "description": "凭据无效、停用或过期。"
+          },
+          "403": {
+            "description": "接口未授权、目标是管理员或工作空间归属不符。"
+          },
+          "404": {
+            "description": "资源不存在。"
+          },
+          "409": {
+            "description": "配置版本冲突或工作空间仍有资源。"
+          },
+          "500": {
+            "description": "内部服务或数据库异常。"
+          }
+        }
+      }
+    },
+    "/api/v1/admin/platform/batches/{job_id}/retry": {
+      "post": {
+        "tags": [
+          "平台管理"
+        ],
+        "summary": "重试已结束批量任务的失败项",
+        "security": [
+          {
+            "PlatformKey": []
+          },
+          {
+            "AdminSession": []
+          }
+        ],
+        "operationId": "platform_post__api_v1_admin_platform_batches_job_id_retry",
+        "description": "由 Go Admin 执行。超管会话或已授权的平台 Key 可调用。平台 Key 仅能读取/重试自己创建的任务；超管可查看全部。模型分发默认补齐，overwrite=true 才覆盖同名实例凭据及指定模型。解析设置分别按各空间解析模型 ID。已有向量必须通过兼容检查，不提供绕过检查的嵌入模型切换。reparse=true 复用原解析队列，清理旧解析结果后重新入队；sync_documents=true 才把知识库设置同步到已有文档。原始文件保留。仅处理普通用户拥有的空间。重启后未完成任务可继续，关闭网页不会中止。API Key 仅保存在加密请求中，不在响应返回。",
+        "parameters": [
+          {
+            "name": "job_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "批量任务 ID，从提交任务或任务列表响应取得。",
+            "example": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "检查业务 code=0。",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "code": {
+                      "type": "integer"
+                    },
+                    "message": {
+                      "type": "string"
+                    },
+                    "data": {
+                      "type": "object",
+                      "properties": {
+                        "id": {
+                          "type": "string"
                         }
                       },
                       "required": []
@@ -9308,35 +11919,53 @@
           "name": {
             "type": "string",
             "minLength": 1,
-            "maxLength": 255
+            "maxLength": 255,
+            "description": "知识库名称；查询时用于按名称筛选，创建或修改时作为显示名称。",
+            "example": "采购知识库"
           },
           "embedding_model": {
             "type": "string",
-            "description": "使用 GET /models 查询实际模型。复合名格式为 模型@实例@供应商，必须填写实际存在的实例；两段名称会使用 default 实例。",
-            "example": "text-embedding-v4@ragflow@Tongyi-Qianwen"
+            "description": "嵌入模型的完整引用：模型名称@实例名称@供应商；必须是当前空间已配置的模型。已有向量时修改需满足兼容检查。 使用 GET /models 查询实际模型。复合名格式为 模型@实例@供应商，必须填写实际存在的实例；两段名称会使用 default 实例。",
+            "example": "text-embedding-v4@platform@Tongyi-Qianwen"
           },
           "parser_config": {
             "type": "object",
-            "additionalProperties": true
+            "additionalProperties": true,
+            "description": "按组件节点 ID 分组的解析配置；从知识库或文档详情取得实际节点 ID 后修改，例如 GeneralChunker:SixApplesFall 下的 chunk_token_size。扁平的 chunk_token_num 等字段会被丢弃。批量配置只合并指定参数；未指定项保留。",
+            "example": {
+              "GeneralChunker:SixApplesFall": {
+                "chunk_token_size": 512
+              }
+            }
           },
           "language": {
-            "type": "string"
+            "type": "string",
+            "description": "知识库主要语言。",
+            "example": "Chinese"
           },
           "permission": {
             "type": "string",
             "enum": [
               "me",
               "team"
-            ]
+            ],
+            "description": "知识库可见范围：me 为个人，team 为工作空间成员；仍需通过业务权限检查。",
+            "example": "me"
           },
           "parser_id": {
-            "type": "string"
+            "type": "string",
+            "description": "内置解析模板标识，如 general；不是 MinerU 等模型供应商名称。切换模板时先应用模板默认参数。",
+            "example": "general"
           },
           "pipeline_id": {
-            "type": "string"
+            "type": "string",
+            "description": "已创建的解析流水线 ID，parse_type=2 时使用。",
+            "example": "66666666666666666666666666666666"
           },
           "pipeline_version_id": {
-            "type": "string"
+            "type": "string",
+            "description": "解析流水线的版本 ID，须属于 pipeline_id 指定的流水线。",
+            "example": "77777777777777777777777777777777"
           },
           "parse_type": {
             "type": "integer",
@@ -9344,7 +11973,8 @@
               1,
               2
             ],
-            "description": "1 使用内置解析器 parser_id；2 使用 pipeline_id。"
+            "description": "解析方式：1 使用内置模板 parser_id；2 使用解析流水线 pipeline_id。 1 使用内置解析器 parser_id；2 使用 pipeline_id。",
+            "example": 1
           }
         },
         "required": [
@@ -9356,47 +11986,73 @@
         "type": "object",
         "properties": {
           "name": {
-            "type": "string"
+            "type": "string",
+            "description": "知识库名称；查询时用于按名称筛选，创建或修改时作为显示名称。",
+            "example": "采购知识库"
           },
           "embedding_model": {
             "type": "string",
-            "description": "使用 GET /models 查询实际模型。复合名格式为 模型@实例@供应商，必须填写实际存在的实例；两段名称会使用 default 实例。",
-            "example": "text-embedding-v4@ragflow@Tongyi-Qianwen"
+            "description": "嵌入模型的完整引用：模型名称@实例名称@供应商；必须是当前空间已配置的模型。已有向量时修改需满足兼容检查。 使用 GET /models 查询实际模型。复合名格式为 模型@实例@供应商，必须填写实际存在的实例；两段名称会使用 default 实例。",
+            "example": "text-embedding-v4@platform@Tongyi-Qianwen"
           },
           "description": {
-            "type": "string"
+            "type": "string",
+            "description": "知识库用途说明，供知识库列表及详情展示。",
+            "example": "采购合同与供应商资料"
           },
           "avatar": {
-            "type": "string"
+            "type": "string",
+            "description": "知识库头像内容或地址，沿用知识库配置页面的头像字段格式。",
+            "example": ""
           },
           "language": {
-            "type": "string"
+            "type": "string",
+            "description": "知识库主要语言。",
+            "example": "Chinese"
           },
           "permission": {
-            "type": "string"
+            "type": "string",
+            "description": "知识库可见范围：me 为个人，team 为工作空间成员；仍需通过业务权限检查。",
+            "example": "me"
           },
           "parser_id": {
-            "type": "string"
+            "type": "string",
+            "description": "内置解析模板标识，如 general；不是 MinerU 等模型供应商名称。切换模板时先应用模板默认参数。",
+            "example": "general"
           },
           "parser_config": {
             "type": "object",
-            "additionalProperties": true
+            "additionalProperties": true,
+            "description": "按组件节点 ID 分组的解析配置；从知识库或文档详情取得实际节点 ID 后修改，例如 GeneralChunker:SixApplesFall 下的 chunk_token_size。扁平的 chunk_token_num 等字段会被丢弃。批量配置只合并指定参数；未指定项保留。",
+            "example": {
+              "GeneralChunker:SixApplesFall": {
+                "chunk_token_size": 512
+              }
+            }
           },
           "pipeline_id": {
-            "type": "string"
+            "type": "string",
+            "description": "已创建的解析流水线 ID，parse_type=2 时使用。",
+            "example": "66666666666666666666666666666666"
           },
           "pipeline_version_id": {
-            "type": "string"
+            "type": "string",
+            "description": "解析流水线的版本 ID，须属于 pipeline_id 指定的流水线。",
+            "example": "77777777777777777777777777777777"
           },
           "parse_type": {
             "type": "integer",
             "enum": [
               1,
               2
-            ]
+            ],
+            "description": "解析方式：1 使用内置模板 parser_id；2 使用解析流水线 pipeline_id。",
+            "example": 1
           },
           "pagerank": {
-            "type": "integer"
+            "type": "integer",
+            "description": "知识库排序权重，影响检索排序。",
+            "example": 0
           },
           "connectors": {
             "type": "array",
@@ -9404,13 +12060,24 @@
               "type": "object",
               "properties": {
                 "id": {
-                  "type": "string"
+                  "type": "string",
+                  "description": "已创建的数据连接器 ID。",
+                  "example": "88888888888888888888888888888888"
                 },
                 "auto_parse": {
-                  "type": "string"
+                  "type": "string",
+                  "description": "连接器同步文件后的自动解析开关：字符串 1 开启，0 关闭。",
+                  "example": "1"
                 }
               }
-            }
+            },
+            "description": "知识库关联的数据连接器列表。",
+            "example": [
+              {
+                "id": "88888888888888888888888888888888",
+                "auto_parse": "1"
+              }
+            ]
           }
         }
       },
@@ -9418,38 +12085,61 @@
         "type": "object",
         "properties": {
           "name": {
-            "type": "string"
+            "type": "string",
+            "description": "文档显示名称，建议保留文件扩展名。",
+            "example": "采购合同.pdf"
           },
           "parser_id": {
-            "type": "string"
+            "type": "string",
+            "description": "内置解析模板标识，如 general；不是 MinerU 等模型供应商名称。切换模板时先应用模板默认参数。",
+            "example": "general"
           },
           "parser_config": {
             "type": "object",
-            "additionalProperties": true
+            "additionalProperties": true,
+            "description": "按组件节点 ID 分组的解析配置；从知识库或文档详情取得实际节点 ID 后修改，例如 GeneralChunker:SixApplesFall 下的 chunk_token_size。扁平的 chunk_token_num 等字段会被丢弃。批量配置只合并指定参数；未指定项保留。",
+            "example": {
+              "GeneralChunker:SixApplesFall": {
+                "chunk_token_size": 512
+              }
+            }
           },
           "meta_fields": {
             "type": "object",
-            "additionalProperties": true
+            "additionalProperties": true,
+            "description": "文档元数据键值对象，可用于检索前的元数据筛选。",
+            "example": {
+              "部门": "采购部",
+              "年份": "2026"
+            }
           },
           "enabled": {
             "type": "integer",
             "enum": [
               0,
               1
-            ]
+            ],
+            "description": "文档是否参与业务使用：1 启用，0 停用；不会启动解析。",
+            "example": 1
           },
           "pipeline_id": {
-            "type": "string"
+            "type": "string",
+            "description": "已创建的解析流水线 ID，parse_type=2 时使用。",
+            "example": "66666666666666666666666666666666"
           },
           "pipeline_version_id": {
-            "type": "string"
+            "type": "string",
+            "description": "解析流水线的版本 ID，须属于 pipeline_id 指定的流水线。",
+            "example": "77777777777777777777777777777777"
           },
           "parse_type": {
             "type": "integer",
             "enum": [
               1,
               2
-            ]
+            ],
+            "description": "解析方式：1 使用内置模板 parser_id；2 使用解析流水线 pipeline_id。",
+            "example": 1
           }
         }
       },
@@ -9463,19 +12153,26 @@
             },
             "minItems": 1,
             "example": [
-              "替换为真实ID"
-            ]
+              "11111111111111111111111111111111"
+            ],
+            "description": "查询范围内的知识库 ID 列表；只能填写当前身份有权访问的知识库。"
           },
           "document_ids": {
             "type": "array",
             "items": {
               "type": "string"
-            }
+            },
+            "description": "目标文档 ID 列表。查询时省略或传空数组表示不按文档缩小范围；解析和停止接口必须明确指定文档。",
+            "example": [
+              "22222222222222222222222222222222"
+            ]
           },
           "question": {
             "type": "string",
             "minLength": 1,
-            "maxLength": 256
+            "maxLength": 256,
+            "description": "单个完整字面关键词，与 keywords 二选一；不会按空格拆词，不支持正则表达式。",
+            "example": "供应商名称"
           },
           "keywords": {
             "type": "array",
@@ -9486,7 +12183,11 @@
             },
             "minItems": 1,
             "maxItems": 20,
-            "description": "每项为完整字面关键词；去除首尾空白及重复项，不拆分空格或逗号。"
+            "description": "多个完整字面关键词，与 question 二选一。每项最多 256 字符，总计 1–20 项。 每项为完整字面关键词；去除首尾空白及重复项，不拆分空格或逗号。",
+            "example": [
+              "供应商名称",
+              "财产描述"
+            ]
           },
           "match_mode": {
             "type": "string",
@@ -9495,22 +12196,29 @@
               "all"
             ],
             "default": "any",
-            "description": "any 命中任一关键词；all 要求同一文件的可用索引文本中出现所有关键词，可分布在不同片段。仅返回包含关键词的片段。"
+            "description": "多关键词匹配方式：any 命中任一词；all 要求同一文件包含全部词。 any 命中任一关键词；all 要求同一文件的可用索引文本中出现所有关键词，可分布在不同片段。仅返回包含关键词的片段。",
+            "example": "any"
           },
           "page": {
             "type": "integer",
             "minimum": 1,
-            "default": 1
+            "default": 1,
+            "description": "页码，从 1 开始。只影响本次返回的分页，不表示仅扫描这一页。",
+            "example": 1
           },
           "page_size": {
             "type": "integer",
             "minimum": 1,
             "maximum": 100,
-            "default": 10
+            "default": 10,
+            "description": "每页返回条数，具体上限和默认值见字段约束。",
+            "example": 10
           },
           "case_sensitive": {
             "type": "boolean",
-            "default": true
+            "default": true,
+            "description": "是否区分英文字母大小写；默认 true。中文不受大小写开关影响。",
+            "example": true
           }
         },
         "required": [
@@ -9533,7 +12241,9 @@
         "type": "object",
         "properties": {
           "field": {
-            "type": "string"
+            "type": "string",
+            "description": "待匹配的结构化字段名称，应与文件解析出的字段名一致。",
+            "example": "合同金额"
           },
           "operator": {
             "type": "string",
@@ -9544,10 +12254,14 @@
               "gte",
               "lt",
               "lte"
-            ]
+            ],
+            "description": "比较方式：eq 等于、contains 包含；数字和日期还支持 gt 大于、gte 大于等于、lt 小于、lte 小于等于。字符串仅支持 eq/contains。",
+            "example": "gte"
           },
           "value": {
-            "type": "string"
+            "type": "string",
+            "description": "比较值，始终使用 JSON 字符串。金额如 10000.50，日期建议 YYYY-MM-DD；具体解释由 value_type 决定。",
+            "example": "10000.50"
           },
           "value_type": {
             "type": "string",
@@ -9555,7 +12269,9 @@
               "string",
               "number",
               "date"
-            ]
+            ],
+            "description": "值的解析类型：string 文本、number 数值或金额、date 日期。决定可用比较运算。",
+            "example": "number"
           }
         },
         "required": [
@@ -9575,19 +12291,26 @@
             },
             "minItems": 1,
             "example": [
-              "替换为真实ID"
-            ]
+              "11111111111111111111111111111111"
+            ],
+            "description": "查询范围内的知识库 ID 列表；只能填写当前身份有权访问的知识库。"
           },
           "document_ids": {
             "type": "array",
             "items": {
               "type": "string"
-            }
+            },
+            "description": "目标文档 ID 列表。查询时省略或传空数组表示不按文档缩小范围；解析和停止接口必须明确指定文档。",
+            "example": [
+              "22222222222222222222222222222222"
+            ]
           },
           "field_keyword": {
             "type": "string",
             "minLength": 1,
-            "maxLength": 128
+            "maxLength": 128,
+            "description": "要提取值的单个字段关键词，与 field_keywords、filters 三选一。",
+            "example": "供应商名称"
           },
           "field_keywords": {
             "type": "array",
@@ -9598,7 +12321,11 @@
             },
             "minItems": 1,
             "maxItems": 20,
-            "description": "返回命中任一字段关键词的字段值；同一记录只返回一次，不跨记录拼接。"
+            "description": "要提取值的多个字段关键词，与 field_keyword、filters 三选一。命中任一字段即可返回，不跨记录拼接。 返回命中任一字段关键词的字段值；同一记录只返回一次，不跨记录拼接。",
+            "example": [
+              "供应商名称",
+              "财产描述"
+            ]
           },
           "filters": {
             "type": "array",
@@ -9606,22 +12333,37 @@
               "$ref": "#/components/schemas/Filter"
             },
             "minItems": 1,
-            "maxItems": 20
+            "maxItems": 20,
+            "description": "同一记录内必须同时满足的条件（AND）。金额或日期范围用同一字段的 gte 和 lte 两条条件表示。与字段关键词模式互斥。",
+            "example": [
+              {
+                "field": "合同金额",
+                "operator": "gte",
+                "value": "10000",
+                "value_type": "number"
+              }
+            ]
           },
           "page": {
             "type": "integer",
             "minimum": 1,
-            "default": 1
+            "default": 1,
+            "description": "页码，从 1 开始。只影响本次返回的分页，不表示仅扫描这一页。",
+            "example": 1
           },
           "page_size": {
             "type": "integer",
             "minimum": 1,
             "maximum": 100,
-            "default": 10
+            "default": 10,
+            "description": "每页返回条数，具体上限和默认值见字段约束。",
+            "example": 10
           },
           "case_sensitive": {
             "type": "boolean",
-            "default": true
+            "default": true,
+            "description": "是否区分英文字母大小写；默认 true。中文不受大小写开关影响。",
+            "example": true
           }
         },
         "required": [
@@ -10159,82 +12901,146 @@
             },
             "minItems": 1,
             "example": [
-              "替换为真实ID"
-            ]
+              "11111111111111111111111111111111"
+            ],
+            "description": "查询范围内的知识库 ID 列表；只能填写当前身份有权访问的知识库。"
           },
           "question": {
             "type": "string",
-            "minLength": 1
+            "minLength": 1,
+            "description": "用于检索的问题或文本；执行配置的混合检索，不保证完整短语精确匹配。",
+            "example": "供应商名称"
           },
           "document_ids": {
             "type": "array",
             "items": {
               "type": "string"
-            }
+            },
+            "description": "目标文档 ID 列表。查询时省略或传空数组表示不按文档缩小范围；解析和停止接口必须明确指定文档。",
+            "example": [
+              "22222222222222222222222222222222"
+            ]
           },
           "page": {
             "type": "integer",
             "minimum": 1,
-            "default": 1
+            "default": 1,
+            "description": "页码，从 1 开始。只影响本次返回的分页，不表示仅扫描这一页。",
+            "example": 1
           },
           "page_size": {
             "type": "integer",
             "minimum": 1,
             "maximum": 100,
-            "default": 30
+            "default": 30,
+            "description": "每页返回条数，具体上限和默认值见字段约束。",
+            "example": 10
           },
           "size": {
-            "type": "integer"
+            "type": "integer",
+            "description": "每页条数；同时提供 page_size 时以 page_size 为准，建议使用 page_size。",
+            "example": 10
           },
           "rerank_candidates_count": {
-            "type": "integer"
+            "type": "integer",
+            "description": "参与最终排序的候选切片数，默认 64；分页需要 page × page_size 不超过候选范围。此接口不是全量字面匹配。",
+            "example": 64
           },
           "use_kg": {
-            "type": "boolean"
+            "type": "boolean",
+            "description": "是否同时使用知识图谱检索，需要知识库已有可用图谱数据。默认 false。",
+            "example": false
           },
           "knn_top_k": {
-            "type": "integer"
+            "type": "integer",
+            "description": "向量近邻召回数量，1–2048，默认 1024。不是最终返回条数。",
+            "example": 1024
           },
           "knn_num_candidates": {
-            "type": "integer"
+            "type": "integer",
+            "description": "向量检索候选数量，1–10000，默认 2048，必须大于或等于 knn_top_k。",
+            "example": 2048
           },
           "cross_languages": {
             "type": "array",
             "items": {
               "type": "string"
-            }
+            },
+            "description": "将问题扩展到指定语言后检索，可能调用聊天模型；空数组表示不做跨语言扩展。",
+            "example": [
+              "English"
+            ]
           },
           "search_id": {
-            "type": "string"
+            "type": "string",
+            "description": "已保存的搜索配置 ID。提供后会读取该配置并覆盖部分请求检索参数；不使用保存配置时省略。",
+            "example": "99999999999999999999999999999999"
           },
           "metadata_condition": {
             "type": "object",
-            "additionalProperties": true
+            "additionalProperties": true,
+            "description": "元数据条件对象：logic 为 and/or，conditions 每项含 name、comparison_operator、value。提供时优先于 meta_data_filter。",
+            "example": {
+              "logic": "and",
+              "conditions": [
+                {
+                  "name": "部门",
+                  "comparison_operator": "is",
+                  "value": "采购部"
+                }
+              ]
+            }
           },
           "meta_data_filter": {
             "type": "object",
-            "additionalProperties": true
+            "additionalProperties": true,
+            "description": "元数据过滤对象。手动模式使用 method=manual、logic=and/or、manual 数组，每项含 key、op、value；未筛选时传空对象。",
+            "example": {
+              "method": "manual",
+              "logic": "and",
+              "manual": [
+                {
+                  "key": "部门",
+                  "op": "is",
+                  "value": "采购部"
+                }
+              ]
+            }
           },
           "rerank_id": {
-            "type": "string"
+            "type": "string",
+            "description": "已配置的重排模型引用；不启用重排模型时省略。可使用完整 模型@实例@供应商 名称。",
+            "example": "gte-rerank-v2@platform@Tongyi-Qianwen"
           },
           "keyword": {
-            "type": "boolean"
+            "type": "boolean",
+            "description": "是否借助聊天模型提取关键词扩展问题；不是精确字面匹配开关，默认 false。",
+            "example": false
           },
           "highlight": {
-            "type": "boolean"
+            "type": "boolean",
+            "description": "是否返回检索结果中的高亮文本。高亮基于检索词，不等同于完整关键词精确匹配。",
+            "example": true
           },
           "similarity_threshold": {
-            "type": "number"
+            "type": "number",
+            "description": "最低相似度阈值，范围 0–1，默认 0.2；低于阈值的切片被过滤。",
+            "example": 0.2
           },
           "keywords_similarity_weight": {
-            "type": "number"
+            "type": "number",
+            "description": "关键词相似度权重，范围 0–1。转换后的向量权重为 1 减此值；同时指定向量权重时须一致。",
+            "example": 0.7
           },
           "vector_similarity_weight": {
-            "type": "number"
+            "type": "number",
+            "description": "向量相似度权重，范围 0–1，默认 0.3；剩余部分为关键词权重。设为 0 也不代表完整短语精确匹配。",
+            "example": 0.3
           },
           "include_knowledge_compilation": {
-            "type": "boolean"
+            "type": "boolean",
+            "description": "是否包含知识编译生成的内容；传 false 仅检索原始文档切片。",
+            "example": false
           },
           "knowledge_compilation_scope": {
             "type": "string",
@@ -10242,7 +13048,9 @@
               "dataset",
               "document",
               "all"
-            ]
+            ],
+            "description": "知识编译内容范围：dataset 知识库级、document 文档级、all 两者；与 include_knowledge_compilation 配合。",
+            "example": "all"
           }
         },
         "required": [

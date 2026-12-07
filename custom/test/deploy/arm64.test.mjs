@@ -21,13 +21,18 @@ test("custom build includes the imported Go packages and frontend, without a git
   const dockerfile = renderDockerfile(read("Dockerfile"));
   const goFiles = [
     "internal/router/router.go",
+    "internal/server/admin/server.go",
+    "internal/handler/auth.go",
+    "internal/dao/database.go",
+    "internal/service/user.go",
     "custom/httpapi/routes.go",
     "custom/httpapi/related.go",
     "custom/index/scroll.go",
   ];
   for (const file of goFiles) {
-    for (const match of read(file).matchAll(/"ragflow\/(custom\/[^"/]+)"/g)) {
+    for (const match of read(file).matchAll(/"ragflow\/(custom\/[^"/]+)(?:\/[^"\n]*)?"/g)) {
       assert.ok(dockerfile.includes(`COPY ${match[1]} ${match[1]}`), match[1]);
+      assert.ok(renderDockerignore().split("\n").includes(`!${match[1]}/**`), match[1]);
     }
   }
   assert.match(dockerfile, /COPY custom\/web custom\/web/);

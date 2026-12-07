@@ -39,6 +39,7 @@ declare namespace AdminService {
   };
 
   export type ListUsersItem = {
+    id: string;
     create_date: number;
     email: string;
     is_active: '0' | '1';

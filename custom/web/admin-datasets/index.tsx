@@ -2,6 +2,9 @@ import { useState, type ChangeEvent, type FormEvent, type ReactElement } from "r
 import { useQuery, useMutation, useQueryClient, keepPreviousData } from "@tanstack/react-query";
 import { useTranslation } from "react-i18next";
 import { Database, Plus } from "lucide-react";
+import { Checkbox } from "@/components/ui/checkbox";
+import { BatchActions } from "../admin-batch";
+import { DatasetSelection } from "../admin-batch/selection";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
@@ -357,10 +360,14 @@ function DatasetDetailPanel({
 
 function DatasetRow({
   dataset,
+  selected,
+  onSelect,
   onMode,
   onDelete,
 }: {
   dataset: Dataset;
+  selected: boolean;
+  onSelect: (id: string, checked: boolean) => void;
   onMode: (mode: Mode) => void;
   onDelete: (dataset: Dataset) => void;
 }): ReactElement {
@@ -370,6 +377,14 @@ function DatasetRow({
   const handleDelete = (): void => onDelete(dataset);
   return (
     <TableRow>
+      <TableCell>
+        <DatasetSelection
+          id={dataset.id}
+          name={dataset.name}
+          selected={selected}
+          onChange={onSelect}
+        />
+      </TableCell>
       <TableCell className="max-w-64 break-all font-medium">
         {dataset.name}
         <span className="block text-xs text-text-secondary">{dataset.id}</span>
@@ -407,6 +422,8 @@ function DatasetRow({
 
 export default function AdminDatasetsPage(): ReactElement {
   const { t } = useTranslation("adminDatasets");
+  const { t: batchText } = useTranslation("adminBatch");
+  const [selectedIDs, setSelectedIDs] = useState<string[]>([]);
   const client = useQueryClient();
   const [filters, setFilters] = useState<Filters>(InitialFilters);
   const [selection, setSelection] = useState<FilterSelection>(EmptySelection);
@@ -422,6 +439,23 @@ export default function AdminDatasetsPage(): ReactElement {
     setMode(null);
     await client.invalidateQueries({ queryKey: DatasetKeys.all() });
   };
+  const handleSelect = (id: string, checked: boolean): void =>
+    setSelectedIDs((current) =>
+      checked ? [...new Set([...current, id])] : current.filter((value) => value !== id),
+    );
+  const handleSelectPage = (checked: boolean | "indeterminate"): void => {
+    const ids = query.data?.datasets.map((dataset) => dataset.id) ?? [];
+    setSelectedIDs((current) =>
+      checked === true
+        ? [...new Set([...current, ...ids])]
+        : current.filter((id) => !ids.includes(id)),
+    );
+  };
+  const clearBatchSelection = (): void => setSelectedIDs([]);
+  const pageSelected =
+    !!query.data?.datasets.length &&
+    query.data.datasets.every((dataset) => selectedIDs.includes(dataset.id));
+  const pagePartial = query.data?.datasets.some((dataset) => selectedIDs.includes(dataset.id));
   const removal = useMutation({
     mutationFn: DatasetService.remove,
     onSuccess: async () => {
@@ -523,6 +557,11 @@ export default function AdminDatasetsPage(): ReactElement {
           </form>
         </CardContent>
       </Card>
+      <BatchActions
+        kind="datasets"
+        targets={selectedIDs.map((dataset_id) => ({ dataset_id }))}
+        onClear={clearBatchSelection}
+      />
       {query.isError && (
         <div role="alert">
           {t("error")}{" "}
@@ -535,6 +574,14 @@ export default function AdminDatasetsPage(): ReactElement {
       <Table className="min-w-[900px]" aria-label={t("title")}>
         <TableHeader>
           <TableRow>
+            <TableHead>
+              <Checkbox
+                aria-label={batchText("selectPage")}
+                checked={pageSelected || (pagePartial ? "indeterminate" : false)}
+                onCheckedChange={handleSelectPage}
+                disabled={query.isFetching}
+              />
+            </TableHead>
             <TableHead>{t("name")}</TableHead>
             <TableHead>{t("owner")}</TableHead>
             <TableHead>{t("workspace")}</TableHead>
@@ -548,13 +595,15 @@ export default function AdminDatasetsPage(): ReactElement {
             <DatasetRow
               key={dataset.id}
               dataset={dataset}
+              selected={selectedIDs.includes(dataset.id)}
+              onSelect={handleSelect}
               onMode={setMode}
               onDelete={setDeleting}
             />
           ))}
           {query.data?.datasets.length === 0 && (
             <TableRow>
-              <TableCell colSpan={6} className="py-8 text-center">
+              <TableCell colSpan={7} className="py-8 text-center">
                 {t("empty")}
               </TableCell>
             </TableRow>

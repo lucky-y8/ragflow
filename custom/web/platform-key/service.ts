@@ -7,6 +7,7 @@ export interface Endpoint {
     | "workspaces"
     | "keys"
     | "models"
+    | "batches"
     | "datasets"
     | "documents"
     | "chunks"

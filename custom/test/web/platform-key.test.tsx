@@ -57,6 +57,22 @@ function mount(state: KeyList) {
 
 beforeEach(() => jest.clearAllMocks());
 
+test("new keys default to permanent access to all catalog endpoints", async () => {
+  jest.mocked(PlatformKeyService.save).mockResolvedValue({ id: 1, version: 1, token: "" });
+  mount(Empty);
+  fireEvent.change(await screen.findByLabelText("Name"), { target: { value: "Default" } });
+  expect(screen.getByRole("radio", { name: "Permanent" })).toBeChecked();
+  expect(screen.getByRole("radio", { name: "All listed APIs" })).toBeChecked();
+  fireEvent.click(screen.getByRole("button", { name: "Generate key" }));
+  await waitFor(() =>
+    expect(PlatformKeyService.save).toHaveBeenCalledWith(
+      null,
+      expect.objectContaining({ enabled: true, all_scopes: true, expires_at: null }),
+      false,
+    ),
+  );
+});
+
 test("creates another scoped key with a one-time secret without replacing the existing key", async () => {
   jest.mocked(PlatformKeyService.save).mockImplementation(async (_id, policy) => {
     jest.mocked(PlatformKeyService.get).mockResolvedValue({
@@ -71,6 +87,7 @@ test("creates another scoped key with a one-time secret without replacing the ex
   fireEvent.click(create);
   fireEvent.change(screen.getByLabelText("Name"), { target: { value: "CRM" } });
   fireEvent.click(screen.getByRole("radio", { name: "Permanent" }));
+  fireEvent.click(screen.getByRole("radio", { name: "Selected APIs only" }));
   fireEvent.click(screen.getByRole("checkbox"));
   fireEvent.click(screen.getByRole("button", { name: "Generate key" }));
   await waitFor(() =>

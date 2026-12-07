@@ -10,6 +10,7 @@ async function showDocumentation() {
     filter: true,
     docExpansion: "list",
     defaultModelRendering: "model",
+    defaultModelExpandDepth: 3,
     defaultModelsExpandDepth: -1,
     displayRequestDuration: true,
     persistAuthorization: false,

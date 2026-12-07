@@ -1,6 +1,7 @@
 // Generate the reviewed API contracts. Runtime-only routes are added by handler.go.
 import { writeFileSync } from "node:fs";
 import { addPlatformAPI } from "./platform.mjs";
+import { documentInputs } from "./inputs.mjs";
 
 const string = { type: "string" };
 const integer = { type: "integer" };
@@ -48,7 +49,10 @@ const paging = [query("page", page), query("page_size", pageSize)];
 const envelope = (data = {}) =>
   obj(
     {
-      code: { ...integer, description: "0 为成功；非 0 为业务失败，即使 HTTP 状态为 200。" },
+      code: {
+        ...integer,
+        description: "0 为成功；非 0 为业务失败，即使 HTTP 状态为 200。",
+      },
       message: string,
       data,
       total: integer,
@@ -197,7 +201,10 @@ const schemas = {
   Filter: obj(
     {
       field: string,
-      operator: { ...string, enum: ["eq", "contains", "gt", "gte", "lt", "lte"] },
+      operator: {
+        ...string,
+        enum: ["eq", "contains", "gt", "gte", "lt", "lte"],
+      },
       value: string,
       value_type: { ...string, enum: ["string", "number", "date"] },
     },
@@ -228,7 +235,11 @@ const schemas = {
       { required: ["filters"] },
     ],
   },
-  Counts: obj({ occurrences: integer, matched_chars: integer, keyword_counts: keywordCounts }),
+  Counts: obj({
+    occurrences: integer,
+    matched_chars: integer,
+    keyword_counts: keywordCounts,
+  }),
   KeywordChunk: obj({
     id: string,
     document_id: string,
@@ -237,7 +248,10 @@ const schemas = {
     dataset_id: string,
     content: string,
     highlight: string,
-    matched_keywords: { ...strings, description: "keywords 请求中，本片段实际命中的关键词。" },
+    matched_keywords: {
+      ...strings,
+      description: "keywords 请求中，本片段实际命中的关键词。",
+    },
     positions: array(array(integer)),
     important_keywords: strings,
     image_id: string,
@@ -389,7 +403,10 @@ const schemas = {
       keywords_similarity_weight: number,
       vector_similarity_weight: number,
       include_knowledge_compilation: boolean,
-      knowledge_compilation_scope: { ...string, enum: ["dataset", "document", "all"] },
+      knowledge_compilation_scope: {
+        ...string,
+        enum: ["dataset", "document", "all"],
+      },
     },
     ["dataset_ids", "question"],
   ),
@@ -474,7 +491,10 @@ function operation(method, path, tag, summary, options = {}) {
           ? "成功响应，格式见下方定义。"
           : "检查响应 code。0 为成功，非 0 为业务失败。",
         content: responseContent || {
-          "application/json": { schema: envelope(data), ...(example ? { example } : {}) },
+          "application/json": {
+            schema: envelope(data),
+            ...(example ? { example } : {}),
+          },
         },
       },
       default: {
@@ -530,7 +550,9 @@ operation("get", `${root}/models`, "模型", "查询当前租户可用模型", {
   description: "先确认模型与实例，再组装 模型@实例@供应商 名称。",
 });
 operation("get", `${root}/models/default`, "模型", "查询租户默认模型");
-operation("get", `${root}/providers`, "模型", "查询模型供应商", { data: array(object) });
+operation("get", `${root}/providers`, "模型", "查询模型供应商", {
+  data: array(object),
+});
 operation("get", `${root}/providers/{provider_id_or_name}/instances`, "模型", "查询供应商实例", {
   data: array(ref("ProviderInstance")),
 });
@@ -583,7 +605,10 @@ operation("get", `${root}/datasets/{dataset_id}/documents`, "文档", "查询文
     ...paging,
     query("id", string, "按文档 ID 查询。"),
     query("keywords"),
-    query("orderby", { ...string, enum: ["create_time", "update_time", "name"] }),
+    query("orderby", {
+      ...string,
+      enum: ["create_time", "update_time", "name"],
+    }),
   ],
   description:
     "通过 ingestion_status 判断解析结果；不要读取旧 run 字段。progress 为进度，progress_msg 为说明，latest_ingestion_event 为最近事件。",
@@ -611,14 +636,21 @@ operation("post", `${root}/datasets/{dataset_id}/documents`, "文档", "上传�
     "使用 multipart/form-data 的 file 字段，可选择多个文件。上传成功后调用 documents/parse 开始解析。",
 });
 operation("get", `${root}/datasets/{dataset_id}/documents/{document_id}`, "文档", "下载原始文件", {
-  responseContent: { "application/octet-stream": { schema: { type: "string", format: "binary" } } },
+  responseContent: {
+    "application/octet-stream": {
+      schema: { type: "string", format: "binary" },
+    },
+  },
 });
 operation(
   "patch",
   `${root}/datasets/{dataset_id}/documents/{document_id}`,
   "文档",
   "修改文档配置",
-  { data: ref("Document"), body: jsonBody(ref("UpdateDocument"), { name: "示例文档.pdf" }) },
+  {
+    data: ref("Document"),
+    body: jsonBody(ref("UpdateDocument"), { name: "示例文档.pdf" }),
+  },
 );
 operation("delete", `${root}/datasets/{dataset_id}/documents`, "文档", "删除指定文档", {
   body: jsonBody(obj({ ids }, ["ids"])),
@@ -654,7 +686,11 @@ for (const path of [`${root}/datasets/search`, `${root}/retrieval`]) {
       page: 1,
       page_size: 10,
     }),
-    data: obj({ total: integer, chunks: array(object), doc_aggs: array(object) }),
+    data: obj({
+      total: integer,
+      chunks: array(object),
+      doc_aggs: array(object),
+    }),
     description: "使用配置的检索策略，可能调用向量或重排模型。",
   });
 }
@@ -662,8 +698,16 @@ const singleSearch = structuredClone(schemas.SearchRequest);
 delete singleSearch.properties.dataset_ids;
 singleSearch.required = ["question"];
 operation("post", `${root}/datasets/{dataset_id}/search`, "检索", "查询单个知识库", {
-  body: jsonBody(singleSearch, { question: "供应商名称", page: 1, page_size: 10 }),
-  data: obj({ total: integer, chunks: array(object), doc_aggs: array(object) }),
+  body: jsonBody(singleSearch, {
+    question: "供应商名称",
+    page: 1,
+    page_size: 10,
+  }),
+  data: obj({
+    total: integer,
+    chunks: array(object),
+    doc_aggs: array(object),
+  }),
 });
 operation("post", `${root}/datasets/keyword_search`, "自定义查询", "关键字全量检索", {
   body: jsonBody(ref("KeywordRequest"), {
@@ -698,7 +742,12 @@ operation(
 );
 
 addPlatformAPI(spec);
-writeFileSync(new URL("./openapi.json", import.meta.url), JSON.stringify(spec, null, 2) + "\n");
-console.log(
-  `Generated ${Object.values(spec.paths).reduce((n, methods) => n + Object.keys(methods).length, 0)} reviewed operations.`,
+const documented = documentInputs(spec);
+writeFileSync(
+  new URL("./openapi.json", import.meta.url),
+  JSON.stringify(documented, null, 2) + "\n",
+);
+const operations = Object.values(documented.paths).flatMap((methods) => Object.values(methods));
+process.stdout.write(
+  `Generated ${operations.filter((operation) => !operation["x-route-only"]).length} reviewed operations and ${operations.filter((operation) => operation["x-route-only"]).length} route-only entries.\n`,
 );

@@ -67,6 +67,8 @@ COPY custom/index custom/index
 COPY custom/search custom/search
 COPY custom/related custom/related
 COPY custom/apidoc custom/apidoc
+COPY custom/platform custom/platform
+COPY custom/identity custom/identity
 `,
   );
   replaceOnce(
@@ -137,6 +139,8 @@ export function renderDockerignore() {
 !custom/search/**
 !custom/related/**
 !custom/apidoc/**
+!custom/platform/**
+!custom/identity/**
 !custom/web/**
 **/node_modules
 **/.git

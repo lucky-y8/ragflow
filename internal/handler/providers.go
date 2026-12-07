@@ -73,29 +73,8 @@ func NewProviderHandler(userService *service.UserService, modelProviderService *
 }
 
 func (h *ProviderHandler) ListProviders(c *gin.Context) {
-
-	keywords := ""
-	if queryKeywords := c.Query("available"); queryKeywords != "" {
-		keywords = queryKeywords
-	}
-
-	// convert keywords to small case
-	keywords = strings.ToLower(keywords)
-	if keywords == "true" {
-		// list pool providers
-		providers, err := dao.GetModelProviderManager().ListProviders()
-		if err != nil {
-			common.RespondError(c, common.CodeNotFound, err.Error())
-			return
-		}
-
-		providers = filterUnsupportedProviders(providers)
-		for _, provider := range providers {
-			delete(provider, "url_suffix")
-			delete(provider, "tags")
-		}
-
-		common.RespondSuccessList(c, providers, "success")
+	if strings.EqualFold(c.Query("available"), "true") {
+		h.ListAvailableProviders(c)
 		return
 	}
 
@@ -110,6 +89,22 @@ func (h *ProviderHandler) ListProviders(c *gin.Context) {
 
 	common.RespondSuccessList(c, providers, "success")
 	return
+}
+
+// ListAvailableProviders returns catalog metadata without tenant configuration or credentials.
+// ListAvailableProviders 返回供应商目录元数据，不包含租户配置或凭据。
+func (h *ProviderHandler) ListAvailableProviders(c *gin.Context) {
+	providers, err := dao.GetModelProviderManager().ListProviders()
+	if err != nil {
+		common.RespondError(c, common.CodeNotFound, err.Error())
+		return
+	}
+	providers = filterUnsupportedProviders(providers)
+	for _, provider := range providers {
+		delete(provider, "url_suffix")
+		delete(provider, "tags")
+	}
+	common.RespondSuccessList(c, providers, "success")
 }
 
 type AddProviderRequest struct {
